@@ -4,30 +4,31 @@
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Ground_NightArchive_Baked.png" id="2_text"]
 [ext_resource type="Script" path="res://scripts/night/NightZoneField.gd" id="3_scri"]
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Facade_Sanitarium_A.png" id="4_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Locker_ElectricCabinet.png" id="5_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_DispatchBoard_Tin.png" id="6_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_SupplyCrates_Military.png" id="7_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Crate_Wood_Stack.png" id="8_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Brazier_OilDrum.png" id="9_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Fire_Brazier_Sheet.png" id="10_text"]
-[ext_resource type="Script" path="res://scripts/night/NightAnim.gd" id="11_scri"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Ember.png" id="12_text"]
-[ext_resource type="Script" path="res://scripts/night/NightPlayer.gd" id="13_scri"]
-[ext_resource type="Texture2D" path="res://art/10_characters/CHR_01_Aleksei/CHR_01_Aleksei_Sheet.png" id="14_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Cone_Flashlight.png" id="15_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Radial_Soft.png" id="16_text"]
-[ext_resource type="Script" path="res://scripts/night/NightSoldier.gd" id="17_scri"]
-[ext_resource type="Texture2D" path="res://art/10_characters/CHR_05_OSK/CHR_05_OSK_Sheet.png" id="18_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Cone_OSK.png" id="19_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Radial.png" id="20_text"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Facade_WindowGlow_Sanitarium.png" id="21_text"]
-[ext_resource type="Script" path="res://scripts/night/NightFlicker.gd" id="22_scri"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Snow_Particle.png" id="23_text"]
-[ext_resource type="Shader" path="res://shaders/night_post.gdshader" id="24_shad"]
-[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_FogNoise.png" id="25_text"]
-[ext_resource type="Script" path="res://scripts/night/NightOverlay.gd" id="26_scri"]
-[ext_resource type="AudioStream" path="res://art/70_audio/AMB_Wind_Blizzard_Loop.wav" id="27_audi"]
-[ext_resource type="AudioStream" path="res://art/70_audio/AMB_Fire_Crackle_Loop.wav" id="28_audi"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Archive_FileCabinet.png" id="5_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Archive_TelegraphDesk.png" id="6_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Archive_DocumentSafe.png" id="7_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Archive_RecordCrates.png" id="8_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Archive_RecordShelf.png" id="9_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Brazier_OilDrum.png" id="10_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Fire_Brazier_Sheet.png" id="11_text"]
+[ext_resource type="Script" path="res://scripts/night/NightAnim.gd" id="12_scri"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Ember.png" id="13_text"]
+[ext_resource type="Script" path="res://scripts/night/NightPlayer.gd" id="14_scri"]
+[ext_resource type="Texture2D" path="res://art/10_characters/CHR_01_Aleksei/CHR_01_Aleksei_Sheet.png" id="15_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Cone_Flashlight.png" id="16_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Radial_Soft.png" id="17_text"]
+[ext_resource type="Script" path="res://scripts/night/NightSoldier.gd" id="18_scri"]
+[ext_resource type="Texture2D" path="res://art/10_characters/CHR_05_OSK/CHR_05_OSK_Sheet.png" id="19_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Cone_OSK.png" id="20_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Light_Radial.png" id="21_text"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Facade_WindowGlow_Sanitarium.png" id="22_text"]
+[ext_resource type="Script" path="res://scripts/night/NightFlicker.gd" id="23_scri"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Snow_Particle.png" id="24_text"]
+[ext_resource type="Shader" path="res://shaders/night_post.gdshader" id="25_shad"]
+[ext_resource type="Texture2D" path="res://art/50_vfx/VFX_FogNoise.png" id="26_text"]
+[ext_resource type="Script" path="res://scripts/night/NightOverlay.gd" id="27_scri"]
+[ext_resource type="AudioStream" path="res://art/70_audio/AMB_Wind_Blizzard_Loop.wav" id="28_audi"]
+[ext_resource type="AudioStream" path="res://art/70_audio/AMB_Fire_Crackle_Loop.wav" id="29_audi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(2112, 300)
@@ -185,8 +186,8 @@ scale_max = 2.6
 color = Color(0.85, 0.9, 1, 0.3)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_41"]
-shader = ExtResource("24_shad")
-shader_parameter/fog_tex = ExtResource("25_text")
+shader = ExtResource("25_shad")
+shader_parameter/fog_tex = ExtResource("26_text")
 
 [node name="NightExplore" type="Node2D"]
 texture_filter = 2
@@ -249,7 +250,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/File0420"]
 texture = ExtResource("5_text")
 centered = false
-offset = Vector2(-42, -138)
+offset = Vector2(-108, -400)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/File0420"]
@@ -270,7 +271,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/TelegraphDesk"]
 texture = ExtResource("6_text")
 centered = false
-offset = Vector2(-95, -202)
+offset = Vector2(-271, -419)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/TelegraphDesk"]
@@ -291,7 +292,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/CopySafe"]
 texture = ExtResource("7_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-147, -396)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/CopySafe"]
@@ -312,7 +313,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsCrate"]
 texture = ExtResource("8_text")
 centered = false
-offset = Vector2(-66, -148)
+offset = Vector2(-210.5, -346)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsCrate"]
@@ -329,9 +330,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf1"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf1"]
@@ -348,9 +349,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf2"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf2"]
@@ -367,9 +368,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf3"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf3"]
@@ -386,9 +387,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf4"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf4"]
@@ -405,9 +406,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf5"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf5"]
@@ -424,9 +425,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf6"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf6"]
@@ -443,9 +444,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf7"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf7"]
@@ -462,9 +463,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf8"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf8"]
@@ -481,9 +482,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf9"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf9"]
@@ -500,9 +501,9 @@ collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/RecordsShelf10"]
-texture = ExtResource("7_text")
+texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-75, -108)
+offset = Vector2(-389, -263)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RecordsShelf10"]
@@ -519,7 +520,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="Sprite" type="Sprite2D" parent="World/Props/HeatDrum"]
-texture = ExtResource("9_text")
+texture = ExtResource("10_text")
 centered = false
 offset = Vector2(-34, -86)
 visible = false
@@ -529,20 +530,20 @@ position = Vector2(0, -57.32)
 shape = SubResource("RectangleShape2D_30")
 
 [node name="Flame" type="Sprite2D" parent="World/Props/HeatDrum"]
-texture = ExtResource("10_text")
+texture = ExtResource("11_text")
 hframes = 6
 centered = false
 offset = Vector2(-28, -84)
 position = Vector2(0, -56)
 scale = Vector2(0.58, 0.42)
-script = ExtResource("11_scri")
+script = ExtResource("12_scri")
 
 [node name="Embers" type="GPUParticles2D" parent="World/Props/HeatDrum"]
 position = Vector2(0, -60)
 amount = 20
 lifetime = 1.3
 preprocess = 2.0
-texture = ExtResource("12_text")
+texture = ExtResource("13_text")
 material = SubResource("CanvasItemMaterial_31")
 visibility_rect = Rect2(-200, -400, 400, 420)
 process_material = SubResource("ParticleProcessMaterial_32")
@@ -567,7 +568,7 @@ shape = SubResource("RectangleShape2D_35")
 collision_layer = 8
 collision_mask = 7
 motion_mode = 1
-script = ExtResource("13_scri")
+script = ExtResource("14_scri")
 position = Vector2(1834.46, 899.41)
 
 [node name="Shadow" type="Polygon2D" parent="World/Player"]
@@ -575,7 +576,7 @@ color = Color(0, 0, 0, 0.42)
 polygon = PackedVector2Array(16.00, 0.00, 14.78, 2.30, 11.31, 4.24, 6.12, 5.54, -0.00, 6.00, -6.12, 5.54, -11.31, 4.24, -14.78, 2.30, -16.00, -0.00, -14.78, -2.30, -11.31, -4.24, -6.12, -5.54, 0.00, -6.00, 6.12, -5.54, 11.31, -4.24, 14.78, -2.30)
 
 [node name="Sprite" type="Sprite2D" parent="World/Player"]
-texture = ExtResource("14_text")
+texture = ExtResource("15_text")
 hframes = 12
 vframes = 3
 offset = Vector2(0, -52)
@@ -590,7 +591,7 @@ scale = Vector2(1, 0.62)
 [node name="Pivot" type="Node2D" parent="World/Player/Flashlight"]
 
 [node name="Ground" type="PointLight2D" parent="World/Player/Flashlight/Pivot"]
-texture = ExtResource("15_text")
+texture = ExtResource("16_text")
 color = Color(1, 0.95, 0.84, 1)
 texture_scale = 0.7812
 offset = Vector2(399.97, 0)
@@ -602,7 +603,7 @@ shadow_filter_smooth = 1.5
 shadow_item_cull_mask = 1
 
 [node name="Objects" type="PointLight2D" parent="World/Player/Flashlight/Pivot"]
-texture = ExtResource("15_text")
+texture = ExtResource("16_text")
 color = Color(1, 0.95, 0.84, 1)
 texture_scale = 0.7812
 offset = Vector2(399.97, 0)
@@ -610,7 +611,7 @@ energy = 0.85
 range_item_cull_mask = 1
 
 [node name="Aura" type="PointLight2D" parent="World/Player"]
-texture = ExtResource("16_text")
+texture = ExtResource("17_text")
 texture_scale = 0.42
 color = Color(0.7, 0.8, 1, 1)
 energy = 0.42
@@ -620,7 +621,7 @@ range_item_cull_mask = 3
 collision_layer = 64
 collision_mask = 7
 motion_mode = 1
-script = ExtResource("17_scri")
+script = ExtResource("18_scri")
 position = Vector2(847.58, 505.9)
 route = PackedVector2Array(847.578, 505.9, 1551.24, 505.9)
 mode = "pingpong"
@@ -631,7 +632,7 @@ color = Color(0, 0, 0, 0.42)
 polygon = PackedVector2Array(16.00, 0.00, 14.78, 2.30, 11.31, 4.24, 6.12, 5.54, -0.00, 6.00, -6.12, 5.54, -11.31, 4.24, -14.78, 2.30, -16.00, -0.00, -14.78, -2.30, -11.31, -4.24, -6.12, -5.54, 0.00, -6.00, 6.12, -5.54, 11.31, -4.24, 14.78, -2.30)
 
 [node name="Sprite" type="Sprite2D" parent="World/OSK_ReadingRoom"]
-texture = ExtResource("18_text")
+texture = ExtResource("19_text")
 hframes = 12
 vframes = 3
 offset = Vector2(0, -52)
@@ -646,7 +647,7 @@ scale = Vector2(1, 0.62)
 [node name="Pivot" type="Node2D" parent="World/OSK_ReadingRoom/Flashlight"]
 
 [node name="Ground" type="PointLight2D" parent="World/OSK_ReadingRoom/Flashlight/Pivot"]
-texture = ExtResource("19_text")
+texture = ExtResource("20_text")
 color = Color(0.78, 0.9, 1, 1)
 texture_scale = 0.875
 offset = Vector2(448, 0)
@@ -658,7 +659,7 @@ shadow_filter_smooth = 1.5
 shadow_item_cull_mask = 1
 
 [node name="Objects" type="PointLight2D" parent="World/OSK_ReadingRoom/Flashlight/Pivot"]
-texture = ExtResource("19_text")
+texture = ExtResource("20_text")
 color = Color(0.78, 0.9, 1, 1)
 texture_scale = 0.875
 offset = Vector2(448, 0)
@@ -666,7 +667,7 @@ energy = 0.95
 range_item_cull_mask = 1
 
 [node name="Muzzle" type="PointLight2D" parent="World/OSK_ReadingRoom"]
-texture = ExtResource("20_text")
+texture = ExtResource("21_text")
 color = Color(1, 0.82, 0.55, 1)
 position = Vector2(0, -6)
 texture_scale = 0.18
@@ -677,7 +678,7 @@ range_item_cull_mask = 3
 collision_layer = 64
 collision_mask = 7
 motion_mode = 1
-script = ExtResource("17_scri")
+script = ExtResource("18_scri")
 position = Vector2(1600, 317.44)
 route = PackedVector2Array(1600, 317.44, 1856, 317.44)
 mode = "pingpong"
@@ -688,7 +689,7 @@ color = Color(0, 0, 0, 0.42)
 polygon = PackedVector2Array(16.00, 0.00, 14.78, 2.30, 11.31, 4.24, 6.12, 5.54, -0.00, 6.00, -6.12, 5.54, -11.31, 4.24, -14.78, 2.30, -16.00, -0.00, -14.78, -2.30, -11.31, -4.24, -6.12, -5.54, 0.00, -6.00, 6.12, -5.54, 11.31, -4.24, 14.78, -2.30)
 
 [node name="Sprite" type="Sprite2D" parent="World/OSK_Entrance"]
-texture = ExtResource("18_text")
+texture = ExtResource("19_text")
 hframes = 12
 vframes = 3
 offset = Vector2(0, -52)
@@ -703,7 +704,7 @@ scale = Vector2(1, 0.62)
 [node name="Pivot" type="Node2D" parent="World/OSK_Entrance/Flashlight"]
 
 [node name="Ground" type="PointLight2D" parent="World/OSK_Entrance/Flashlight/Pivot"]
-texture = ExtResource("19_text")
+texture = ExtResource("20_text")
 color = Color(0.78, 0.9, 1, 1)
 texture_scale = 0.875
 offset = Vector2(448, 0)
@@ -715,7 +716,7 @@ shadow_filter_smooth = 1.5
 shadow_item_cull_mask = 1
 
 [node name="Objects" type="PointLight2D" parent="World/OSK_Entrance/Flashlight/Pivot"]
-texture = ExtResource("19_text")
+texture = ExtResource("20_text")
 color = Color(0.78, 0.9, 1, 1)
 texture_scale = 0.875
 offset = Vector2(448, 0)
@@ -723,7 +724,7 @@ energy = 0.95
 range_item_cull_mask = 1
 
 [node name="Muzzle" type="PointLight2D" parent="World/OSK_Entrance"]
-texture = ExtResource("20_text")
+texture = ExtResource("21_text")
 color = Color(1, 0.82, 0.55, 1)
 position = Vector2(0, -6)
 texture_scale = 0.18
@@ -733,19 +734,19 @@ range_item_cull_mask = 3
 [node name="Lights" type="Node2D" parent="."]
 
 [node name="FacadeGlow" type="PointLight2D" parent="Lights"]
-texture = ExtResource("21_text")
+texture = ExtResource("22_text")
 position = Vector2(1056, -82.73)
 energy = 1.15
 range_item_cull_mask = 3
 
 [node name="BrazierRoute" type="Node2D" parent="Lights" groups=["night_warm"]]
 position = Vector2(1734.62, 902.23)
-script = ExtResource("22_scri")
+script = ExtResource("23_scri")
 mode = "fire"
 metadata/radius = 2.6
 
 [node name="Ground" type="PointLight2D" parent="Lights/BrazierRoute"]
-texture = ExtResource("20_text")
+texture = ExtResource("21_text")
 color = Color(1, 0.62, 0.32, 1)
 texture_scale = 1.5
 energy = 1.55
@@ -756,7 +757,7 @@ shadow_filter_smooth = 1.5
 shadow_item_cull_mask = 3
 
 [node name="Objects" type="PointLight2D" parent="Lights/BrazierRoute"]
-texture = ExtResource("20_text")
+texture = ExtResource("21_text")
 color = Color(1, 0.62, 0.32, 1)
 texture_scale = 1.3
 energy = 1.25
@@ -783,7 +784,7 @@ position_smoothing_speed = 6.0
 amount = 900
 lifetime = 8.0
 preprocess = 8.0
-texture = ExtResource("23_text")
+texture = ExtResource("24_text")
 local_coords = false
 visibility_rect = Rect2(-1300, -900, 2600, 1800)
 process_material = SubResource("ParticleProcessMaterial_39")
@@ -796,7 +797,7 @@ position = Vector2(960, 540)
 amount = 110
 lifetime = 3.0
 preprocess = 3.0
-texture = ExtResource("23_text")
+texture = ExtResource("24_text")
 visibility_rect = Rect2(-1200, -800, 2400, 1600)
 process_material = SubResource("ParticleProcessMaterial_40")
 
@@ -818,7 +819,7 @@ follow_viewport_enabled = true
 
 [node name="Overlay" type="Node2D" parent="OverlayLayer"]
 texture_filter = 2
-script = ExtResource("26_scri")
+script = ExtResource("27_scri")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 10
@@ -832,11 +833,11 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Wind" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("27_audi")
+stream = ExtResource("28_audi")
 volume_db = -9.0
 
 [node name="FireAudio" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(1734.62, 908.23)
-stream = ExtResource("28_audi")
+stream = ExtResource("29_audi")
 max_distance = 900.0
 volume_db = -2.0

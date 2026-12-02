@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Ground_NightGreenhouse_Baked.png" id="2_text"]
 [ext_resource type="Script" path="res://scripts/night/NightZoneField.gd" id="3_scri"]
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Facade_Town_A.png" id="4_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Crate_Wood_Stack.png" id="5_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Locker_ElectricCabinet.png" id="6_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Greenhouse_RyeCrate.png" id="5_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Greenhouse_SeedLocker.png" id="6_text"]
 [ext_resource type="Texture2D" path="res://art/30_props/PRP_SupplyCrates_Military.png" id="7_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_ColdStore_Chest.png" id="8_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Canteen_BenchTable.png" id="9_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Greenhouse_WaterChest.png" id="8_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Greenhouse_RyeBed.png" id="9_text"]
 [ext_resource type="Texture2D" path="res://art/30_props/PRP_Brazier_OilDrum.png" id="10_text"]
 [ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Fire_Brazier_Sheet.png" id="11_text"]
 [ext_resource type="Script" path="res://scripts/night/NightAnim.gd" id="12_scri"]
@@ -241,7 +241,7 @@ metadata/interact_offset = Vector2(-136.819, 6.1)
 [node name="Sprite" type="Sprite2D" parent="World/Props/RyeCrate"]
 texture = ExtResource("5_text")
 centered = false
-offset = Vector2(-66, -148)
+offset = Vector2(-174.5, -335)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/RyeCrate"]
@@ -262,7 +262,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/SeedLocker"]
 texture = ExtResource("6_text")
 centered = false
-offset = Vector2(-42, -138)
+offset = Vector2(-160.5, -790)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SeedLocker"]
@@ -302,7 +302,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/WaterChest"]
 texture = ExtResource("8_text")
 centered = false
-offset = Vector2(-105, -144)
+offset = Vector2(-209.5, -386)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/WaterChest"]
@@ -321,7 +321,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed1"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed1"]
@@ -340,7 +340,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed2"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed2"]
@@ -359,7 +359,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed3"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed3"]
@@ -378,7 +378,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed4"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed4"]
@@ -397,7 +397,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed5"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed5"]
@@ -416,7 +416,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed6"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed6"]
@@ -435,7 +435,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed7"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed7"]
@@ -454,7 +454,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed8"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed8"]
@@ -473,7 +473,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/PlantBed9"]
 texture = ExtResource("9_text")
 centered = false
-offset = Vector2(-170, -124)
+offset = Vector2(-525, -352)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/PlantBed9"]
