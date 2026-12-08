@@ -86,7 +86,7 @@ const PROLOGUE := [
 	{"img": CG + "cg_intro_lana_receipt_v3.jpg", "focus": Vector2(0.55, 0.43),
 		"zh": "铁壳号已经跑过六趟。拉娜在筛查时被带走，隔天才送来她的红码转运回执。\n档案编号 0420，去向栏被黑章整个盖住了。",
 		"en": "The Buran had already made six runs. Lana was taken at screening. Her red-code transfer receipt came the following day.\nFile 0420. A black stamp covers the destination field."},
-	{"img": CG + "cg_intro_mother.jpg", "focus": Vector2(0.6, 0.55),
+	{"img": CG + "cg_apartment_mother_reassurance_alt.jpg", "focus": Vector2(0.6, 0.55),
 		"zh": "卡佳：阿廖沙……拉娜还没回电报吗？\n你把转运单折好，塞进大衣内袋。\n阿列克谢：妈，铁路医院派她去外地支援医疗了。等忙完这阵，她就回来。",
 		"en": "Katya: Alyosha... still no telegram from Lana?\nYou fold the transfer notice and slip it into your inside coat pocket.\nAleksei: Mama, the railway hospital sent her out of town to help a medical team. She'll be home when the work is done."},
 	{"img": "res://art/60_ui/opening_courtyard.png", "focus": Vector2(0.62, 0.6),
@@ -550,6 +550,9 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			return pages
 		"mine_inscriptions":
 			return [
+				{"img": CG + "cg_mine_no3_wall_inscription_v1.png", "focus": Vector2(0.52, 0.48),
+					"zh": "爆破面上的红漆标语被凿开一道口子。底下露出的刻痕不是产量记号，而是矿工留下的警告。",
+					"en": "A gouge cuts through the red slogan on the blast face. Beneath it, the marks are not production tallies, but a warning left by the miners."},
 				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "focus": Vector2(0.56, 0.48), "zoom": Vector2(1.02, 1.1),
 					"zh": "红漆庆功标语刷在爆破面上。旁边的测绘工具箱翻倒了，一台摔裂的便携磁带记录器停在最后几分钟。",
 					"en": "A red-painted victory slogan spans the blast face. A surveyor's toolbox lies overturned beside it, with a cracked portable tape recorder stopped in its final minutes."},
@@ -626,7 +629,7 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			var outcome_text_zh := "你把焚化记录的底片带回 602 室。"
 			var outcome_text_en := "You bring the negative of the burn record back to Room 602."
 			if bool(context.get("yelena_present", false)):
-				manor_img = CG + "cg_manor_yelena_zhukov_confront_v1.png"
+				manor_img = CG + "cg_manor_vault_evidence_yelena_alt.jpg" if outcome_plan == "evidence" else CG + "cg_manor_yelena_zhukov_confront_v1.png"
 			if outcome_plan == "trade":
 				outcome_text_zh = "配给跟你回了 602 室。老谢苗的位置留在茹科夫的账上。"
 				outcome_text_en = "The ration reaches Room 602 with you. Old Semyon's location stays in Zhukov's ledger."
@@ -639,11 +642,14 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 					outcome_text_en = "The cellar workers escaped along the wall. The lock box bolt hangs where it was."
 			return [{"img": manor_img, "focus": Vector2(0.52, 0.5), "zh": outcome_text_zh, "en": outcome_text_en}]
 		"archive_copy":
-			return [{
-				"img": CG + "cg_archive_0420_dispatch_copy.jpg", "focus": Vector2(0.56, 0.53),
-				"zh": "你从档案馆带回 0420 号退件底单。销账栏空着，随附的编组单被另一只手抽走了。",
-				"en": "You bring back the returned dispatch copy for File 0420. The closure field is blank. Someone pulled the attached consist sheet.",
-			}]
+			return [
+				{"img": CG + "cg_archive_record_discovery_alt.jpg", "focus": Vector2(0.55, 0.5),
+					"zh": "铁柜最深处卡着一份冻硬的档案。阿列克谢和帕维尔合力抽出文件，桌上的钥匙碰响了电报机。",
+					"en": "A frozen file is wedged at the back of the iron cabinet. Aleksei and Pavel pull it free together; a key rattles against the telegraph desk."},
+				{"img": CG + "cg_archive_0420_dispatch_copy.jpg", "focus": Vector2(0.56, 0.53),
+					"zh": "你从档案馆带回 0420 号退件底单。销账栏空着，随附的编组单被另一只手抽走了。",
+					"en": "You bring back the returned dispatch copy for File 0420. The closure field is blank. Someone pulled the attached consist sheet."},
+			]
 		"station_route":
 			return [
 				{"img": CG + "cg_station_handover_desk_solo.jpg", "focus": Vector2(0.52, 0.54),
@@ -706,6 +712,9 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 					{"img": CG + "cg_broadcast_city_listeners_dawn_alt.jpg", "focus": Vector2(0.5, 0.56),
 						"zh": "街对面有人把收音机搬到窗边，在旧配给单背面写下「拉娜」。铅笔停了一下，又添上她的姓。",
 						"en": "Across the street, someone brings a radio to the window and writes “Lana” on the back of a ration slip. The pencil pauses, then adds her surname."},
+					{"img": CG + "cg_station_workers_listen_broadcast_alt.jpg", "focus": Vector2(0.52, 0.5),
+						"zh": "西站候车室里，伊万放下信号灯。工人和旅客停在结霜的窗边，听完拉娜念出的名字。",
+						"en": "In the West Yard waiting room, Ivan lowers his signal lantern. Workers and travelers stand by the frosted windows and listen as Lana reads the names."},
 				]
 			return [
 				{"img": operator_img, "focus": Vector2(0.5, 0.5),

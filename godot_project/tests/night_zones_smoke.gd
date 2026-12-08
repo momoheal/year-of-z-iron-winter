@@ -9,7 +9,7 @@ extends SceneTree
 ##   4) 黑市：在黑区里、摊主与幸存者都在黑区、一夜只换一次、罐头换弹药真的到账。
 ##   5) 火苗：油桶的火不再高过模型（Flame 的 scale / 世界坐标顶点的硬上限）。
 ##
-## 全程直接调方法，不依赖帧循环。
+## 黑市开窗覆盖点按互动，其余场景规则直接核对。
 
 var passes: int = 0
 var failures: Array[String] = []
@@ -74,7 +74,7 @@ func _run() -> void:
 	_parser()
 	for name in SCENES.keys():
 		_level(name)
-	_market()
+	await _market()
 	_coldstore()
 	_canteen()
 	_sanitarium()
@@ -258,6 +258,36 @@ func _market() -> void:
 	s.reserve["rifle"] = 0
 	_assert(not s.trade_market(mk), "没罐头 → 摊主不换")
 	_assert(int(s.reserve["rifle"]) == 0, "没成交就不该到账")
+
+	# 出发带的是双管，途中另捡一支步枪。模拟在摊位按一次 E，再从报价成交。
+	var bridge := root.get_node("RaidBridge")
+	bridge.begin(preload("res://scripts/CampaignSim.gd").new(), {"weapon": {"id": "shotgun"}})
+	s.in_campaign = true
+	s.night_left = 100.0
+	s._add_weapon("shotgun")
+	var cap := int(preload("res://scripts/night/Arsenal.gd").spec("shotgun")["reserve_max"])
+	s.reserve["shotgun"] = cap - 2
+	s.cans = 3
+	s.player.global_position = mk.global_position
+	await process_frame
+	Input.action_press("interact")
+	await process_frame
+	Input.action_release("interact")
+	_assert(s.state == "interaction" and s.interaction_kind == "market", "摊前点按 E 打开交易")
+	if s.interaction_kind == "market":
+		_assert(s._interaction_actions.get_child(0).text.contains("2 发"), "报价显示能装下的两发弹药")
+		s._choose_interaction(0)
+	else:
+		s.trade_market(mk)
+	_assert(int(s.reserve["shotgun"]) == cap and int(s.reserve["rifle"]) == 0 and s.cans == 2,
+		"成交只补报价的枪，按实际容量入账")
+	bridge.cfg["weapon"] = {"id": "crowbar"}
+	s.market_used = false
+	s.weapons.assign(["crowbar", "pistol"])
+	s.reserve["pistol"] = 0
+	_assert(s.trade_market(mk) and int(s.reserve["pistol"]) > 0 and int(s.reserve["rifle"]) == 0,
+		"携撬棍出门也能给手中已有的 TT 买弹药")
+	bridge.clear()
 
 	for c in root.get_children():
 		if c.name == "NightExplore":

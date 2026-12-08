@@ -779,7 +779,7 @@ const PASHA_EPILOGUE_EN := "At Eagle's Crag, eighteen-year-old Pasha turns his r
 # ============================================================================
 const TEXT := {
 	"zh": {
-		"title": "《Z年纪事：凛冬铁轨》", "subtitle": "探索循环 DEMO · 无美术灰盒 · GODOT 4 移植版",
+		"title": "《Z年纪事：凛冬铁轨》", "subtitle": "探索循环 DEMO · Godot 4 移植版",
 		"tagline": "在诺沃斯克-17，电传机的绿灯证明配给已经抵达，档案上的划线证明一个人从未活过。",
 		"start": "进入 602 室（开始）", "help": "操作说明", "logbook": "工作日志",
 		"base_title": "据点 · 第3居住区 赫鲁晓夫楼 602 室",
@@ -812,7 +812,7 @@ const TEXT := {
 		"a1": "冒险喂他阿司匹林与温水，等他醒来", "a2": "贴墙绕行，把他的哭声留给黑暗", "a3": "一撬棍让他安静，再搜走他的罐头",
 	},
 	"en": {
-		"title": "Year of Z: Iron Winter", "subtitle": "Exploration Loop DEMO · Zero-Art Greybox · Godot 4 port",
+		"title": "Year of Z: Iron Winter", "subtitle": "Exploration Loop DEMO · Godot 4 port",
 		"tagline": "In Novorsk-17, a green teletype light proves the rations arrived; a stroke through a file number proves a person never lived.",
 		"start": "Enter Room 602 (Start)", "help": "Controls", "logbook": "Logbook",
 		"base_title": "Base · Khrushchyovka Block 3, Apt 602",

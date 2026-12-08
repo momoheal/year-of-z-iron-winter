@@ -38,6 +38,9 @@ const SIGNAL := Color("d9a326")       # 钠灯：可疑 / 提示
 const FROST := Color("8fb4c4")        # 霜蓝：冷静读数
 const CRT := Color("63d18a")          # 电传绿：只有电传机配用
 const ASH := Color("6d7173")          # 灰：已勘 / 失效
+const TITLE := Color("e3ddcd")        # 标题骨白：比 BONE 亮一档，面板标题 / 关键读数（战役 HUD 原有字面量收敛）
+const MUTED := Color("6d6f66")        # 暗注释：说明小字、未激活项（战役 HUD 原有字面量收敛）
+const SLATE := Color("94a3b8")        # 石板灰：中性浮字 / 回绝提示（夜潜原有字面量收敛）
 
 
 # ============================================================================
@@ -53,8 +56,8 @@ static func display_font() -> SystemFont:
 	f.font_names = PackedStringArray([
 		"Oswald", "Bebas Neue", "Barlow Condensed", "Bahnschrift Condensed",
 		"DIN Condensed", "Roboto Condensed", "Arial Narrow", "Impact",
-		"Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "SimHei",
-		"PingFang SC", "Segoe UI", "Arial",
+		"Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Microsoft YaHei UI", "SimHei",
+		"PingFang SC", "WenQuanYi Micro Hei", "SimSun", "Segoe UI", "Arial",
 	])
 	f.font_weight = 700
 	_fonts["display"] = f
@@ -69,8 +72,8 @@ static func mono_font() -> SystemFont:
 	f.font_names = PackedStringArray([
 		"JetBrains Mono", "Cascadia Mono", "Consolas", "DejaVu Sans Mono",
 		"Liberation Mono", "Courier New",
-		"Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "SimHei",
-		"PingFang SC", "Segoe UI", "Arial",
+		"Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Microsoft YaHei UI", "SimHei",
+		"PingFang SC", "WenQuanYi Micro Hei", "SimSun", "Segoe UI", "Arial",
 	])
 	f.font_weight = 500
 	_fonts["mono"] = f
@@ -84,8 +87,8 @@ static func body_font() -> SystemFont:
 	var f := SystemFont.new()
 	f.font_names = PackedStringArray([
 		"Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
-		"Microsoft YaHei", "SimHei", "PingFang SC",
-		"Segoe UI", "Arial",
+		"Microsoft YaHei", "Microsoft YaHei UI", "SimHei", "PingFang SC",
+		"WenQuanYi Micro Hei", "SimSun", "Segoe UI", "Arial",
 	])
 	_fonts["body"] = f
 	return f

@@ -38,7 +38,10 @@ func _run() -> void:
 			raid._coach._process(0.1)
 			check(raid._coach._heading.text.contains("OSK"), "first OSK contact interrupts the current lesson")
 		raid.pack.clear()
-		raid._finish_search(sealed_meds)
+		if reason == "extracted":
+			await _check_full_pack(raid, sealed_meds)
+		else:
+			raid._finish_search(sealed_meds)
 		raid._refresh_hud()
 		check(raid.mission_marker_optional and raid.mission_marker == raid._m_px([33.9, 10.65]),
 			"packing fluid reveals the optional north-awning marker")
@@ -83,6 +86,54 @@ func _run() -> void:
 		raid.free()
 	print("==== RESULT: %d passed, %d failed ====" % [passes, failures])
 	quit(1 if failures else 0)
+
+
+func _check_full_pack(raid: Node, crate: Node2D) -> void:
+	raid.bag_max = 4
+	raid.pack.assign(["water", "scrap", "band", "scrap"])
+	raid.player.global_position = raid.interact_point(crate)
+	Input.action_press("interact")
+	raid._update_interact(5.0)
+	Input.action_release("interact")
+	check(raid.state == "interaction", "full pack opens a choice at the medicine crate")
+	if raid.state != "interaction":
+		return
+	check(not bool(crate.get_meta("searched", false)), "preview leaves the crate available")
+	raid._choose_interaction(0)
+	check(raid.state == "interaction" and raid.pack.size() == 4, "exchange needs an explicit selection")
+	raid._choose_interaction(1)
+	raid._refresh_hud()
+	check(raid.pack == ["water", "scrap", "band", "scrap"] and raid.nearest_container() == crate
+		and raid.mission_marker == raid.interact_point(crate), "leaving keeps the pack and the medicine objective")
+	Input.action_press("interact")
+	raid._update_interact(5.0)
+	Input.action_release("interact")
+	var picker := raid._interaction_panel.find_child("SupplyToLeave", true, false) as OptionButton
+	check(picker != null and picker.item_count == 4, "each distinct supply appears once alongside the prompt")
+	if picker == null:
+		return
+	await _tap(KEY_ENTER)
+	check(picker.get_popup().visible, "Enter opens the focused supply list")
+	await _tap(KEY_DOWN)
+	await _tap(KEY_ENTER)
+	await _tap(KEY_1)
+	check(raid.state == "play" and raid.pack == ["water", "band", "scrap", "dial"],
+		"only the selected unit is exchanged for fluid")
+	raid._finish_search(crate)
+	check(raid.pack.count("dial") == 1 and raid.nearest_container() != crate, "settled crate awards only once")
+
+
+func _tap(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.physical_keycode = code
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	var released := event.duplicate() as InputEventKey
+	released.pressed = false
+	Input.parse_input_event(released)
+	await process_frame
 
 
 func _check_ash_intro() -> void:

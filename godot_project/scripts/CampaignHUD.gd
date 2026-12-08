@@ -297,7 +297,7 @@ func _sb(bg: Color, border: Color, _radius: int = 8, border_w: int = 1) -> Style
 	sb.content_margin_bottom = 10
 	return sb
 
-func _label(txt: String, size: int = 14, col: Color = Color("#d8d1bf")) -> Label:
+func _label(txt: String, size: int = 14, col: Color = SovietUI.BONE) -> Label:
 	var l := Label.new()
 	l.text = txt
 	l.add_theme_font_override("font", font)
@@ -315,7 +315,7 @@ func _rich(size: int = 14) -> RichTextLabel:
 	r.add_theme_font_override("bold_font", font)
 	r.add_theme_font_size_override("normal_font_size", size)
 	r.add_theme_font_size_override("bold_font_size", size)
-	r.add_theme_color_override("default_color", Color("#d8d1bf"))
+	r.add_theme_color_override("default_color", SovietUI.BONE)
 	return r
 
 func _btn(txt: String, cb: Callable, primary: bool = false) -> Button:
@@ -366,7 +366,7 @@ func _bar(pct: float, col: Color, h: float = 10.0) -> ProgressBar:
 
 func _sep() -> Control:
 	var c := ColorRect.new()
-	c.color = Color("#22282b")
+	c.color = SovietUI.PLATE
 	c.custom_minimum_size = Vector2(0, 1)
 	return c
 
@@ -653,10 +653,43 @@ func _rebuild_body() -> void:
 		_:
 			_build_title()
 
-func _update_live() -> void:
-	if sim.phase != "raid" or sim.raid == null:
+## 节点化夜潜：出发剧情播放期间、切进夜潜场景之前的那几帧，显示一张出发简报（以前是空白 / 无用的灰盒地图）。
+func _build_departure_card() -> void:
+	if sim.raid == null:
 		return
-	var R = sim.raid
+	var loc: Dictionary = sim.raid.loc
+	# 可读性：不透明沥青黑底 + 氧化黄铜边，压在深色楼体前也有足够对比；宽 880，正文 ≥ 18 px 骨白
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", SovietUI.plate(SovietUI.INK, SovietUI.OCHRE_DIM, 2, 16))
+	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	card.offset_left = -440
+	card.offset_right = 440
+	card.offset_top = -40                     # 高度随内容：从底边往上长
+	card.offset_bottom = -40
+	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var v := _vbox(10)
+	v.add_theme_constant_override("separation", 10)
+	var pad_top := Control.new()
+	pad_top.custom_minimum_size = Vector2(0, 4)
+	v.add_child(pad_top)
+	v.add_child(_label(_tr("出发", "DEPARTING"), FONT_SIZES["h3"], SovietUI.OCHRE))
+	v.add_child(_label(String(loc.get("zh" if sim.lang == "zh" else "en", loc.get("id", ""))), 28, SovietUI.BONE))
+	var mate_txt := _tr("独自出发", "Alone")
+	if String(sim.raid.mate_id) != "":
+		var md: Dictionary = Data.mate(String(sim.raid.mate_id))
+		mate_txt = String(md.get("zh" if sim.lang == "zh" else "en", sim.raid.mate_id))
+	v.add_child(_label(_tr("同行：%s  ·  背包 %d 格", "With: %s  ·  Pack %d slots") % [mate_txt, int(sim.raid.pack_max)],
+		18, SovietUI.BONE))
+	var pad_bottom := Control.new()
+	pad_bottom.custom_minimum_size = Vector2(0, 4)
+	v.add_child(pad_bottom)
+	card.add_child(v)
+	body.add_child(card)
+
+func _update_live() -> void:
+	if sim.phase != "raid" or sim.greybox_raid() == null:
+		return
+	var R = sim.greybox_raid()
 	var p = R.player
 	if _live.has("clock"):
 		(_live["clock"] as Label).text = R.clock_text()
@@ -708,9 +741,9 @@ func _update_live() -> void:
 		(_live["choice"] as PanelContainer).visible = R.choice_open
 
 func _pack_text() -> String:
-	if sim.raid == null:
+	if sim.greybox_raid() == null:
 		return ""
-	var R = sim.raid
+	var R = sim.greybox_raid()
 	var parts: Array[String] = []
 	var counts: Dictionary = {}
 	for id in R.pack:
@@ -784,7 +817,7 @@ func _build_title() -> void:
 		+ "Q 热水 · H 绷带 · G 扔空罐 · R 装弹 · Tab 日志 · Esc 取消",
 		"WASD move · Ctrl sneak · Shift sprint · mouse aim · Space/LMB attack · hold E interact\n" \
 		+ "Q water · H bandage · G throw tin · R reload · Tab logbook · Esc cancel"),
-		FONT_SIZES["small"], Color("#6d6f66")))
+		FONT_SIZES["small"], SovietUI.MUTED))
 	p.add_child(pv)
 	c.add_child(p)
 
@@ -1070,7 +1103,7 @@ func _build_base() -> void:
 	var objective := _panel()
 	var objective_copy := _vbox(4)
 	objective.add_child(objective_copy)
-	objective_copy.add_child(_label(_tr("当前目标", "Current objective"), FONT_SIZES["small"], Color("#c8a257")))
+	objective_copy.add_child(_label(_tr("当前目标", "Current objective"), FONT_SIZES["small"], SovietUI.OCHRE))
 	objective_copy.add_child(_label(sim.objective_text(), FONT_SIZES["body"], SovietUI.BONE))
 	if sim.last_report.has("checked_north_awning"):
 		var fluid := int(sim.last_report.get("gained", {}).get("dial", 0))
@@ -1118,7 +1151,7 @@ func _confirm_end_search() -> void:
 func _mate_row(id: String, ic: String, name: String, desc: String, unlocked: bool) -> Control:
 	var sel: bool = sim.mate == id
 	var p := PanelContainer.new()
-	var border := Color("#63d18a") if sel else Color("#343c3f")
+	var border := SovietUI.CRT if sel else SovietUI.STEEL
 	p.add_theme_stylebox_override("panel", _sb(Color("#0b0d0e"), border, 8))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var h := _hbox(10)
@@ -1130,11 +1163,11 @@ func _mate_row(id: String, ic: String, name: String, desc: String, unlocked: boo
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		h.add_child(tr)
 	else:
-		h.add_child(_label(_tr("锁定", "LOCKED") if not unlocked else ic, 22, Color("#928c7c")))
+		h.add_child(_label(_tr("锁定", "LOCKED") if not unlocked else ic, 22, SovietUI.BONE_DIM))
 	var v := _vbox(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(_label(name, FONT_SIZES["body"], Color("#e3ddcd") if unlocked else Color("#6d6f66")))
-	v.add_child(_label(desc, FONT_SIZES["small"], Color("#6d6f66")))
+	v.add_child(_label(name, FONT_SIZES["body"], SovietUI.TITLE if unlocked else SovietUI.MUTED))
+	v.add_child(_label(desc, FONT_SIZES["small"], SovietUI.MUTED))
 	h.add_child(v)
 	p.add_child(h)
 	if unlocked:
@@ -1149,14 +1182,14 @@ func _weapon_row(w: Dictionary) -> Control:
 	var own: bool = sim.weapon_owned(w)
 	var got: int = sim.weapon_parts(w)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _sb(Color("#0b0d0e"), Color("#2a3a2a") if own else Color("#22282b"), 7))
+	p.add_theme_stylebox_override("panel", _sb(Color("#0b0d0e"), Color("#2a3a2a") if own else SovietUI.PLATE, 7))
 	var h := _hbox(10)
-	h.add_child(_label(String(w["ic"]), 22, Color("#e3ddcd") if own else Color("#4b4843")))
+	h.add_child(_label(String(w["ic"]), 22, SovietUI.TITLE if own else Color("#4b4843")))
 	var v := _vbox(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var top := _hbox(8)
 	var nm := _label(String(w["zh"] if sim.lang == "zh" else w["en"]), FONT_SIZES["body"],
-		Color("#e3ddcd") if own else Color("#6d6f66"))
+		SovietUI.TITLE if own else SovietUI.MUTED)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(nm)
 	if own and sim.weapon_displayable(w):
@@ -1166,14 +1199,14 @@ func _weapon_row(w: Dictionary) -> Control:
 		display.disabled = not displayed and sim.base_display.size() >= 4
 		top.add_child(display)
 	elif own:
-		top.add_child(_label(_tr("非实物", "NOT PHYSICAL"), FONT_SIZES["small"], Color("#6d6f66")))
+		top.add_child(_label(_tr("非实物", "NOT PHYSICAL"), FONT_SIZES["small"], SovietUI.MUTED))
 	var pips := ""
 	for part in w.get("parts", []):
 		pips += "●" if int(sim.stash.get(String(part), 0)) > 0 else "○"
 	if pips != "":
-		top.add_child(_label(pips, FONT_SIZES["body"], Color("#c8a257")))
+		top.add_child(_label(pips, FONT_SIZES["body"], SovietUI.OCHRE))
 	v.add_child(top)
-	v.add_child(_label(String(w["note_zh"] if sim.lang == "zh" else w["note_en"]), FONT_SIZES["small"], Color("#6d6f66")))
+	v.add_child(_label(String(w["note_zh"] if sim.lang == "zh" else w["note_en"]), FONT_SIZES["small"], SovietUI.MUTED))
 	if not own:
 		var need := []
 		for part in w.get("parts", []):
@@ -1248,7 +1281,7 @@ func _build_map() -> void:
 	var L: Dictionary = sim.location(sim.selected_loc)
 	if L.is_empty():
 		rv.add_child(_label(_tr("在地图上点选一个目标。", "Select a target on the map."),
-			FONT_SIZES["h3"], Color("#928c7c")))
+			FONT_SIZES["h3"], SovietUI.BONE_DIM))
 		var back := _btn(_tr("返回基地（Esc 取消）", "Back to base"), func(): sim.phase = "base")
 		rv.add_child(back)
 		right.add_child(rv)
@@ -1258,9 +1291,9 @@ func _build_map() -> void:
 	var ok: bool = sim.loc_unlocked(L)
 	var st: Dictionary = sim.node_state(String(L["id"]))
 	var title := _hbox(10)
-	title.add_child(_label(sim.node_title(L), 26, Color("#e3ddcd")))
+	title.add_child(_label(sim.node_title(L), 26, SovietUI.TITLE))
 	if String(L.get("story", "")) != "":
-		title.add_child(_chip(_tr("▲ 主线", "▲ STORY"), Color("#c8a257"), Color("#e0bf7e")))
+		title.add_child(_chip(_tr("▲ 主线", "▲ STORY"), SovietUI.OCHRE, Color("#e0bf7e")))
 	rv.add_child(title)
 
 	# 俯视成图用于出发前辨认地点；正式潜行场景仍使用各自的碰撞与巡逻布局。
@@ -1280,13 +1313,13 @@ func _build_map() -> void:
 
 
 	var chips := _hbox(8)
-	chips.add_child(_label(_tr("危险", "DANGER"), FONT_SIZES["small"], Color("#6d6f66")))
+	chips.add_child(_label(_tr("危险", "DANGER"), FONT_SIZES["small"], SovietUI.MUTED))
 	var dots := ""
 	for k in 5:
 		dots += "●" if k < int(L["dg"]) else "○"
-	chips.add_child(_label(dots, 16, Color("#b8281c")))
+	chips.add_child(_label(dots, 16, SovietUI.BLOOD_LIT))
 	chips.add_child(_label(_tr("路程 ", "TIME ") + "%d %s" % [sim.travel_minutes(L), _tr("分", "m")],
-		FONT_SIZES["body"], Color("#928c7c")))
+		FONT_SIZES["body"], SovietUI.BONE_DIM))
 	var cold_level := int(round(float(L["cold"]) * 3.0))
 	chips.add_child(_label(_tr("寒冷 ×%d", "COLD ×%d") % cold_level,
 		FONT_SIZES["body"], Color("#b2ab9f")))
@@ -1330,18 +1363,18 @@ func _build_map() -> void:
 	rv.add_child(_label(hint, FONT_SIZES["body"], Color("#b4ad9c")))
 	if int(st.get("visits", 0)) == 0:
 		rv.add_child(_label(_tr("（未踏足：只听人说，没亲眼见过。）", "(Unvisited: rumour only, nothing verified.)"),
-			FONT_SIZES["small"], Color("#6d6f66")))
+			FONT_SIZES["small"], SovietUI.MUTED))
 	if not ok:
 		var why: String = sim.lock_reason(L)
 		if why != "":
 			var lp := PanelContainer.new()
-			lp.add_theme_stylebox_override("panel", _sb(Color("#1a1510"), Color("#8c7139"), 6))
+			lp.add_theme_stylebox_override("panel", _sb(Color("#1a1510"), SovietUI.OCHRE_DIM, 6))
 			lp.add_child(_label(_tr("未解锁 · ", "LOCKED · ") + why, FONT_SIZES["small"], Color("#e0bf7e")))
 			rv.add_child(lp)
 
 	rv.add_child(_sep())
 	rv.add_child(_label(_tr("同行（每夜只能带 1 名）", "COMPANION (one per night)"),
-		FONT_SIZES["small"], Color("#6d6f66")))
+		FONT_SIZES["small"], SovietUI.MUTED))
 	var mrow := _hbox(6)
 	mrow.add_child(_mate_chip("none", _tr("独自", "SOLO"), true))
 	for m in Data.MATES:
@@ -1352,7 +1385,7 @@ func _build_map() -> void:
 
 	rv.add_child(_sep())
 	rv.add_child(_label(_tr("携带物（从库存扣除）", "SORTIE LOADOUT (taken from stash)"),
-		FONT_SIZES["small"], Color("#6d6f66")))
+		FONT_SIZES["small"], SovietUI.MUTED))
 	var lrow := _hbox(8)
 	for k in ["can", "water", "asp", "band"]:
 		lrow.add_child(_load_slot(String(k)))
@@ -1395,19 +1428,19 @@ func _mate_chip(id: String, txt: String, is_none: bool) -> Control:
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", 20)
 	if sel:
-		b.add_theme_stylebox_override("normal", _sb(Color("#193024"), Color("#63d18a"), 7))
+		b.add_theme_stylebox_override("normal", _sb(Color("#193024"), SovietUI.CRT, 7))
 	return b
 
 func _load_slot(id: String) -> Control:
 	var p := _panel()
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var v := _vbox(4)
-	v.add_child(_label("%s %s" % [sim.item_icon(id), sim.item_name(id)], FONT_SIZES["small"], Color("#d8d1bf")))
+	v.add_child(_label("%s %s" % [sim.item_icon(id), sim.item_name(id)], FONT_SIZES["small"], SovietUI.BONE))
 	v.add_child(_label(_tr("库存 %d", "stock %d") % int(sim.stash.get(id, 0)),
-		FONT_SIZES["small"], Color("#6d6f66")))
+		FONT_SIZES["small"], SovietUI.MUTED))
 	var row := _hbox(4)
 	row.add_child(_btn("−", func(): _adjust_load(id, -1)))
-	var mid := _label(str(int(sim.load.get(id, 0))), FONT_SIZES["body"], Color("#e3ddcd"))
+	var mid := _label(str(int(sim.load.get(id, 0))), FONT_SIZES["body"], SovietUI.TITLE)
 	mid.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(mid)
@@ -1447,7 +1480,8 @@ func show_departure_error() -> void:
 # 夜潜 HUD
 # ============================================================================
 func _build_raid_hud() -> void:
-	if sim.raid == null:
+	if sim.greybox_raid() == null:
+		_build_departure_card()
 		return
 	_live.clear()
 	# ---- 左上：时钟 / 生命体征 ----
@@ -1455,15 +1489,15 @@ func _build_raid_hud() -> void:
 	tl.custom_minimum_size = Vector2(380, 0)
 	var tv := _vbox(6)
 	var hrow := _hbox(10)
-	hrow.add_child(_label(_tr("夜", "TIME"), FONT_SIZES["small"], Color("#c8a257")))
-	var clock := _label(sim.raid.clock_text(), 24, Color("#e3ddcd"))
+	hrow.add_child(_label(_tr("夜", "TIME"), FONT_SIZES["small"], SovietUI.OCHRE))
+	var clock := _label(sim.greybox_raid().clock_text(), 24, SovietUI.TITLE)
 	_live["clock"] = clock
 	hrow.add_child(clock)
-	var loc_now: Dictionary = sim.raid.loc
-	hrow.add_child(_chip(String(loc_now["zh"] if sim.lang == "zh" else loc_now["en"]), Color("#343c3f")))
+	var loc_now: Dictionary = sim.greybox_raid().loc
+	hrow.add_child(_chip(String(loc_now["zh"] if sim.lang == "zh" else loc_now["en"]), SovietUI.STEEL))
 	tv.add_child(hrow)
 	var nrow := _hbox(8)
-	var night := _bar(100.0 * sim.raid.night_left / maxf(1.0, sim.raid.night_max), Color("#b2ab9f"), 8)
+	var night := _bar(100.0 * sim.greybox_raid().night_left / maxf(1.0, sim.greybox_raid().night_max), Color("#b2ab9f"), 8)
 	night.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	night.custom_minimum_size = Vector2(180, 8)
 	_live["night"] = night
@@ -1503,8 +1537,8 @@ func _build_raid_hud() -> void:
 	tv.add_child(vitals)
 
 	var stam_row := _hbox(8)
-	stam_row.add_child(_label("STA", FONT_SIZES["small"], Color("#6d6f66")))
-	var stam := _bar(sim.raid.player.stam, Color("#8fd9a8"), 6)
+	stam_row.add_child(_label("STA", FONT_SIZES["small"], SovietUI.MUTED))
+	var stam := _bar(sim.greybox_raid().player.stam, Color("#8fd9a8"), 6)
 	stam.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_live["stam_bar"] = stam
 	stam_row.add_child(stam)
@@ -1516,10 +1550,10 @@ func _build_raid_hud() -> void:
 	tv.add_child(stam_row)
 
 	var wrow := _hbox(8)
-	var wpn := _label("", FONT_SIZES["body"], Color("#c8a257"))
+	var wpn := _label("", FONT_SIZES["body"], SovietUI.OCHRE)
 	_live["weapon"] = wpn
 	wrow.add_child(wpn)
-	wrow.add_child(_label("  Q 水 · H 绷带 · G 罐 · R 装弹", FONT_SIZES["small"], Color("#6d6f66")))
+	wrow.add_child(_label("  Q 水 · H 绷带 · G 罐 · R 装弹", FONT_SIZES["small"], SovietUI.MUTED))
 	tv.add_child(wrow)
 	tl.add_child(tv)
 	body.add_child(tl)
@@ -1533,7 +1567,7 @@ func _build_raid_hud() -> void:
 	var bl := _panel()
 	bl.custom_minimum_size = Vector2(560, 0)
 	var bv := _vbox(6)
-	var pack := _label("", FONT_SIZES["small"], Color("#928c7c"))
+	var pack := _label("", FONT_SIZES["small"], SovietUI.BONE_DIM)
 	pack.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_live["pack"] = pack
 	bv.add_child(pack)
@@ -1573,13 +1607,13 @@ func _build_raid_hud() -> void:
 	jam.offset_right = 330
 	jam.offset_top = -60
 	jam.offset_bottom = 60
-	jam.add_theme_stylebox_override("panel", _sb(Color("#2a0d12"), Color("#b8281c"), 10, 2))
+	jam.add_theme_stylebox_override("panel", _sb(Color("#2a0d12"), SovietUI.BLOOD_LIT, 10, 2))
 	var jl := _label("", 22, Color("#fecdd3"))
 	jl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	jl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_live["jam_label"] = jl
 	jam.add_child(jl)
-	jam.visible = sim.raid.jam_active
+	jam.visible = sim.greybox_raid().jam_active
 	_live["jam"] = jam
 	body.add_child(jam)
 
@@ -1590,13 +1624,13 @@ func _build_raid_hud() -> void:
 	ch.offset_right = 300
 	ch.offset_top = 130
 	ch.offset_bottom = 190
-	ch.add_theme_stylebox_override("panel", _sb(Color("#1a1408"), Color("#c8a257"), 10))
+	ch.add_theme_stylebox_override("panel", _sb(Color("#1a1408"), SovietUI.OCHRE, 10))
 	var cl := _label(_tr("按住 E 靠近他 —— 抉择 A", "Hold E to approach — Choice A"),
 		FONT_SIZES["h3"], Color("#e0bf7e"))
 	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ch.add_child(cl)
-	ch.visible = sim.raid.choice_open
+	ch.visible = sim.greybox_raid().choice_open
 	_live["choice"] = ch
 	body.add_child(ch)
 
@@ -1627,14 +1661,14 @@ func _build_report() -> void:
 	var head := _hbox(12)
 	head.add_child(_label("■", 26, Color(String(m[0]))))
 	var ttl := _label(String(m[1]) + " · " + String(loc["zh"] if sim.lang == "zh" else loc["en"]),
-		30, Color("#e3ddcd"))
+		30, SovietUI.TITLE)
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(ttl)
-	head.add_child(_chip(_tr("第 %d 天", "DAY %d") % int(R["day"]), Color("#343c3f")))
+	head.add_child(_chip(_tr("第 %d 天", "DAY %d") % int(R["day"]), SovietUI.STEEL))
 	wrap.add_child(head)
 	if bool(R.get("market_refuge_found", false)):
 		var refuge_note := PanelContainer.new()
-		refuge_note.add_theme_stylebox_override("panel", _sb(Color("#141a12"), Color("#c8a257"), 7))
+		refuge_note.add_theme_stylebox_override("panel", _sb(Color("#141a12"), SovietUI.OCHRE, 7))
 		var refuge_row := _hbox(12)
 		var refuge_art := TextureRect.new()
 		refuge_art.texture = load("res://art/40_interiors/BG_Market_Hideout.png") as Texture2D
@@ -1643,7 +1677,7 @@ func _build_report() -> void:
 		refuge_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		refuge_row.add_child(refuge_art)
 		var refuge_copy := _vbox(3)
-		refuge_copy.add_child(_label(_tr("找到黑市栖身处", "MARKET REFUGE SECURED"), FONT_SIZES["h3"], Color("#e3ddcd")))
+		refuge_copy.add_child(_label(_tr("找到黑市栖身处", "MARKET REFUGE SECURED"), FONT_SIZES["h3"], SovietUI.TITLE))
 		refuge_copy.add_child(_label(_tr("废信号室能暂时躲开清杀队。回到 602 后，可从“黑市栖身处”标签再次查看。",
 			"The abandoned signal room can hide you from OSK for now. After returning to 602, select the Market refuge tab to revisit it."), FONT_SIZES["body"], Color("#b9b5a8")))
 		refuge_row.add_child(refuge_copy)
@@ -1655,29 +1689,38 @@ func _build_report() -> void:
 	var left := _panel()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var lv := _vbox(6)
-	lv.add_child(_label(_tr("带回的物资", "HAUL"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	lv.add_child(_label(_tr("带回的物资", "HAUL"), FONT_SIZES["h3"], SovietUI.TITLE))
 	var gained: Dictionary = R["gained"]
 	var order: Array = R.get("gained_order", gained.keys())
 	if order.is_empty():
-		lv.add_child(_label(_tr("空手而归。", "Nothing. You came back empty."), FONT_SIZES["body"], Color("#928c7c")))
+		lv.add_child(_label(_tr("空手而归。", "Nothing. You came back empty."), FONT_SIZES["body"], SovietUI.BONE_DIM))
 	var ggrid := _hbox(6)
 	for k in order:
 		ggrid.add_child(_chip("%s %s ×%d" % [sim.item_icon(String(k)), sim.item_name(String(k)), int(gained[k])],
 			Color("#2b3235")))
 	lv.add_child(ggrid)
+	# 丢在路上的：让天亮隔项 / 倒下 / 放弃的代价看得见（旧存档没有这个键就不显示）
+	var lost: Dictionary = R.get("lost", {})
+	if not lost.is_empty():
+		lv.add_child(_label(_tr("丢在路上", "LEFT BEHIND"), FONT_SIZES["small"], SovietUI.BLOOD_LIT))
+		var lgrid := _hbox(6)
+		for k in R.get("lost_order", lost.keys()):
+			lgrid.add_child(_chip("%s %s ×%d" % [sim.item_icon(String(k)), sim.item_name(String(k)), int(lost[k])],
+				Color("#2a1715"), Color("#d9a39b")))
+		lv.add_child(lgrid)
 	lv.add_child(_sep())
-	lv.add_child(_label(_tr("本次记录", "THIS RUN"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	lv.add_child(_label(_tr("本次记录", "THIS RUN"), FONT_SIZES["h3"], SovietUI.TITLE))
 	lv.add_child(_kv(_tr("搜刮容器", "Containers searched"), "%d / %d" % [int(R["looted"]), int(R["total"])]))
 	lv.add_child(_kv(_tr("击杀狂暴者", "Rabid killed"), str(int(R["killed"]))))
 	lv.add_child(_kv(_tr("救助半人", "Half-humans helped"), str(int(R["half_saved"]))))
 	lv.add_child(_kv(_tr("归队状态", "Condition"),
 		"%d HP · %d %s" % [int(R["hp"]), int(R["warmth"]), _tr("体温", "warmth")]))
 	lv.add_child(_sep())
-	lv.add_child(_label(_tr("武器架更新", "WEAPON RACK"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	lv.add_child(_label(_tr("武器架更新", "WEAPON RACK"), FONT_SIZES["h3"], SovietUI.TITLE))
 	var nw: Array = R.get("new_weapons", [])
 	if nw.is_empty():
 		lv.add_child(_label(_tr("没有新武器。收集度决定火力。", "Nothing new. Firepower follows what you collect."),
-			FONT_SIZES["small"], Color("#928c7c")))
+			FONT_SIZES["small"], SovietUI.BONE_DIM))
 	for wid in nw:
 		var wd: Dictionary = Data.weapon(String(wid))
 		var wn: String = String(wd.get("zh" if sim.lang == "zh" else "en", String(wid)))
@@ -1689,11 +1732,11 @@ func _build_report() -> void:
 	var right := _panel()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var rv := _vbox(6)
-	rv.add_child(_label(_tr("事件", "EVENTS"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	rv.add_child(_label(_tr("事件", "EVENTS"), FONT_SIZES["h3"], SovietUI.TITLE))
 	var evs: Array = R.get("events", [])
 	if evs.is_empty():
 		rv.add_child(_label(_tr("什么都没发生。这在诺沃斯克是好事。",
-			"Nothing happened. In Novorsk-17 that is a good night."), FONT_SIZES["small"], Color("#928c7c")))
+			"Nothing happened. In Novorsk-17 that is a good night."), FONT_SIZES["small"], SovietUI.BONE_DIM))
 	var event_labels := {
 		"good": _tr("顺利", "GOOD"), "bad": _tr("警告", "ALERT"),
 		"note": _tr("记录", "NOTE"), "kill": _tr("击杀", "KILL"),
@@ -1711,22 +1754,22 @@ func _build_report() -> void:
 		p.add_theme_stylebox_override("panel", _sb(Color("#0b0d0e"), col2, 5))
 		var txt := String((e as Dictionary).get("zh" if sim.lang == "zh" else "en", ""))
 		p.add_child(_label("[%s] %s" % [String(event_labels.get(kind, _tr("记录", "NOTE"))), txt],
-			FONT_SIZES["small"], Color("#d8d1bf")))
+			FONT_SIZES["small"], SovietUI.BONE))
 		evv.add_child(p)
 	ev_scroll.add_child(evv)
 	rv.add_child(ev_scroll)
 	rv.add_child(_sep())
-	rv.add_child(_label(_tr("《双面工作日志》背面", "Back page of the logbook"), FONT_SIZES["small"], Color("#6d6f66")))
-	rv.add_child(_label(sim.tally_marks(), 22, Color("#c8a257")))
+	rv.add_child(_label(_tr("《双面工作日志》背面", "Back page of the logbook"), FONT_SIZES["small"], SovietUI.MUTED))
+	rv.add_child(_label(sim.tally_marks(), 22, SovietUI.OCHRE))
 	rv.add_child(_label(_tr("良知 %d · 真名 %d", "Conscience %d · Names %d") % [int(sim.conscience), sim.names.size()],
-		FONT_SIZES["small"], Color("#928c7c")))
+		FONT_SIZES["small"], SovietUI.BONE_DIM))
 	if sim.mother_alive:
 		rv.add_child(_sep())
 		var mtxt := _tr("母亲：剩余腹透液可撑 %.1f 天。", "Mother: fluid left for %.1f days.") % sim.dial
 		if sim.dial <= 1.0:
 			mtxt += _tr(" 明晚之前必须带回 409 批腹透液。", " Bring back Batch-409 before tomorrow night.")
 		rv.add_child(_label(mtxt, FONT_SIZES["small"],
-			Color("#e0897e") if sim.dial <= 1.0 else Color("#928c7c")))
+			Color("#e0897e") if sim.dial <= 1.0 else SovietUI.BONE_DIM))
 	right.add_child(rv)
 	cols.add_child(right)
 	wrap.add_child(cols)
@@ -1742,13 +1785,15 @@ func _build_report() -> void:
 
 func _kv(k: String, v: String) -> Control:
 	var h := _hbox(8)
-	var kl := _label(k, FONT_SIZES["body"], Color("#928c7c"))
+	var kl := _label(k, FONT_SIZES["body"], SovietUI.BONE_DIM)
 	kl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(kl)
-	h.add_child(_label(v, FONT_SIZES["body"], Color("#e3ddcd")))
+	h.add_child(_label(v, FONT_SIZES["body"], SovietUI.TITLE))
 	return h
 
 func _report_sleep() -> void:
+	if sim.phase != "report":
+		return                       # 已经离开结算页（重复触发 / 按键连发）：不能再推进一天
 	sim.to_base()
 	sim.prepare_base_story_events()
 	if sim.phase != "ending" and not sim.story_open and not sim.has_pending_story_slides() \
@@ -1769,10 +1814,10 @@ func _build_ending() -> void:
 	c.offset_top = -480
 	c.offset_bottom = 480
 	body.add_child(c)
-	var t := _label(_tr("一年之后 · 铁冬", "YEAR OF Z: IRON WINTER"), 40, Color("#e3ddcd"))
+	var t := _label(_tr("一年之后 · 铁冬", "YEAR OF Z: IRON WINTER"), 40, SovietUI.TITLE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var sub := _label(String(prev["key"]), FONT_SIZES["body"], Color("#6d6f66"))
+	var sub := _label(String(prev["key"]), FONT_SIZES["body"], SovietUI.MUTED)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(sub)
 	var ending_image := StorySlides.tex_of(CutsceneData.ending_scene(String(prev["key"]), sim.flags))
@@ -1788,7 +1833,7 @@ func _build_ending() -> void:
 		c.add_child(art)
 	var p := _panel()
 	var pv := _vbox(12)
-	pv.add_child(_label(_tr("结局判定", "ENDING RESOLUTION"), FONT_SIZES["h3"], Color("#928c7c")))
+	pv.add_child(_label(_tr("结局判定", "ENDING RESOLUTION"), FONT_SIZES["h3"], SovietUI.BONE_DIM))
 	pv.add_child(_label(String(prev["zh"] if sim.lang == "zh" else prev["en"]), 20, Color("#e0bf7e")))
 	pv.add_child(_sep())
 	pv.add_child(_kv(_tr("第几天", "Day"), str(sim.day)))
@@ -1829,7 +1874,7 @@ func _build_modal() -> void:
 		_build_help_modal()
 	elif sim.abort_confirm:
 		_build_abort_modal()
-	elif sim.phase == "raid" and sim.raid != null and sim.raid.choice_open:
+	elif sim.phase == "raid" and sim.greybox_raid() != null and sim.greybox_raid().choice_open:
 		_build_choice_modal()
 
 func _select_room_zone(zone: String) -> void:
@@ -1980,7 +2025,7 @@ func _build_mother_zone(actions: VBoxContainer) -> void:
 		fluid.disabled = int(sim.stash.get("dial", 0)) < 1 or sim.dial_machine_bags >= 3
 		actions.add_child(fluid)
 		actions.add_child(_label(_tr("机器旁已放置：%d 袋", "%d bag(s) beside the machine") % sim.dial_machine_bags,
-			FONT_SIZES["small"], Color("#a7e8bf") if sim.dial_machine_bags > 0 else Color("#928c7c")))
+			FONT_SIZES["small"], Color("#a7e8bf") if sim.dial_machine_bags > 0 else SovietUI.BONE_DIM))
 	else:
 		actions.add_child(_label(_tr("透析机停了。母亲的床和围巾留在这里；602 室仍是她的纪念地。",
 			"The dialysis machine has stopped. Her bed and scarf remain here; Room 602 is still her memorial."), FONT_SIZES["body"], Color("#b9b5a8")))
@@ -1988,21 +2033,21 @@ func _build_mother_zone(actions: VBoxContainer) -> void:
 
 
 func _build_storage_zone(actions: VBoxContainer) -> void:
-	actions.add_child(_label(_tr("收集品与陈列", "Supplies and display"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	actions.add_child(_label(_tr("收集品与陈列", "Supplies and display"), FONT_SIZES["h3"], SovietUI.TITLE))
 	actions.add_child(_label(_tr("选择物品放到陈列架上；陈列不会消耗库存，最多陈列四件。",
-		"Display collected items here. Display does not consume inventory; the rack holds four items."), FONT_SIZES["small"], Color("#928c7c")))
+		"Display collected items here. Display does not consume inventory; the rack holds four items."), FONT_SIZES["small"], SovietUI.BONE_DIM))
 	actions.add_child(_label(_tr("陈列位：%d / 4", "Display slots: %d / 4") % sim.base_display.size(),
-		FONT_SIZES["small"], Color("#c8a257")))
+		FONT_SIZES["small"], SovietUI.OCHRE))
 	var ids: Array = sim.stash.keys()
 	ids.sort()
 	if ids.is_empty():
-		actions.add_child(_label(_tr("储物箱目前是空的。", "The storage crates are empty."), FONT_SIZES["body"], Color("#928c7c")))
+		actions.add_child(_label(_tr("储物箱目前是空的。", "The storage crates are empty."), FONT_SIZES["body"], SovietUI.BONE_DIM))
 	for id in ids:
 		var item_id := String(id)
 		var ref := "item:" + item_id
 		var row := _hbox(8)
 		var item_label := _label("%s %s ×%d" % [sim.item_icon(item_id), sim.item_name(item_id), int(sim.stash[item_id])],
-			FONT_SIZES["small"], Color("#d8d1bf"))
+			FONT_SIZES["small"], SovietUI.BONE)
 		item_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(item_label)
 		var display := _btn(_tr("收起" if sim.base_display.has(ref) else "陈列",
@@ -2013,9 +2058,9 @@ func _build_storage_zone(actions: VBoxContainer) -> void:
 
 
 func _build_weapon_zone(actions: VBoxContainer) -> void:
-	actions.add_child(_label(_tr("武器与改造", "Weapons and modifications"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	actions.add_child(_label(_tr("武器与改造", "Weapons and modifications"), FONT_SIZES["h3"], SovietUI.TITLE))
 	actions.add_child(_label(_tr("整理拾获的武器，也可将已拥有的武器陈列到房间里。",
-		"Review recovered weapons and display owned ones in the room."), FONT_SIZES["small"], Color("#928c7c")))
+		"Review recovered weapons and display owned ones in the room."), FONT_SIZES["small"], SovietUI.BONE_DIM))
 	for weapon in Data.WEAPONS:
 		actions.add_child(_weapon_row(weapon))
 	actions.add_child(_sep())
@@ -2029,7 +2074,7 @@ func _build_weapon_zone(actions: VBoxContainer) -> void:
 
 
 func _build_refuge_zone(actions: VBoxContainer) -> void:
-	actions.add_child(_label(_tr("临时据点 · 旧铁路信号室", "TEMPORARY BASE · ABANDONED SIGNAL ROOM"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	actions.add_child(_label(_tr("临时据点 · 旧铁路信号室", "TEMPORARY BASE · ABANDONED SIGNAL ROOM"), FONT_SIZES["h3"], SovietUI.TITLE))
 	actions.add_child(_label(_tr("这里能暂时避开清杀队，但不是家。602 室仍保存着母亲留下的东西；维京娜的闲话也指向拉娜的线索。",
 		"This room can hide you from OSK for now, but it is not home. Mother's things remain in Room 602, and Vikina's offhand remark still points toward Lana."), FONT_SIZES["body"], Color("#b9b5a8")))
 	actions.add_child(_btn(_tr("回听短波与栖身处记录", "Replay the shortwave and refuge record"),
@@ -2159,7 +2204,7 @@ func _build_story_modal() -> void:
 		frame.name = "StoryPortraitFrame"
 		frame.custom_minimum_size = Vector2(238, 238)
 		frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		frame.add_theme_stylebox_override("panel", _sb(Color("#0d0f12"), Color("#c8a257"), 4))
+		frame.add_theme_stylebox_override("panel", _sb(Color("#0d0f12"), SovietUI.OCHRE, 4))
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tr := TextureRect.new()
 		tr.texture = story_portrait
@@ -2329,19 +2374,19 @@ func play_aftermath(story_id: String, choice_index: int, res: Dictionary, compan
 
 func _build_choice_modal() -> void:
 	_modal_kind = "choice"
-	if sim.raid == null or sim.raid.choice_ent == null:
-		sim.raid.choice_open = false
+	if sim.greybox_raid() == null or sim.greybox_raid().choice_ent == null:
+		sim.greybox_raid().choice_open = false
 		return
 	_dim()
-	var e = sim.raid.choice_ent
-	var R = sim.raid
+	var e = sim.greybox_raid().choice_ent
+	var R = sim.greybox_raid()
 	var has_med: bool = int(R.load.get("asp", 0)) > 0 and int(R.load.get("water", 0)) > 0
 	var v := _modal_panel(900.0)
-	v.add_child(_label(_tr("抉择 A · 你是否还承认他是人", "CHOICE A · Do you still call him human?"), 28, Color("#c8a257")))
+	v.add_child(_label(_tr("抉择 A · 你是否还承认他是人", "CHOICE A · Do you still call him human?"), 28, SovietUI.OCHRE))
 	v.add_child(_label(_tr(
 		"暖气井里蜷着一个半人。他的瞳孔还映着灯，身体却被高烧烧得发抖；对面楼顶的红外点正慢慢移过来。你若承认他是人，接下来每一个动作都要付出代价。",
 		"A half-human curls in the heating shaft, pupils still reflecting the light while fever shakes him. An IR dot crawls across the opposite roof. If you call him human, every next action has a price."),
-		FONT_SIZES["body"], Color("#d8d1bf")))
+		FONT_SIZES["body"], SovietUI.BONE))
 	v.add_child(_sep())
 	v.add_child(_btn(_tr("A1 冒险喂阿司匹林与温水，等他醒来（各消耗 1）", "A1 Risk aspirin and warm water; wait for him to wake (1 each)"),
 		func(): _choice(0), true))
@@ -2354,42 +2399,42 @@ func _build_choice_modal() -> void:
 		func(): _choice(2)))
 	v.add_child(_sep())
 	v.add_child(_label(_tr("按 Esc 先不决定（他会继续烧）。", "Esc to decide later (he keeps burning)."),
-		FONT_SIZES["small"], Color("#6d6f66")))
+		FONT_SIZES["small"], SovietUI.MUTED))
 
 func _choice(idx: int) -> void:
-	if sim.raid == null:
+	if sim.greybox_raid() == null:
 		return
-	sim.raid.set_choice(idx)
-	if sim.raid.choice_result.get("ok", true) == false:
-		sim.raid.choice_open = false
+	sim.greybox_raid().set_choice(idx)
+	if sim.greybox_raid().choice_result.get("ok", true) == false:
+		sim.greybox_raid().choice_open = false
 	_sig = ""
 
 func _build_logbook_modal() -> void:
 	_modal_kind = "logbook"
 	_dim()
 	var v := _modal_panel(860.0)
-	v.add_child(_label(_tr("《双面工作日志》", "THE TWO-SIDED WORK LOGBOOK"), 30, Color("#e3ddcd")))
+	v.add_child(_label(_tr("《双面工作日志》", "THE TWO-SIDED WORK LOGBOOK"), 30, SovietUI.TITLE))
 	v.add_child(_label(_tr("正面是调度单编号，背面是只有你能看懂的字。",
 		"The front is dispatch numbers. The back is writing only you can read."),
-		FONT_SIZES["body"], Color("#928c7c")))
+		FONT_SIZES["body"], SovietUI.BONE_DIM))
 	v.add_child(_sep())
 	v.add_child(_kv(_tr("第几天", "Day"), str(sim.day)))
 	v.add_child(_kv(_tr("母亲", "Mother"), _tr("健在", "alive") if sim.mother_alive else _tr("已离世", "lost")))
 	v.add_child(_kv(_tr("良知", "Conscience"), str(int(sim.conscience))))
 	v.add_child(_sep())
-	v.add_child(_label(_tr("背面 · 卌 划痕", "BACK PAGE · STROKES"), FONT_SIZES["h3"], Color("#c8a257")))
-	v.add_child(_label(sim.tally_marks(), 30, Color("#c8a257")))
+	v.add_child(_label(_tr("背面 · 卌 划痕", "BACK PAGE · STROKES"), FONT_SIZES["h3"], SovietUI.OCHRE))
+	v.add_child(_label(sim.tally_marks(), 30, SovietUI.OCHRE))
 	v.add_child(_label(_tr("每划一道，就有一个人的名字从纸上消失。",
 		"Every stroke is a name erased from the paper."), FONT_SIZES["small"], Color("#8b6914")))
 	v.add_child(_sep())
-	v.add_child(_label(_tr("真名（%d）", "REAL NAMES (%d)") % sim.names.size(), FONT_SIZES["h3"], Color("#e3ddcd")))
+	v.add_child(_label(_tr("真名（%d）", "REAL NAMES (%d)") % sim.names.size(), FONT_SIZES["h3"], SovietUI.TITLE))
 	if sim.names.is_empty():
 		v.add_child(_label(_tr("还没有人为你在纸上活下来。", "Nobody is alive on paper yet."),
-			FONT_SIZES["body"], Color("#6d6f66")))
+			FONT_SIZES["body"], SovietUI.MUTED))
 	for n in sim.names:
-		v.add_child(_label(_tr("记录 · ", "RECORD · ") + String(n), FONT_SIZES["body"], Color("#d8d1bf")))
+		v.add_child(_label(_tr("记录 · ", "RECORD · ") + String(n), FONT_SIZES["body"], SovietUI.BONE))
 	v.add_child(_sep())
-	v.add_child(_label(_tr("事件记录", "EVENT LOG"), FONT_SIZES["h3"], Color("#e3ddcd")))
+	v.add_child(_label(_tr("事件记录", "EVENT LOG"), FONT_SIZES["h3"], SovietUI.TITLE))
 	for l in sim.recent_log(10):
 		v.add_child(_label("Д%d · %s" % [int(l["day"]), String(l["zh"] if sim.lang == "zh" else l["en"])],
 			FONT_SIZES["small"], Color("#a8a294")))
@@ -2399,7 +2444,7 @@ func _build_help_modal() -> void:
 	_modal_kind = "help"
 	_dim()
 	var v := _modal_panel(940.0)
-	v.add_child(_label(_tr("操作 · 规则", "CONTROLS · RULES"), 30, Color("#e3ddcd")))
+	v.add_child(_label(_tr("操作 · 规则", "CONTROLS · RULES"), 30, SovietUI.TITLE))
 	v.add_child(_sep())
 	var rows := [
 		[_tr("移动 / 瞄准", "Move / aim"), "WASD · 鼠标"],
@@ -2418,7 +2463,7 @@ func _build_help_modal() -> void:
 		var k := _label(String(r[0]), FONT_SIZES["body"], Color("#b2ab9f"))
 		k.custom_minimum_size = Vector2(240, 0)
 		h.add_child(k)
-		var val := _label(String(r[1]), FONT_SIZES["body"], Color("#d8d1bf"))
+		var val := _label(String(r[1]), FONT_SIZES["body"], SovietUI.BONE)
 		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(val)
 		v.add_child(h)
@@ -2428,7 +2473,7 @@ func _build_help_modal() -> void:
 		+ "天亮前没到撤离点：只带得回一半物资（偶数位）并 −22 HP；倒地或放弃：什么都带不回。",
 		"FOV 90°, 12m sight (7.2m once the lens cracks), 1.8m near-sense. Below 25 warmth you start losing HP.\n" \
 		+ "Not back by dawn: you keep every other item and lose 22 HP. Downed or abort: nothing comes home."),
-		FONT_SIZES["small"], Color("#928c7c")))
+		FONT_SIZES["small"], SovietUI.BONE_DIM))
 	var help_row := _hbox(10)
 	help_row.add_child(_btn(_tr("知道了（Esc）", "Got it (Esc)"), func(): sim.help_open = false, true))
 	if String(sim.phase) != "raid":
@@ -2444,10 +2489,10 @@ func _build_abort_modal() -> void:
 	_modal_kind = "abort"
 	_dim()
 	var v := _modal_panel(720.0)
-	v.add_child(_label(_tr("放弃这次夜潜？", "Abort this raid?"), 28, Color("#c8a257")))
+	v.add_child(_label(_tr("放弃这次夜潜？", "Abort this raid?"), 28, SovietUI.OCHRE))
 	v.add_child(_label(_tr("你会丢掉背包里的一切，但能活着回到 602 室。母亲还在等那袋腹透液。",
 		"You lose everything in the pack but walk home alive. Your mother is still waiting for that bag."),
-		FONT_SIZES["body"], Color("#d8d1bf")))
+		FONT_SIZES["body"], SovietUI.BONE))
 	var row := _hbox(10)
 	row.add_child(_btn(_tr("继续夜潜（Esc）", "Keep going (Esc)"), func(): sim.abort_confirm = false, true))
 	row.add_child(_btn(_tr("撤（放弃一切）", "Abort (lose all)"), func(): _do_abort))
