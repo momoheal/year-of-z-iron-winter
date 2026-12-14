@@ -35,7 +35,8 @@ const PIVOTS := {
 	"yelena": Vector2(36, 108),
 	"zakhar": Vector2(36, 108),
 }
-const WALK_FRAME_TIME := 0.125
+const Stride := preload("res://scripts/night/NightStride.gd")
+var _stride: Stride
 const PAW_STEP_M := 1.4             # 爪印间距（米）；人形伙伴按靴印走同样的间距
 const SUPPORT_SCAN_RANGE := 7.0    # 只支援玩家附近的交战，避免伙伴追敌离队
 const SUPPORT_ATTACK_RANGE := 1.6
@@ -64,7 +65,6 @@ var _walk_by_direction: Dictionary = {}
 var _active_walk: Array = []
 var _facing := ""
 var _frame := 0
-var _frame_t := 0.0
 var _support_attack_t := 0.0
 var _attack_anim_t := 0.0
 var _attack_dir := Vector2.RIGHT
@@ -109,6 +109,7 @@ func _ready() -> void:
 	_active_walk = _tex_walk
 	_sprite.offset = -PIVOTS.get(mate_id, Vector2(36, 108))
 	add_child(_sprite)
+	_stride = Stride.new(_sprite, 0.64)
 	var col := CollisionShape2D.new()
 	var circ := CircleShape2D.new()
 	circ.radius = 9.0
@@ -238,18 +239,15 @@ func _update_facing(dir: Vector2) -> void:
 	if dir.length_squared() < 0.0001:
 		return
 	_aim_dir = dir.normalized()
-	var direction: String
-	if absf(dir.x) > absf(dir.y):
-		direction = "E" if dir.x > 0.0 else "W"
-	else:
-		direction = "S" if dir.y > 0.0 else "N"
+	_stride.face(atan2(dir.y / SQ, dir.x))
+	var direction := "N" if _stride.row == 2 else "S"
+	if _stride.row == 1:
+		direction = "W" if _stride.mirror else "E"
 	var source_direction := "E" if direction == "W" else direction
-	_sprite.flip_h = direction == "W"
+	_sprite.flip_h = _stride.mirror
 	var frames: Array = _walk_by_direction.get(source_direction, _tex_walk)
-	if _facing != direction:
-		_facing = direction
-		_frame = 0
-		_frame_t = 0.0
+	# A direction change selects another painterly view of the SAME step.
+	_facing = direction
 	_active_walk = frames
 
 
@@ -269,19 +267,21 @@ func _drop_track(delta: float) -> void:
 func _update_walk_anim(delta: float) -> void:
 	_t += delta
 	_sprite.position = Vector2.ZERO
-	if _moving and _active_walk.size() >= 2:
-		_frame_t += delta
-		while _frame_t >= WALK_FRAME_TIME:
-			_frame_t -= WALK_FRAME_TIME
-			_frame = (_frame + 1) % _active_walk.size()
+	var dir := atan2(_aim_dir.y / SQ, _aim_dir.x)
+	var dog := mate_id == "ash"
+	var col := _stride.step(delta, velocity, dir, _moving or velocity.length() > 9.0, false, false, 1.8 if dog else 2.22)
+	if col > 0 and _active_walk.size() >= 2:
+		_frame = (col - 1) % _active_walk.size()
 		_sprite.texture = _active_walk[_frame]
-		_sprite.position.y = sin(_t * 14.0) * 1.4
-	else:
-		if _tex_stand != null:
-			_sprite.texture = _tex_stand
+	elif _tex_stand != null:
+		# Do not snap back to a front portrait when stopping after a turn.
 		_frame = 0
-		_frame_t = 0.0
-		_sprite.position.y = 0.0
+		var base := "E" if dog else "S"
+		_sprite.texture = _active_walk[0] if _facing not in ["", base] and not _active_walk.is_empty() else _tex_stand
+	var breath := 0.008 * sin(_t * 2.3) * (1.0 - _stride.weight)
+	if dog:
+		breath += 0.018 * _stride.weight * sin(_stride.cycle * TAU * 2.0)
+	_sprite.scale = Vector2(1.0, 1.0 + breath)
 	_update_attack_anim(delta)
 
 

@@ -267,6 +267,9 @@ color = Color(0.85, 0.9, 1, 0.3)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_56"]
 shader = ExtResource("39_shad")
 shader_parameter/fog_tex = ExtResource("40_text")
+shader_parameter/fog_amount = 0.08
+shader_parameter/wind_speed = 0.21
+shader_parameter/air_tint = Vector3(0.48, 0.49, 0.53)
 
 [node name="NightExplore" type="Node2D"]
 texture_filter = 2
@@ -274,7 +277,7 @@ script = ExtResource("1_scri")
 metadata/level_id = "mine"
 metadata/level_zh = "3 号矿坑 · 温压爆破作业面"
 metadata/level_en = "Mine Shaft No.3 · Blast Face"
-metadata/objective_zh = "目标：起爆器旁的孢子岩芯与爆破台账 · 铝热剂已经码到断面根上"
+metadata/objective_zh = "目标：起爆器旁的断面岩样与爆破台账 · 铝热剂已经码到断面根上"
 metadata/extract_zh = "回南侧铁丝网豁口（运矸专线）撤离"
 metadata/prize = "intel"
 metadata/rail_y = "15.5"

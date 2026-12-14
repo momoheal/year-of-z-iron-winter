@@ -1,23 +1,25 @@
 extends CanvasLayer
 ## StorySlides.gd — 通用「图片幻灯」演出层（序章 / 关键抉择后的余波 / 结局都用它）。
 ##
-## 一页 = 一张图（缓慢推拉的 Ken Burns 镜头）+ 一段逐字打出的旁白；页间黑场淡入。
+## 一页 = 一张图（缓慢推拉的 Ken Burns 镜头）+ 一段逐字打出的旁白；切镜只淡入底图，字幕与按键保持可读。
 ## 没有专属插图的页会退回「人物胸像 + 档案底纹」；带 card 的页在画面中央盖一张「档案变更」卡。
 ##
 ## 每页的数据（Dictionary，全部可选）：
 ##   img        String / Texture2D / Array —— 插图；Array 时取第一张存在的（方便以后补图自动生效）
 ##   portrait   String —— 人物胸像；有背景图时需同时设置 show_portrait=true 才叠加显示
 ##   show_portrait bool —— 在场景图右下方叠加人物胸像
+##   portrait_left bool —— 在左下方叠加，给右侧主体留出空间
 ##   choices    Array[Dictionary] —— 当前页结束后显示选项；每项含 id / zh / en / followup
 ##   required_choice bool —— 必须选完当前页选项才能关闭
 ##   qte        {required, seconds, prompt_zh, prompt_en} —— 本页按键连击，结束后自动翻页
 ##   zh / en    旁白
 ##   focus      Vector2(0..1) —— 镜头推向画面的哪个位置（默认正中）
+##   frame_from Vector2(0..1) —— 从此取景中心移向 focus；坐标相对于原画，避开上下字幕带
 ##   zoom       Vector2(from, to) —— 镜头缩放（默认 1.03 → 1.12）
 ##   card       {"title": String, "lines": Array[String]} —— 中央结果卡
 ##   actors     bool —— 可选的角色精灵叠层
 ##
-## 操作：空格 / 回车 / 鼠标左键 —— 文字没打完先补全，打完了翻页；Esc 整段跳过。
+## 操作：空格 / 回车 / 鼠标左键 —— 文字没打完先补全，打完了翻页；Esc 跳至下一处必选项或片尾。
 ## 结束（看完或跳过）时发 finished 并 queue_free。本层不碰任何战役数据。
 
 signal finished
@@ -62,6 +64,8 @@ var _root: Control
 var _fade: ColorRect
 var _typed := 0.0
 var _closed := false
+var _frame_from := Vector2(-1, -1)
+var _fade_start := 1.0
 var _focus := Vector2(0.5, 0.5)
 var _zoom := Vector2(1.03, 1.12)
 var _qte_hits := 0
@@ -113,12 +117,18 @@ func _build() -> void:
 	_root.add_child(black)
 
 	backdrop = TextureRect.new()
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(backdrop)
+
+	# 淡入只作用在插画上，不挡住字幕或操作反馈
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 1)
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_fade)
 
 	actors = Control.new()
 	actors.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -286,12 +296,6 @@ func _build() -> void:
 	choice_row.visible = false
 	_root.add_child(choice_row)
 
-	# 页间黑场：最后加，盖在所有东西上面
-	_fade = ColorRect.new()
-	_fade.color = Color(0, 0, 0, 1)
-	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(_fade)
 
 
 func _actor(texture: Texture2D, at: Vector2) -> TextureRect:
@@ -325,6 +329,8 @@ func current() -> Dictionary:
 func _show_page() -> void:
 	var s := current()
 	var tex := tex_of(s.get("img", ""))
+	_fade_start = 1.0 if page == 0 else (0.0 if tex == backdrop.texture else 0.42)
+	_fade.color.a = _fade_start
 	backdrop.texture = tex
 	backdrop.modulate = Color(1, 1, 1, 1)
 	var card: Dictionary = s.get("card", {}) if s.get("card", {}) is Dictionary else {}
@@ -341,9 +347,10 @@ func _show_page() -> void:
 	portrait_frame.visible = ptex != null and not has_card and (tex == null or portrait_overlay)
 	portrait_rect.texture = ptex
 	if portrait_overlay:
-		portrait_stage.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		portrait_stage.offset_left = -430
-		portrait_stage.offset_right = -100
+		var left := bool(s.get("portrait_left", false))
+		portrait_stage.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if left else Control.PRESET_BOTTOM_RIGHT)
+		portrait_stage.offset_left = 100 if left else -430
+		portrait_stage.offset_right = 430 if left else -100
 		portrait_stage.offset_top = -675
 		portrait_stage.offset_bottom = -285
 		portrait_frame.custom_minimum_size = Vector2(310, 310)
@@ -359,9 +366,12 @@ func _show_page() -> void:
 		_fill_card(card)
 	var f: Variant = s.get("focus", Vector2(0.5, 0.5))
 	_focus = f if f is Vector2 else Vector2(0.5, 0.5)
+	_frame_from = s.get("frame_from", Vector2(-1, -1))
 	var z: Variant = s.get("zoom", Vector2(1.03, 1.12))
 	_zoom = z if z is Vector2 else Vector2(1.03, 1.12)
 	caption.text = String(s.get("zh" if lang == "zh" else "en", ""))
+	# The longest English speech otherwise runs into the route buttons.
+	caption.add_theme_constant_override("line_spacing", 4 if caption.get_line_count() > 3 else 8)
 	caption.visible_characters = 0
 	counter.visible = not has_choices
 	next_button.visible = not has_choices and not has_qte
@@ -381,15 +391,18 @@ func _show_page() -> void:
 		choice_row.remove_child(child)
 		child.queue_free()
 	if has_choices:
+		choice_row.offset_right = -480 if skip_button.visible else -100
 		for option in choices:
 			if not option is Dictionary:
 				continue
 			var choice_button := Button.new()
-			choice_button.text = String(option.get("zh" if lang == "zh" else "en", ""))
+			choice_button.text = "%d    %s" % [choice_row.get_child_count() + 1,
+				String(option.get("zh" if lang == "zh" else "en", ""))]
 			choice_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			choice_button.custom_minimum_size = Vector2(0, 52)
 			choice_button.focus_mode = Control.FOCUS_NONE
-			SovietUI.dress_button(choice_button, true, 16)
+			SovietUI.dress_button(choice_button, true, 21)
+			choice_button.add_theme_font_override("font", SovietUI.body_font())
 			choice_button.pressed.connect(_choose_dialogue.bind(String(option.get("id", ""))))
 			choice_row.add_child(choice_button)
 	_typed = 0.0
@@ -442,8 +455,23 @@ func _apply_camera() -> void:
 	var k := clampf(elapsed / SLIDE_SPAN, 0.0, 1.0)
 	k = k * k * (3.0 - 2.0 * k)                             # smoothstep：起止都慢
 	var sc := lerpf(_zoom.x, _zoom.y, k)
-	backdrop.pivot_offset = backdrop.size * _focus
-	backdrop.scale = Vector2(sc, sc)
+	if backdrop.texture:
+		var view := _root.size
+		var source := backdrop.texture.get_size()
+		var cover := maxf(view.x / source.x, view.y / source.y)
+		var drawn := source * cover * sc
+		backdrop.size = source * cover
+		backdrop.scale = Vector2(sc, sc)
+		if _frame_from.x >= 0.0:
+			# Place the focus in the visible film strip (70 above, 250 below).
+			# Limit travel at the edges so a pan never exposes empty space.
+			var aim := _frame_from.lerp(_focus, k)
+			var center := Vector2(view.x / 2.0, (view.y + 70.0 - 250.0) / 2.0)
+			backdrop.position = (center - drawn * aim).clamp(
+				view - drawn - Vector2(0, 250), Vector2(0, 70))
+		else:
+			# Preserve centered cover + pivot zoom on existing unframed pages.
+			backdrop.position = (view - backdrop.size) * 0.5 * sc + view * _focus * (1.0 - sc)
 	portrait_rect.pivot_offset = portrait_rect.size * 0.5
 	var ps := lerpf(1.0, 1.06, k)
 	portrait_rect.scale = Vector2(ps, ps)
@@ -453,7 +481,7 @@ func _process(delta: float) -> void:
 	if _closed:
 		return
 	elapsed += delta
-	_fade.color.a = clampf(1.0 - elapsed / FADE_TIME, 0.0, 1.0)
+	_fade.color.a = clampf(_fade_start - elapsed / FADE_TIME, 0.0, 1.0)
 	_apply_camera()
 	# 逐字打出旁白
 	var total := caption.get_total_character_count()
@@ -602,6 +630,12 @@ func close() -> void:
 		return
 	if bool(current().get("required_choice", false)):
 		return
+	# Esc and the Skip button may bypass text, never a pending rescue decision.
+	for i in range(page + 1, slides.size()):
+		if slides[i] is Dictionary and bool(slides[i].get("required_choice", false)):
+			page = i
+			_show_page()
+			return
 	if qte_row.visible and not _qte_resolved:
 		_qte_resolved = true
 		qte_finished.emit(false)

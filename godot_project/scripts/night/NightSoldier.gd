@@ -6,6 +6,8 @@ extends CharacterBody2D
 ## 警戒状态下持续看到玩家 0.9s 后开火；枪击造成伤害，归零才会击倒玩家。
 ## 借刀杀人：光锥里（或 2.5m 内）出现狂暴者 → 停步瞄准 0.5s → 点射击毙；枪声 10m 会引来别的狂暴者。
 
+const NightLighting := preload("res://scripts/night/NightLighting.gd")
+const CharAnim := preload("res://scripts/night/CharAnim.gd")
 const PPM := 64.0
 const SQ := 0.62
 const VIEW_RANGE := 11.0
@@ -44,9 +46,9 @@ var _wp := 0
 var _dir := 1
 var _timer := 0.0
 var _look_base := 0.0
-var _anim := 0.0
 var _moving := false
 var _command_stop_t := 0.0
+var anim = null                    # 程序化动画层（CharAnim.gd）
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var flash_pivot: Node2D = $Flashlight/Pivot
@@ -54,6 +56,9 @@ var _command_stop_t := 0.0
 
 func _ready() -> void:
 	_configure_flashlight_occlusion()
+	anim = CharAnim.new(sprite, 0.37)
+	# NightExplore 的 _damage_enemy 已经给了一次命中闪白；这里只叠一层轻的，别把画面闪爆
+	anim.flash_gain = 0.45
 	if route.size() > 0:
 		global_position = route[0]
 		_wp = mini(1, route.size() - 1)
@@ -61,15 +66,14 @@ func _ready() -> void:
 		facing = atan2(d.y / SQ, d.x)
 
 
+func _process(delta: float) -> void:
+	if anim != null:
+		anim.update(delta)
+
+
 func _configure_flashlight_occlusion() -> void:
 	# Keep the visible OSK cone on the same occlusion pass as the ground beam.
-	var objects_light := flash_pivot.get_node_or_null("Objects") as PointLight2D
-	if objects_light == null:
-		return
-	objects_light.shadow_enabled = true
-	objects_light.shadow_filter = 1
-	objects_light.shadow_filter_smooth = 1.5
-	objects_light.shadow_item_cull_mask = 1
+	NightLighting.configure_objects_occlusion(flash_pivot)
 
 func _physics_process(delta: float) -> void:
 	if ctl == null:
@@ -329,6 +333,8 @@ func hit(dmg: float, by: String) -> void:
 	if hp <= 0.0:
 		die(by)
 		return
+	if anim != null:
+		anim.hurt(-Vector2(cos(facing), sin(facing) * SQ))
 	state = "alert"
 	suspicion = 1.0
 	lost_time = 0.0
@@ -350,6 +356,9 @@ func die(by: String) -> void:
 	if muzzle != null:
 		muzzle.energy = 0.0
 	sprite.frame = sprite.frame - sprite.frame % 12 + 11   # 11 = 倒地尸体
+	if anim != null:
+		anim.moving = false
+		anim.fall(-signf(cos(facing)))
 	if ctl != null:
 		ctl.on_soldier_killed(self, by)
 
@@ -358,23 +367,14 @@ func is_alive() -> bool:
 	return not dead
 
 
-func _animate(delta: float, k: float) -> void:
-	var deg := rad_to_deg(wrapf(facing, -PI, PI))
-	var row := 0
-	sprite.flip_h = false
-	if absf(deg) <= 50.0:
-		row = 1
-	elif absf(deg) >= 130.0:
-		row = 1
-		sprite.flip_h = true
-	elif deg > 0.0:
-		row = 0
-	else:
-		row = 2
-	if _moving:
-		_anim += delta * k
-	# 12 列：0 待机 / 1-8 行走 / 9 掎枪暗准 / 10 搜索 / 11 倒地
-	var col := 0 if not _moving else 1 + int(_anim * 6.0) % 8
-	if aim_target != null and not dead:
+func _animate(delta: float, _k: float) -> void:
+	if anim == null or dead:
+		return
+	var active := _moving and aim_target == null
+	var col: int = anim.locomotion(delta, velocity, facing, active, false, 1.84)
+	if aim_target != null:
 		col = 9
-	sprite.frame = row * 12 + col
+	sprite.frame = anim.stride.row * 12 + col
+	# 举枪瞄准：身体压低一点、屏住呼吸（不呼吸 = 紧张）
+	anim.pose_squash = -0.035 if (aim_target != null and not dead) else 0.0
+	anim.breath_gain = 0.0 if (aim_target != null and not dead) else 1.0

@@ -12,6 +12,7 @@ const PPM := 64.0
 const SQ := 0.62
 const DRIFT_SPEED := 0.7
 const FLEE_SPEED := 1.6
+const CharAnim := preload("res://scripts/night/CharAnim.gd")
 
 @export var tag := "0388"           # 调度单上的编号（他的名字还没人知道）
 
@@ -28,14 +29,21 @@ var killed_by := ""
 
 var _timer := 0.0
 var _moan := 0.0
-var _anim := 0.0
 var _rng := RandomNumberGenerator.new()
+var anim = null                 # 程序化动画层（CharAnim.gd）
 
 @onready var sprite: Sprite2D = $Sprite
 
 func _ready() -> void:
 	_rng.randomize()
 	_moan = 1.5 + _rng.randf() * 3.0
+	anim = CharAnim.new(sprite, _rng.randf())
+	anim.flash_gain = 0.45        # NightExplore 已经给过一层命中闪白
+
+
+func _process(delta: float) -> void:
+	if anim != null:
+		anim.update(delta)
 
 func _physics_process(delta: float) -> void:
 	if state == "dead":
@@ -94,7 +102,10 @@ func save() -> void:
 	resolved = "saved"
 	velocity = Vector2.ZERO
 	collision_layer = 0
-	sprite.self_modulate = Color(1.0, 0.94, 0.86)
+	if anim != null:
+		anim.set_tint(Color(1.0, 0.94, 0.86))
+	else:
+		sprite.self_modulate = Color(1.0, 0.94, 0.86)
 
 ## 清杀队会不会朝他开枪
 func is_target() -> bool:
@@ -109,6 +120,8 @@ func hit(dmg: float, by: String) -> void:
 	else:
 		state = "flinch"
 		_timer = 1.5
+		if anim != null:
+			anim.hurt(-Vector2(cos(facing), sin(facing) * SQ))
 
 func die(by: String) -> void:
 	if state == "dead":
@@ -118,9 +131,14 @@ func die(by: String) -> void:
 	velocity = Vector2.ZERO
 	collision_layer = 0
 	collision_mask = 0
-	sprite.position = Vector2.ZERO
 	sprite.frame = sprite.frame - sprite.frame % 12 + 11   # 11 = 倒地尸体
-	sprite.self_modulate = Color(0.75, 0.75, 0.78)
+	if anim != null:
+		anim.set_tint(Color(0.75, 0.75, 0.78))
+		anim.moving = false
+		anim.tremble = 0.0
+		anim.fall(-signf(cos(facing)))
+	else:
+		sprite.self_modulate = Color(0.75, 0.75, 0.78)
 	ctl.on_half_killed(self, by)
 
 func is_alive() -> bool:
@@ -147,28 +165,17 @@ static func _m2px(v: Vector2) -> Vector2:
 	return Vector2(v.x * PPM, v.y * PPM * SQ)
 
 func _animate(delta: float, moving: bool) -> void:
-	var deg := rad_to_deg(wrapf(facing, -PI, PI))
-	var row := 0
-	sprite.flip_h = false
-	if absf(deg) <= 50.0:
-		row = 1
-	elif absf(deg) >= 130.0:
-		row = 1
-		sprite.flip_h = true
-	elif deg > 0.0:
-		row = 0
-	else:
-		row = 2
-	_anim += delta
-	# 12 列：0 待机 / 1-8 行走 / 9 蜷缩 / 10 硬直 / 11 倒地
-	var col := 9
-	if state == "flinch":
-		col = 10 if not moving else 1 + int(_anim * 9.0) % 8
-	elif moving:
-		col = 1 + int(_anim * 4.5) % 8
-	elif state == "saved":
-		col = 9
-		row = 0
-	# 高烧发抖：没睡着的时候一直在抖
-	sprite.position.x = sin(_anim * 37.0) * 0.6 if state in ["huddle", "drift"] else 0.0
+	if anim == null:
+		return
+	var col: int = anim.locomotion(delta, velocity, facing, moving, false, 1.42)
+	var row: int = anim.stride.row
+	if not moving:
+		col = 10 if state == "flinch" else 9
+		if state == "saved":
+			row = 0
 	sprite.frame = row * 12 + col
+	# 高烧发抖：没睡着的时候一直在抖；吃了药睡着以后只剩呼吸
+	anim.tremble = 0.6 if state in ["huddle", "drift"] else 0.0
+	anim.breath_gain = 0.55 if state == "saved" else 1.0
+	# 蜷缩时把身子压得更低一些
+	anim.pose_squash = -0.03 if (not moving and state != "saved") else 0.0

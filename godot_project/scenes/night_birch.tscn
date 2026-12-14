@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Ground_NightBirch_Baked.png" id="2_text"]
 [ext_resource type="Script" path="res://scripts/night/NightZoneField.gd" id="3_scri"]
 [ext_resource type="Texture2D" path="res://art/20_tileset/TIL_Facade_Town_A.png" id="4_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_MedCache.png" id="5_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Shanty_Shed.png" id="6_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Crate_Wood_Stack.png" id="7_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Locker_ElectricCabinet.png" id="8_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Birch_AidCache.png" id="5_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Birch_HunterShack.png" id="6_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Birch_WoodCrateStack.png" id="7_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Birch_ElectricLocker.png" id="8_text"]
 [ext_resource type="Texture2D" path="res://art/30_props/PRP_SupplyCrates_Military.png" id="9_text"]
-[ext_resource type="Texture2D" path="res://art/30_props/PRP_Pine_Snow.png" id="10_text"]
+[ext_resource type="Texture2D" path="res://art/30_props/PRP_Birch_WhiteBarkedTree.png" id="10_text"]
 [ext_resource type="Texture2D" path="res://art/30_props/PRP_Brazier_OilDrum.png" id="11_text"]
 [ext_resource type="Texture2D" path="res://art/50_vfx/VFX_Fire_Brazier_Sheet.png" id="12_text"]
 [ext_resource type="Script" path="res://scripts/night/NightAnim.gd" id="13_scri"]
@@ -271,7 +271,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/AidCache"]
 texture = ExtResource("5_text")
 centered = false
-offset = Vector2(-75, -100)
+offset = Vector2(-145.5, -258)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/AidCache"]
@@ -290,7 +290,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/HunterShack"]
 texture = ExtResource("6_text")
 centered = false
-offset = Vector2(-130, -242)
+offset = Vector2(-259.5, -530)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/HunterShack"]
@@ -311,7 +311,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/WoodCrate"]
 texture = ExtResource("7_text")
 centered = false
-offset = Vector2(-66, -148)
+offset = Vector2(-169, -335)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/WoodCrate"]
@@ -332,7 +332,7 @@ metadata/interact_offset = Vector2(0, 25.79)
 [node name="Sprite" type="Sprite2D" parent="World/Props/AbandonedLocker"]
 texture = ExtResource("8_text")
 centered = false
-offset = Vector2(-42, -138)
+offset = Vector2(-175.5, -442)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/AbandonedLocker"]
@@ -370,7 +370,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree1"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree1"]
@@ -389,7 +389,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree2"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree2"]
@@ -408,7 +408,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree3"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree3"]
@@ -427,7 +427,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree4"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree4"]
@@ -446,7 +446,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree5"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree5"]
@@ -465,7 +465,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree6"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree6"]
@@ -484,7 +484,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree7"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree7"]
@@ -503,7 +503,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree8"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree8"]
@@ -522,7 +522,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree9"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree9"]
@@ -541,7 +541,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree10"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree10"]
@@ -560,7 +560,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree11"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree11"]
@@ -579,7 +579,7 @@ collision_mask = 0
 [node name="Sprite" type="Sprite2D" parent="World/Props/SnowTree12"]
 texture = ExtResource("10_text")
 centered = false
-offset = Vector2(-95, -424)
+offset = Vector2(-152.5, -474)
 visible = false
 
 [node name="Shape" type="CollisionShape2D" parent="World/Props/SnowTree12"]
