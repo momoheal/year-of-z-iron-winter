@@ -1,0 +1,1 @@
+Four original transparent environment sprites generated for this project with OpenAI ImageGen, using the project-existing Anna field medical satchel and Aleksei compass sprites as visual style references. No external stock or licensed art introduced. Tight RGBA PNG crops with four transparent pixels of padding. Anchor bottom center for tabletop placement. Decorative only.

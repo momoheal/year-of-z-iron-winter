@@ -19,6 +19,14 @@ extends RefCounted
 const DIR := "res://art/30_props/"
 const PPM := 64.0
 const SQ := 0.62
+const MARX_DISPLAY_SCALE := 0.59  # Render only; keep the plinth footprint and dialogue anchor.
+const MARX_DETAIL_DIR := "res://art/30_props/review_details/"
+const MARX_DETAILS := {
+	"sanitarium": ["field_medical_box.png", 39.0, 0.0, 34.0],
+	"canteen": ["kettle_bowl_tray.png", 38.0, 3.0, 37.0],
+	"boiler": ["gate_keyring.png", 38.0, 2.0, 34.0],
+	"archive": ["tied_dossiers.png", 40.0, 0.0, 35.0],
+}
 const NEAR_M := 3.4            # 走到多近开口
 const COL_TITLE := Color("c8a257")
 const COL_SELF := Color("d8d1bf")
@@ -479,7 +487,12 @@ func spawn(host: Node) -> int:
 			_anim.append({"spr": spr, "frames": frames, "phase": float(idx) * 2.7})
 		var pivot_x := float(k.get("pivot_x", ts.x * 0.5))     # 没写就以贴图中线落地
 		spr.offset = Vector2(-pivot_x, -ts.y + 8.0)             # 底边的雪堆压住脚下
+		if kind == "marx":
+			spr.scale = Vector2.ONE * MARX_DISPLAY_SCALE
+			spr.position.y = 8.0 * (1.0 - MARX_DISPLAY_SCALE)
 		body.add_child(spr)
+		if kind == "marx":
+			_add_marx_detail(body, String(host.level_id))
 		var shape := RectangleShape2D.new()
 		shape.size = foot_px
 		var cs := CollisionShape2D.new()
@@ -497,6 +510,29 @@ func spawn(host: Node) -> int:
 
 
 ## 预读这一关可能用到的头像（按出现的旧物种类 × 说话人）。只读一次，之后从缓存取。
+func _add_marx_detail(stand: Node2D, level: String) -> void:
+	if not MARX_DETAILS.has(level):
+		return
+	var spec: Array = MARX_DETAILS[level]
+	var path := MARX_DETAIL_DIR + String(spec[0])
+	if not ResourceLoader.exists(path):
+		return
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return
+	var art := Sprite2D.new()
+	art.name = "ReviewDetail"
+	art.texture = tex
+	art.centered = false
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var size := tex.get_size()
+	art.offset = Vector2(-size.x * 0.5, -size.y + 2.0)
+	art.position = Vector2(float(spec[1]), float(spec[2]))
+	art.scale = Vector2.ONE * float(spec[3]) / maxf(size.x, 1.0)
+	# Part of the visual vignette only: no body, hitbox, nav or prompt changes.
+	stand.add_child(art)
+
+
 func _warm_portraits(speakers: Array) -> void:
 	for it in items:
 		for who in speakers:

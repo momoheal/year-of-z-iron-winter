@@ -320,7 +320,7 @@ const LOCS := [
 		"hint_zh": "灰鳞病的源头就埋在断面里。矿上还码着铝热剂。",
 		"hint_en": "Grey-Scale's origin is cut open at the blast face. Thermite is stacked beside it.",
 		"hint2_zh": "留守技术员博伊科守着起爆器；他手上的鳞屑正在掉。",
-		"hint2_en": "Watch tech Boiko guards the detonator; his scales are flaking off.",
+		"hint2_en": "Watch tech Boyko guards the detonator; his scales are flaking off.",
 		"time": 100, "cold": 1.2, "story": "", "req": {}, "req_flag": "lana_car3",
 		"scene": "res://scenes/night_mine.tscn"},
 	{"id": "birch", "x": 620, "y": 470, "dg": 1, "seed": 1212,
@@ -439,7 +439,7 @@ const STORY := {
 	"yard": {
 		"title_zh": "铁壳号的编组单", "title_en": "The Buran Consist",
 		"lines": [
-			{"w": "", "zh": "煤水塔被黑冰包裹的背阴处，一张被冻雪泡得发胀的油印编组单，像一块揭不掉的伤疤似地黏在调度箱铁皮背面：",
+			{"w": "", "zh": "煤水塔被黑冰包裹的背阴处，一张被冻雪泡得发胀的油印编组单，像一块揭不掉的伤疤似的黏在调度箱铁皮背面：",
 				"en": "In the water tower's shadow, a consist sheet rots against the back of a switch box:"},
 			{"w": "", "mood": "intense", "zh": "【铁壳号 · 第 7 次特别运输 · 闷罐车厢 03 · 档案编号 0401—0576 · 终到：乌拉尔山线 · 销账点】",
 				"en": "[BURAN · SPECIAL RUN 7 · BOXCAR 03 · FILES 0401–0576 · URALS LINE · CLOSURE POINT]"},
@@ -589,12 +589,12 @@ const STORY := {
 		"title_zh": "焦油黑雪", "title_en": "Tar-Black Snow",
 		"lines": [
 			{"w": "", "zh": "一墙之隔，墙外是零下三十五度冻死骨头的苦寒地狱，墙里却是二十六度暖风熏人的特权天堂。履带叉车正轰鸣着，把一托盘又一托盘仅仅因为「距离保质期还有十五天」的谷饲牛排、黄油，连同你母亲救命的 409 批瑞士腹透液，整铲整铲地推进 2000℃ 的工业焚化炉！",
-				"en": "-35°C outside the wall, 26°C inside. A forklift shoves beef, butter and Batch-409 dialysis fluid — \"fifteen days past date\" — into a 2000°C furnace."},
+				"en": "-35°C outside the wall, 26°C inside. A forklift shoves beef, butter and Batch-409 dialysis fluid — \"fifteen days from expiry\" — into a 2000°C furnace."},
 			{"w": "", "zh": "高耸的烟囱向着上风口喷吐出浓黑的脂臭油烟，混着鹅毛大雪飘向下风口两公里外的工人筒子楼。原来这就是落满全城窗台的「焦油黑雪」——饿极了的孩子闻着有烤肉的焦香，抓一把塞进嘴里，嚼碎的却全是烧化了的塑料包装袋与黑油垢！",
 				"en": "The stack vomits black smoke into the snow and drifts two kilometres downwind to the workers' blocks. That is the tar-black snow: it smells like roast fat and tastes like burnt plastic."},
 			{"w": "", "mood": "sad", "zh": "办公室里没有酒池肉林。茹科夫专员面前摆着的，也是一碗和白区饥民相同的冷水泡霉黑麦；他眼窝深陷，像许多夜没有睡过。签署三号矿坑活埋令的那只手没有躲你的撬棍，只是平静地指向窗外：「你以为我烧掉腹透液是因为贪婪？三十箱药，三百个病人。发下去，二十四座工人楼今夜就会拿菜刀互相开门。人类承受不起只有十分之一的人能活的自由。」",
 				"en": "Zhukov's desk holds the same mouldy rye and cold water as the workers' canteen. He does not flinch from your crowbar: thirty crates, three hundred patients; distribution would mean a knife in every hallway by midnight."},
-			{"w": "", "mood": "intense", "zh": "他低头喝了一口那碗霉水，仿佛在替全城领受圣餐：「他们也不能知道灰鳞病会自愈。知道了，过去每一张处决单都会变成他们亲手签的罪。只有电传机亮着绿灯，只有他们相信三号车厢里全是怪物，良民才睡得着。我把牛排烧成灰，把活人填进矿坑——是我替这十万个软弱的人背起下地狱的十字架。你去广播吧，阿列克谢。门一开，他们第一个撕碎的，也许不是我和我的台账，而是那个逼他们看见真相的你。」你的撬棍仍举在半空，可你忽然分不清，自己准备砸碎的是他的谎言，还是全城赖以活命的梦。",
+			{"w": "", "mood": "intense", "zh": "他低头喝了一口那碗霉水，仿佛在替全城领受圣餐：「他们也不能知道灰鳞病会自愈。知道了，过去每一张处决单都会变成他们亲手签的罪。只有电传机亮着绿灯，只有他们相信三号车厢里全是怪物，良民才睡得着。我把牛排烧成灰，把活人填进矿坑——是我替这四万个软弱的人背起下地狱的十字架。你去广播吧，阿列克谢。门一开，他们第一个撕碎的，也许不是我和我的台账，而是那个逼他们看见真相的你。」你的撬棍仍举在半空，可你忽然分不清，自己准备砸碎的是他的谎言，还是全城赖以活命的梦。",
 				"en": "He drinks the mouldy water like communion. If the cured are human, every citizen becomes an accomplice; if they are monsters, the city can sleep. He calls the furnace his cross, and warns that the crowd may tear apart the witness before the executioner."},
 			{"w": "", "zh": "你摸了摸相机。要拍清楚销毁记录，就得走到进料口。",
 				"en": "You check the camera. To get a clear photograph of the ledger, you will need to reach the feed chute."},
@@ -680,11 +680,11 @@ const STORY := {
 		"lines": [
 			{"w": "老轨伊万", "zh": "这儿的表格只写了发车，没有写到站。铁壳号的车尾留着一份交接底单——不盖销账章，就不能说车里的人已经死了。",
 				"en": "These forms record the departure, not the arrival. A handover copy remains by the Buran's rear cars. Without a closure stamp, nobody can claim the people aboard are dead."},
-			{"w": "阿列克谢", "zh": "那就把底单带到鹰嘴崖。今晚不再让一串數字替我回答。",
+			{"w": "阿列克谢", "zh": "那就把底单带到鹰嘴崖。今晚不再让一串数字替我回答。",
 				"en": "Then we take the copy to Eagle's Crag. Tonight I will not let a row of numbers answer for me."},
 		],
 		"choices": [
-			{"zh": "先去检修柜查交接底单", "en": "Copy the handover and mark the maintenance route",
+			{"zh": "先去检修柜查交接底单", "en": "Search the maintenance locker for the handover copy",
 				"d_zh": "搜查底单并返回后开放鹰嘴崖", "d_en": "Search the locker and return to open the Crag route", "cls": "good",
 				"ops": [], "after_mate": "",
 				"toast_zh": "底单还在检修柜里。你记下位置，准备去抄。",

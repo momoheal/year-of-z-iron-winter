@@ -318,8 +318,8 @@ func lock_reason(L: Dictionary) -> String:
 			return "需要：先问老轨伊万这趟车的去向" if lang == "zh" else "Requires: ask Ivan where the train is going"
 	var rf: String = String(L.get("req_flag", ""))
 	if rf == "manor_tip":
-		return "需要：铁路黑市 6.66 MHz 电台给出的庄园线索" if lang == "zh" \
-			else "Requires: the 6.66 MHz radio lead in the rail market"
+		return "需要：铁路黑市旧信号检修室的 4.17 MHz 庄园线索" if lang == "zh" \
+			else "Requires: the 4.17 MHz lead from the Old Signal Workshop in the rail market"
 	if rf == "lana_car3":
 		return "需要：先从安娜口中确认拉娜平安度过了高烧" if lang == "zh" \
 			else "Requires: learn from Anna that Lana survived the fever"
@@ -481,12 +481,24 @@ func objective() -> Dictionary:
 		return {"zh": "沿检修路去鹰嘴崖，找到第三节车厢并带幸存者撤离。",
 			"en": "Follow the maintenance route to Eagle's Crag, find Boxcar Three, and extract the survivors."}
 	if not bool(flags.get("manor_tip", false)) and not bool(flags.get("truth", false)):
-		return {"zh": "去铁路黑市找伊万，再到 6.66 MHz 电台棚勘踏。带着频率记录撤回后，听叶莲娜说出庄园线索。",
-			"en": "Find Ivan at the rail market, then investigate the 6.66 MHz radio shed. Return with the frequency and hear Yelena's Manor lead."}
+		return {"zh": "去铁路黑市东侧的旧信号检修室确认 4.17 MHz，再撤回听叶莲娜说出庄园线索。",
+			"en": "Verify 4.17 MHz at the Old Signal Workshop in the eastern rail market. Return for Yelena’s lead on the Manor."}
 	if not bool(flags.get("truth", false)):
+		if manor_choice_settled():
+			return {"zh": "你没有带回台账照片，无法在 302 高地播出罪证。回到据点，选择「结束追查」查看结局。",
+				"en": "Without the ledger photograph, Hill 302 cannot air the evidence. At base, choose “End the search” to see the ending."}
+		if flags.get("manor_plan_trade", false):
+			return {"zh": "到松林庄园的配给托盘取凭条，带回据点兑现。",
+				"en": "Collect the slip at Pine Manor's ration pallet and bring it back to base."}
+		if flags.get("manor_plan_release", false):
+			return {"zh": "打开松林庄园的门禁锁盒，放走地下室的工人，再撤离。",
+				"en": "Open the access box at Pine Manor, free the cellar workers and extract."}
 		return {"zh": "去松林庄园拍下焚化台账，带回 409 批腹透液和罪证。",
 			"en": "Photograph the furnace ledger at Pine Manor and bring back Batch-409 fluid and evidence."}
 	if not bool(flags.get("broadcast_complete", false)):
+		if flags.get("broadcast_omit_names", false):
+			return {"zh": "去 302 高地把罪证播出去，按约定隐去幸存者的姓名。",
+				"en": "At Hill 302 broadcast the evidence, leaving the survivors’ names off the air."}
 		return {"zh": "去 302 高地守住发射机，把证词和幸存者名单传遍全城。",
 			"en": "Hold the transmitter at Hill 302 and broadcast the testimony and survivor list."}
 	return {
@@ -520,13 +532,41 @@ func load_total() -> int:
 		n += int(load[k])
 	return n
 
+## Only the selected Manor decision can settle. Older saves may lack manor_outcome_plan.
+func manor_choice_settled() -> bool:
+	return bool(flags.get("truth", false)) or bool(flags.get("manor_sold_semyon", false)) \
+		or bool(flags.get("manor_workers_freed", false)) or flags.get("manor_outcome_plan", "") in ["trade", "release"]
+
+
+## Container exhaustion may close a scavenging trip, never an unfinished critical objective.
+## This does not replenish the site. NightExplore restores only the narrative interaction.
+func story_retry_pending(id: String) -> bool:
+	match id:
+		"station_buran_yard":
+			return not bool(flags.get("station_route", false))
+		"eagle_beak_cliff":
+			return not bool(flags.get("eagle_escape", false))
+		"broadcast_tower_302":
+			return not bool(flags.get("broadcast_complete", false))
+		"manor":
+			return not manor_choice_settled()
+		"market":
+			if not mother_alive and not bool(flags.get("market_refuge_found", false)):
+				return true
+			if flags.get("lana_car3", false) and not bool(story_done.get("market", false)):
+				return true
+			return bool(flags.get("broadcast_signal", false)) and not bool(flags.get("manor_tip", false)) \
+				and not bool(story_done.get("broadcast", false)) and not bool(flags.get("truth", false))
+	return false
+
+
 func can_depart(L: Dictionary) -> bool:
 	if L.is_empty() or night_complete:
 		return false
 	if not loc_unlocked(L):
 		return false
 	if float(node_state(String(L["id"]))["left"]) <= 0.06:
-		return false
+		return story_retry_pending(String(L["id"]))
 	return true
 
 func depart(L: Dictionary) -> bool:
@@ -1160,7 +1200,7 @@ func _settle_story_objective(loc_id: String, reason: String) -> void:
 					conscience = minf(100.0, conscience + 5.0)
 					_report_story_success("拉娜和能走的幸存者已撤离。", "Lana and the survivors able to walk are safe.")
 		"manor":
-			if reason in ["extracted", "dawn"] and _settling.story_objective_reached:
+			if reason in ["extracted", "dawn"] and _settling.story_objective_reached and not manor_choice_settled():
 				var manor_plan := "evidence"
 				if bool(flags.get("manor_plan_trade", false)):
 					manor_plan = "trade"

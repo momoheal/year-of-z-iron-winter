@@ -12,6 +12,8 @@ extends RefCounted
 
 const CG := "res://art/60_ui/cg/"
 const PRT := "res://art/10_characters/portraits/"
+const STAIRWELL := "res://art/60_ui/backgrounds/BG_Title_602_Stairwell_Night.jpg"
+const TELEGRAPH := "res://art/60_ui/backgrounds/BG_Event_Telegraph_Desk.jpg"
 
 ## 恰好五种结局，每个结局都有独立的余波插图。
 ## 旧的帕沙鹰嘴崖插图不再由多个结局共用。
@@ -81,11 +83,11 @@ const PROLOGUE := [
 		"zh": "你是阿列克谢·莫罗佐夫，货运调度员。602 室里，母亲卡佳靠腹膜透析活着。\n透析液由区配给委员会发放——每一袋，都要拿「听话」去换。",
 		"en": "You are Aleksei Morozov, a freight dispatcher. In Room 602 your mother Katya lives on peritoneal dialysis.\nThe fluid is issued by the District Rationing Committee. Every bag is paid for with obedience."},
 	{"img": "res://art/60_ui/opening_dispatch.png", "focus": Vector2(0.38, 0.72),
-		"zh": "拉娜被带走前十天，你签了 004 号车皮的入编单。随车联铆在门框上。这节闷罐送完一批就空车回场。\n签字次日清晨，母亲领到了那箱 409 批透析液。",
-		"en": "Ten days before Lana was taken, you signed Car 004 into rotation. The signed copy was riveted to the door frame. The car came back empty after each run.\nThe morning after you signed, Mother received the case of Batch 409 dialysis fluid."},
+		"zh": "妹妹拉娜被带走前十天，你签了 004 号车皮的入编单。随车联铆在门框上，这节闷罐送完一批就空车回场。\n签字次日清晨，母亲领到了那箱 409 批透析液。",
+		"en": "Ten days before your sister Lana was taken, you signed Car 004 into rotation. The signed copy was riveted to the door frame; the car came back empty after each run.\nThe morning after you signed, Mother received the case of Batch 409 dialysis fluid."},
 	{"img": CG + "cg_intro_lana_receipt_v3.jpg", "focus": Vector2(0.55, 0.43),
-		"zh": "铁壳号已经跑过六趟。拉娜在筛查时被带走，隔天才送来她的红码转运回执。\n档案编号 0420，去向栏被黑章整个盖住了。",
-		"en": "The Buran had already made six runs. Lana was taken at screening. Her red-code transfer receipt came the following day.\nFile 0420. A black stamp covers the destination field."},
+		"zh": "装甲专列「铁壳号」已经跑过六趟。拉娜在筛查时被带走，隔天才送来她的红码转运回执。\n档案编号 0420，去向栏被黑章整个盖住了。",
+		"en": "The armoured train Buran had already made six runs. Lana was taken at screening; her red-code transfer receipt came the following day.\nFile 0420. A black stamp covers the destination field."},
 	{"img": CG + "cg_apartment_mother_reassurance_alt.jpg", "focus": Vector2(0.6, 0.55),
 		"zh": "卡佳：阿廖沙……拉娜还没回电报吗？\n你把转运单折好，塞进大衣内袋。\n阿列克谢：妈，铁路医院派她去外地支援医疗了。等忙完这阵，她就回来。",
 		"en": "Katya: Alyosha... still no telegram from Lana?\nYou fold the transfer notice and slip it into your inside coat pocket.\nAleksei: Mama, the railway hospital sent her out of town to help a medical team. She'll be home when the work is done."},
@@ -105,7 +107,7 @@ const AFTERMATH := {
 		{"img": CG + "cg_coldstore_scene.jpg", "focus": Vector2(0.2, 0.6),
 			"zh": "柱子后面，谢尔盖不肯放下女儿。你扶住玛丽亚冻僵的膝弯，和他一起把她抱出冷库。",
 			"en": "Behind the column, Sergey refuses to put his daughter down. You support Maria's stiffened knees and help him carry her out of the cold store."},
-		{"img": CG + "cg_coldstore_c0.jpg", "focus": Vector2(0.18, 0.55), "zoom": Vector2(1.08, 1.2),
+		{"img": CG + "cg_coldstore_c0b.jpg", "frame_from": Vector2(0.57, 0.49), "focus": Vector2(0.46, 0.54), "zoom": Vector2(1.03, 1.13),
 			"zh": "那只脖子上嵌着断铁丝的灰狼犬无声地走上前，把冻湿的前爪按在你的靴面上。\n你叫它「灰烬」。",
 			"en": "The grey wolfdog with the snapped wire collar walks up without a sound and plants a wet paw on your boot.\nYou call him Ash."},
 	],
@@ -116,7 +118,7 @@ const AFTERMATH := {
 		{"img": CG + "cg_coldstore_scene.jpg", "focus": Vector2(0.72, 0.42),
 			"zh": "你没有回头。身后，配给箱的电子锁又响了一声；谢尔盖还抱着女儿，没人来替他们开门。",
 			"en": "You do not look back. The ration crate's lock snaps shut again; Sergey still holds his daughter, and no one comes to open the door for them."},
-		{"img": CG + "cg_coldstore_c1.jpg", "focus": Vector2(0.7, 0.62), "zoom": Vector2(1.08, 1.2),
+		{"img": CG + "cg_coldstore_c1b.jpg", "frame_from": Vector2(0.53, 0.36), "focus": Vector2(0.45, 0.375), "zoom": Vector2(1.16, 1.01),
 			"zh": "收发亭旁，那只灰狼犬仍缩在风雪里。你没有剪断锈铁丝，也没有把黑麦饼递过去；它留在原地，颈上的旧伤仍清晰可见。",
 			"en": "The wolfdog remains by the dispatch hut in the snow. You did not cut the wire or offer the bread; it stays where it is, its old neck scar still visible."},
 	],
@@ -124,10 +126,10 @@ const AFTERMATH := {
 		{"img": CG + "cg_yard_scene.jpg", "focus": Vector2(0.33, 0.62),
 			"zh": "风把油墨吹开了一角。你用拇指压住 0420，指甲下染上一点蓝。",
 			"en": "The wind lifts a corner of the ink. You press a thumb over 0420, and a little blue stains the nail."},
-		{"img": CG + "cg_yard_c0.jpg", "focus": Vector2(0.24, 0.5),
+		{"img": CG + "cg_yard_searchlight_cover_route_alt.jpg", "frame_from": Vector2(0.58, 0.42), "focus": Vector2(0.42, 0.53), "zoom": Vector2(1.04, 1.14),
 			"zh": "探照灯从侧线上慢慢扫过。你贴着煤水塔的阴影绕开守卫，等雪盖住脚印才离开。",
 			"en": "A searchlight crawls across the siding. You skirt the guards in the coal tower's shadow and leave after the snow softens your tracks."},
-		{"img": CG + "cg_yard_c0.jpg", "focus": Vector2(0.76, 0.45), "zoom": Vector2(1.08, 1.22),
+		{"img": CG + "cg_yard_c0.jpg", "frame_from": Vector2(0.38, 0.365), "focus": Vector2(0.28, 0.39), "zoom": Vector2(1.13, 1.28),
 			"zh": "你把那张纸贴在胸口。回到 602 时，母亲的围巾还搭在床沿；你隔着大衣摸了摸那串号码，没有把它说出口。",
 			"en": "You press the paper to your chest. Back in Room 602, Mother's scarf still hangs at the bedside. You touch the number through your coat and keep it to yourself."},
 	],
@@ -139,8 +141,8 @@ const AFTERMATH := {
 			"zh": "两天后的深夜，你发着高烧回到东街食堂，跪在费奥多尔面前：\n你选了刀，只是因为恐惧让它最快。",
 			"en": "Two nights later, feverish, you go back to the East Street canteen and kneel before Fyodor:\nyou chose the cleaver only because fear made it quickest."},
 		{"img": [CG + "cg_canteen_c0b.jpg", CG + "cg_canteen_c0.jpg"], "portrait": PRT + "PRT_Fyodor_Calm.png",
-			"zh": "老人没有抬手。他把儿子的旧袄披在你肩上：\n「把他活着时候的名字，写进你的本子里。」",
-			"en": "The old man does not raise a hand. He drapes his son's coat over your shoulders:\n\"Write the name he had when he was alive. Put it in your book.\""},
+			"zh": "老人没有抬手。他把儿子的旧坎肩披在你肩上：\n「把他活着时候的名字，写进你的本子里。」",
+			"en": "The old man does not raise a hand. He drapes his son's old vest over your shoulders:\n\"Write the name he had when he was alive. Put it in your book.\""},
 	],
 	"market:0": [
 		{"img": [CG + "cg_market_c0.jpg"], "portrait": PRT + "PRT_Ivan_Calm.png", "focus": Vector2(0.3, 0.6),
@@ -150,9 +152,9 @@ const AFTERMATH := {
 			"focus": Vector2(0.60, 0.45), "zoom": Vector2(1.12, 1.3),
 			"zh": "「记住——第三根冻裂的枕木底下埋着雷。不想死，就别往上踩。」",
 			"en": "\"And remember: there's a mine under the third cracked sleeper. Step on it if you want to die.\""},
-		{"img": CG + "cg_yard_scene.jpg", "focus": Vector2(0.5, 0.25),
-			"zh": "一笔公平的买卖，谁也不欠谁。\n松林庄园的方向，在油纸上亮了起来。",
-			"en": "A fair trade. Nobody owes anybody.\nOn the oil paper, the way to Pine Manor lights up."},
+		{"img": CG + "cg_market_c1d.jpg", "frame_from": Vector2(0.58, 0.47), "focus": Vector2(0.36, 0.64), "zoom": Vector2(1.02, 1.14),
+			"zh": "一笔公平的买卖，谁也不欠谁。\n油纸的背面还有一行小字：「东侧棚户巷，旧信号检修室。4.17 MHz。」",
+			"en": "A fair trade. Nobody owes anybody.\nOn the back of the paper, in small print: “Eastern shanty lane. Old Signal Workshop. 4.17 MHz.”"},
 	],
 	"market:1": [
 		{"img": [CG + "cg_market_c1.jpg"], "portrait": PRT + "PRT_Ivan_Sad.png", "focus": Vector2(0.3, 0.62),
@@ -184,15 +186,15 @@ const AFTERMATH := {
 		{"img": CG + "cg_broadcast_scene_alt_yelena.jpg", "focus": Vector2(0.5, 0.48),
 			"zh": "短波信号的尽头，金发的叶莲娜关掉发射机。厚实、剪裁合身的冬衣让她看起来比棚外的人体面；她摘下耳机，主动把频率表递给你。",
 			"en": "At the end of the shortwave signal, blonde Yelena switches off the transmitter. Her well-cut winter coat is better kept than anything outside; she removes her headphones and hands you the frequency sheet."},
-		{"img": CG + "cg_broadcast_scene_alt_yelena.jpg", "focus": Vector2(0.62, 0.55), "zoom": Vector2(1.06, 1.12),
+		{"img": CG + "cg_broadcast_yelena_manor_route_alt.jpg", "frame_from": Vector2(0.45, 0.375), "focus": Vector2(0.56, 0.35), "zoom": Vector2(1.03, 1.12),
 			"zh": "你选择带她同行。叶莲娜背起监听设备，交出进入松林庄园的排污路线；她也能用无线电命令一名 OSK 暂停行动。",
 			"en": "You invite her along. Yelena shoulders her listening gear and shares the drainage route into Pine Manor; her radio can halt one OSK patrol briefly."},
 	],
 	"broadcast:1": [
-		{"img": CG + "cg_broadcast_scene_alt_yelena.jpg", "focus": Vector2(0.5, 0.48),
+		{"img": CG + "cg_broadcast_yelena_goldbraid_alt2.jpg", "frame_from": Vector2(0.57, 0.38), "focus": Vector2(0.61, 0.44), "zoom": Vector2(1.02, 1.14),
 			"zh": "叶莲娜把发射机的频率留给你，却没有交出自己的监听设备。你记下排污路线，庄园入口已经找到。",
 			"en": "Yelena leaves the transmitter frequency with you but keeps her listening gear. You copy the drainage route; the manor entrance is found."},
-		{"img": CG + "cg_broadcast_scene_alt_yelena.jpg", "focus": Vector2(0.26, 0.6), "zoom": Vector2(1.08, 1.1),
+		{"img": CG + "cg_broadcast_scene_alt_yelena.jpg", "frame_from": Vector2(0.58, 0.325), "focus": Vector2(0.53, 0.36), "zoom": Vector2(1.19, 1.01),
 			"zh": "她留在秘密广播点继续监听。你独自离开，松林庄园已经解锁，但叶莲娜不会加入队伍。",
 			"en": "She stays at the hidden broadcast room to keep listening. You leave alone: Pine Manor is unlocked, but Yelena does not join the crew."},
 	],
@@ -226,7 +228,7 @@ const AFTERMATH := {
 		{"img": [CG + "cg_marshalling_c0b.jpg"], "portrait": PRT + "PRT_Aleksei_Intense.png",
 			"zh": "报废守车的工具箱底，躺着一支拆开的旧莫辛纳甘。枪托裂了，枪机抹着黄油。\n你把枪重新装好，枪膛里还剩三发。",
 			"en": "At the bottom of the dead brake van's toolbox lies a disassembled Mosin–Nagant. Its stock is split, and the bolt is greased.\nYou fit it together; three rounds remain."},
-		{"img": CG + "cg_eaglecliff_derailment_scene.jpg", "focus": Vector2(0.66, 0.52), "zoom": Vector2(1.06, 1.22),
+		{"img": CG + "cg_marshalling_last_train_departure_alt.jpg", "frame_from": Vector2(0.4, 0.46), "focus": Vector2(0.61, 0.49), "zoom": Vector2(1.02, 1.13),
 			"zh": "所有的数字终于严丝合缝地扣上了。\n一百七十六条退了烧的性命——其中一个，叫拉娜。",
 			"en": "Every number finally locks into place.\nOne hundred seventy-six people whose fever has broken. One of them is called Lana."},
 	],
@@ -288,19 +290,19 @@ const ROOM_DIALOGUE := {
 			"focus": Vector2(0.58, 0.56),
 			"zh": "卡佳：阿廖沙，手怎么这么凉？把手套放到炉边吧。\n阿列克谢：我没事，妈。今晚我会把背包里的东西理好。",
 			"en": "Katya: Alyosha, your hands are freezing. Leave your gloves by the stove.\nAleksei: I'm all right, Mama. I'll sort what I brought back tonight."},
-		{"img": CG + "cg_intro_mother.jpg", "portrait": PRT + "PRT_Katya_Determined.png", "show_portrait": true,
-			"focus": Vector2(0.62, 0.52),
+		{"img": CG + "cg_apartment_mother_reassurance_alt.jpg", "portrait": PRT + "PRT_Katya_Determined.png",
+			"frame_from": Vector2(0.46, 0.38), "focus": Vector2(0.56, 0.35), "zoom": Vector2(1.02, 1.08),
 			"zh": "卡佳：别总想着替所有人扛事。先坐下喝口热水，让我看看你有没有伤着。\n她说得很轻，像怕惊动透析机。",
 			"en": "Katya: You can't carry everyone. Sit down and drink something warm; let me see if you're hurt.\nShe speaks softly, as if not to wake the dialysis machine."},
 	],
 	"mother_waiting": [
-		{"img": CG + "cg_intro_mother.jpg", "portrait": PRT + "PRT_Katya_Fear.png", "show_portrait": true,
-			"focus": Vector2(0.6, 0.55),
+		{"img": CG + "cg_apartment_mother_waiting_window_alt.jpg", "portrait": PRT + "PRT_Katya_Fear.png",
+			"frame_from": Vector2(0.55, 0.38), "focus": Vector2(0.39, 0.36), "zoom": Vector2(1.01, 1.1),
 			"zh": "卡佳：机器还能撑一阵。别为了我一个人，把自己也搭进去。\n阿列克谢看了看透析机旁空着的位置，没有回答。",
 			"en": "Katya: The machine can hold for a little while. Don't lose yourself trying to save me.\nAleksei looks at the empty space beside the dialysis machine and says nothing."},
 	],
 	"mother_memory": [
-		{"img": CG + "cg_intro_mother.jpg", "focus": Vector2(0.56, 0.5),
+		{"img": CG + "cg_room602_empty_bed_folded_scarf.jpg", "frame_from": Vector2(0.48, 0.47), "focus": Vector2(0.36, 0.6), "zoom": Vector2(1.01, 1.15),
 			"zh": "屋里只剩透析机停下后的静默。你把母亲留下的围巾叠好，放在床边。",
 			"en": "Only silence remains after the dialysis machine stops. You fold your mother's scarf and set it beside the bed."},
 	],
@@ -311,27 +313,27 @@ const ROOM_DIALOGUE := {
 			"en": "Aleksei sets a bag of dialysis fluid beside the machine.\nKatya: Keep this one for the morning. At last you're letting me help you save a little strength."},
 	],
 	"vikina_lead": [
-		{"img": CG + "cg_intro_mother.jpg", "portrait": PRT + "PRT_Vikina_Calm.png", "show_portrait": true,
-			"focus": Vector2(0.42, 0.5),
+		{"img": STAIRWELL, "portrait": PRT + "PRT_Vikina_Calm.png", "show_portrait": true, "portrait_left": true,
+			"frame_from": Vector2(0.54, 0.46), "focus": Vector2(0.7, 0.47), "zoom": Vector2(1.01, 1.17),
 			"zh": "楼道里，邻居维京娜隔着半掩的门和人说话。她正抱怨电报局把一份旧底单退回了档案馆。",
 			"en": "In the hall, neighbor Vikina talks through a half-open door. She complains that the telegraph office returned an old dispatch copy to the archive."},
-		{"img": CG + "cg_intro_vent.jpg", "portrait": PRT + "PRT_Vikina_Wry.png", "show_portrait": true,
-			"focus": Vector2(0.62, 0.55),
+		{"img": TELEGRAPH, "portrait": PRT + "PRT_Vikina_Wry.png", "show_portrait": true,
+			"frame_from": Vector2(0.33, 0.48), "focus": Vector2(0.25, 0.6), "zoom": Vector2(1.03, 1.16),
 			"zh": "维京娜：退件封面写着 0420。我在电报局窗口瞥见的，底单已经退回档案馆。谁管那份旧名单？我只想找回配给单。\n她没意识到自己说出了什么。",
 			"en": "Vikina: The cover said 0420. I saw it at the telegraph window. The copy went back to the archive. Who cares about an old list? I just want my ration slip.\nShe doesn’t realize what she has just said."},
-		{"img": CG + "cg_intro_mother.jpg", "portrait": PRT + "PRT_Aleksei_Determined.png", "show_portrait": true,
-			"focus": Vector2(0.5, 0.42),
-			"zh": "阿列克谢：0420……拉娜的档案号。\n名单被退回档案馆，底单就在电报局。今晚我去找它。",
-			"en": "Aleksei: 0420... Lana's file number.\nThe list went back to the archive; the dispatch copy is at the telegraph office. I'll find it tonight.",
+		{"img": STAIRWELL, "portrait": PRT + "PRT_Aleksei_Determined.png", "show_portrait": true, "portrait_left": true,
+			"frame_from": Vector2(0.67, 0.47), "focus": Vector2(0.65, 0.51), "zoom": Vector2(1.17, 1.23),
+			"zh": "阿列克谢：0420……拉娜的档案号。\n底单退回了档案馆电报局。今晚我去找它。",
+			"en": "Aleksei: 0420... Lana's file number.\nThe copy went back to the Archive & Telegraph Office. I'll find it tonight.",
 			"choices": [
 				{"id": "vikina_ask", "zh": "追问维京娜，确认底单去向", "en": "Ask Vikina where the copy went",
-					"followup": {"img": CG + "cg_intro_vent.jpg", "portrait": PRT + "PRT_Vikina_Sad.png", "show_portrait": true,
-						"focus": Vector2(0.58, 0.48),
+					"followup": {"img": STAIRWELL, "portrait": PRT + "PRT_Vikina_Sad.png", "show_portrait": true, "portrait_left": true,
+						"frame_from": Vector2(0.67, 0.51), "focus": Vector2(0.52, 0.48), "zoom": Vector2(1.23, 1.04),
 						"zh": "维京娜的笑意淡了下去。她只确认底单已经退回档案馆，随后把门轻轻合上。阿列克谢没有再问，把这句话记进日志。",
 						"en": "Vikina's smile fades. She confirms only that the copy went back to the archive, then gently closes the door. Aleksei writes it in his log and asks nothing more."}},
 				{"id": "vikina_quiet", "zh": "记下线索，暂不惊动她", "en": "Keep the clue to yourself",
-					"followup": {"img": CG + "cg_intro_vent.jpg", "portrait": PRT + "PRT_Aleksei_Determined.png", "show_portrait": true,
-						"focus": Vector2(0.62, 0.52),
+					"followup": {"img": STAIRWELL, "portrait": PRT + "PRT_Aleksei_Determined.png", "show_portrait": true, "portrait_left": true,
+						"frame_from": Vector2(0.6, 0.51), "focus": Vector2(0.44, 0.44), "zoom": Vector2(1.11, 1.02),
 						"zh": "阿列克谢没有敲门。他把「0420 · 退档」记在手套内侧。维京娜仍不知道自己递出了一条线索。",
 						"en": "Aleksei does not knock. He writes “0420 · returned to archive” inside his glove. Vikina never learns she gave him the lead."}},
 			]},
@@ -461,11 +463,17 @@ static func ending_slides(ending_key: String, mother_alive := false, context: Di
 
 
 ## 抉择余波的幻灯页（深拷贝）。没配的抉择返回空数组 = 不播。
-static func aftermath(story_id: String, choice_index: int) -> Array:
+static func aftermath(story_id: String, choice_index: int, ash_present := false) -> Array:
 	var key := "%s:%d" % [story_id, choice_index]
 	if not AFTERMATH.has(key):
 		return []
 	var out: Array = (AFTERMATH[key] as Array).duplicate(true)
+	if story_id == "sanitarium" and choice_index == 0 and not ash_present:
+		out[0]["img"] = scene_image(story_id)
+		out[0]["focus"] = Vector2(0.58, 0.46)
+		out[2]["img"] = CG + "cg_sanitarium_c0c.jpg"
+		out[2]["focus"] = Vector2(0.32, 0.48)
+		out[2]["zoom"] = Vector2(1.16, 1.01)
 	return out
 
 
@@ -534,10 +542,10 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 				pages.append({"img": CG + "cg_fire_ash_guides_jana_v1.png", "focus": Vector2(0.43, 0.55),
 					"zh": "灰烬咬住佳娜棉袄的后摆，把她从门边带到避风处。住户伸手接过孩子，灰烬退回阿列克谢身侧。",
 					"en": "Ash catches the hem of Jana's coat and guides her away from the doorway. A resident takes the child, and Ash returns to Aleksei's side."})
-			pages.append({"img": CG + "cg_fire_rescue_scene_alt.jpg", "focus": Vector2(0.58, 0.48), "zoom": Vector2(1.04, 1.12),
+			pages.append({"img": CG + "cg_fire_rescue_scene.jpg", "frame_from": Vector2(0.56, 0.435), "focus": Vector2(0.49, 0.41), "zoom": Vector2(1.14, 1.01),
 				"zh": "没人欢呼。住户先把伤者扶到背风处，挨个叫邻居的名字。火沿楼道往上爬，熟悉的窗子一扇扇亮起，又被黑烟吞掉。有人认出自家的窗，往前走了半步，身边的人拉住了她。阿列克谢攥着那张熏黑的领粮券，孩子还在咳，玻璃在火里炸裂。",
 				"en": "No one cheers. Residents first move the injured out of the wind and call their neighbors by name. Fire climbs the stairwell; familiar windows flare one by one, then vanish in smoke. A woman recognizes her own window and takes half a step forward before someone holds her back. Aleksei grips the soot-blackened ration ticket. A child keeps coughing; glass bursts in the fire."})
-			pages.append({"img": CG + "cg_fire_rescue_scene_alt.jpg", "focus": Vector2(0.55, 0.5), "w": "内务部电台", "mood": "intense",
+			pages.append({"img": CG + "cg_fire_rescue_scene.jpg", "frame_from": Vector2(0.49, 0.41), "focus": Vector2(0.61, 0.34), "zoom": Vector2(1.01, 1.18), "w": "内务部电台", "mood": "intense",
 				"zh": "门房的旧电台突然压过人声：「布拉风号在鹰嘴崖脱轨。押运目标未清点。附近肃清小队立即集合，封锁检修线；发现幸存者，就地清除。」",
 				"en": "A battered radio in the lobby cuts through the voices: “The Buran has derailed at Eagle's Crag. The transport has not been accounted for. OSK squads, assemble. Seal the service line. Eliminate any survivors on sight.”"})
 			var departure_zh := "最后一个孩子交到邻居怀里后，阿列克谢把莫辛纳甘背带收紧，检查枪机。伤员留在门房，住户拿起手电和手边的工具，跟着他沿铁路赶往鹰嘴崖。"
@@ -545,7 +553,7 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			if bool(context.get("pavel_present", false)):
 				departure_zh = "最后一个孩子交到邻居怀里后，阿列克谢把莫辛纳甘背带收紧，检查枪机。帕维尔扛起管钳，伤员留在门房，住户跟着他们沿铁路赶往鹰嘴崖。"
 				departure_en = "After the last child is placed in a neighbor's arms, Aleksei tightens the Mosin's sling and checks the bolt. Pavel shoulders his pipe wrench. The injured stay in the lobby, while residents follow them along the railway toward Eagle's Crag."
-			pages.append({"img": CG + "cg_eaglecliff_derailment_scene.jpg", "focus": Vector2(0.62, 0.5),
+			pages.append({"img": CG + "cg_eaglecliff_derailment_scene.jpg", "frame_from": Vector2(0.26, 0.39), "focus": Vector2(0.25, 0.45), "zoom": Vector2(1.9, 2.04),
 				"zh": departure_zh, "en": departure_en})
 			return pages
 		"mine_inscriptions":
@@ -553,25 +561,25 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 				{"img": CG + "cg_mine_no3_wall_inscription_v1.png", "focus": Vector2(0.52, 0.48),
 					"zh": "爆破面上的红漆标语被凿开一道口子。底下露出的刻痕不是产量记号，而是矿工留下的警告。",
 					"en": "A gouge cuts through the red slogan on the blast face. Beneath it, the marks are not production tallies, but a warning left by the miners."},
-				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "focus": Vector2(0.56, 0.48), "zoom": Vector2(1.02, 1.1),
+				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "frame_from": Vector2(0.53, 0.49), "focus": Vector2(0.48, 0.68), "zoom": Vector2(1.01, 1.12),
 					"zh": "红漆庆功标语刷在爆破面上。旁边的测绘工具箱翻倒了，一台摔裂的便携磁带记录器停在最后几分钟。",
 					"en": "A red-painted victory slogan spans the blast face. A surveyor's toolbox lies overturned beside it, with a cracked portable tape recorder stopped in its final minutes."},
-				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "focus": Vector2(0.76, 0.68), "zoom": Vector2(1.12, 1.28),
+				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "frame_from": Vector2(0.48, 0.68), "focus": Vector2(0.47, 0.77), "zoom": Vector2(1.12, 1.77),
 					"zh": "阿列克谢按下回放键。钻机声和碎石声里，一个男人咳着喊：「瓦尼亚，别管我，带你弟跑！」",
 					"en": "Aleksei presses play. Through the drill and falling rock, a man coughs out, \"Vanya, leave me. Take your brother and run!\""},
-				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "focus": Vector2(0.58, 0.52), "zoom": Vector2(1.12, 1.28),
+				{"img": CG + "cg_mine_sporeface_scene.jpg", "frame_from": Vector2(0.53, 0.49), "focus": Vector2(0.48, 0.53), "zoom": Vector2(1.17, 1.04),
 					"zh": "录音里的另一个声音：「打穿了。山里冒灰烟了。」远处有人咳嗽，没人答话。",
 					"en": "Another voice on the tape: \"We broke through. There's gray smoke in the mountain.\" Someone coughs in the distance. No one answers."},
-				{"img": CG + "cg_mine_no3_tape_recording_v1.png", "focus": Vector2(0.63, 0.6), "zoom": Vector2(1.16, 1.32),
+				{"img": CG + "cg_mine_sporeface_scene_alt.jpg", "frame_from": Vector2(0.39, 0.44), "focus": Vector2(0.57, 0.5), "zoom": Vector2(1.02, 1.17),
 					"zh": "「不是煤粉……吸进去，胸口就烧。」回放停在一阵电流杂音里。阿列克谢望向断面上的灰黑粉尘。",
 					"en": "\"It isn't coal dust... it burns in your chest.\" The playback ends in static. Aleksei looks toward the gray-black powder in the exposed seam."},
 			]
 		"crag_reveal":
-			var plaque_img := "cg_crag_lana_reunion_no_fixed_companion.jpg"
+			var plaque_img := "res://art/90_concept/CON_06_004_BrassPlaque.png"
 			if bool(context.get("ivan_present", false)):
-				plaque_img = "cg_eaglecliff_004_plaque_recovery_alt.jpg"
+				plaque_img = CG + "cg_eaglecliff_004_plaque_recovery_alt.jpg"
 			return [
-				{"img": CG + plaque_img, "focus": Vector2(0.52, 0.52),
+				{"img": plaque_img, "frame_from": Vector2(0.53, 0.41), "focus": Vector2(0.51, 0.53), "zoom": Vector2(1.02, 1.16),
 					"zh": "手电扫过门框。黄铜铭牌上打着 004。清漆下那道紫黑色的笔迹，是拉娜失踪前十天，你亲手签下的。",
 					"en": "Your flashlight crosses the frame. 004 is stamped into the brass. The violet-black signature under the varnish is the one you put there ten days before Lana disappeared."},
 				{"img": CG + "cg_crag_lana_hand_v6.png", "focus": Vector2(0.5, 0.52),
@@ -593,19 +601,22 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 		"manor_confrontation":
 			if not bool(context.get("yelena_present", false)):
 				var absent_plan := String(context.get("manor_plan", "evidence"))
+				var action_img := CG + "cg_manor_c0.jpg"
 				var absent_action_zh := "你把相机对准账本，准备留下焚毁记录。"
 				var absent_action_en := "You raise the camera toward the ledger to preserve the burn record."
 				if absent_plan == "trade":
+					action_img = CG + "cg_manor_confront_pen_v2.jpg"
 					absent_action_zh = "你接过空白配给凭条。老谢苗的名字还没有写上去。"
 					absent_action_en = "You take the blank ration slip. Old Semyon's name is not written on it yet."
 				elif absent_plan == "release":
+					action_img = CG + "cg_manor_scene.jpg"
 					absent_action_zh = "你看了一眼门边的锁盒。地下室的敲门声还没有停。"
 					absent_action_en = "You glance at the lock box by the door. The cellar knocking has not stopped."
 				return [
-					{"img": CG + "cg_manor_scene.jpg", "focus": Vector2(0.55, 0.48),
+					{"img": CG + "cg_manor_c0b.jpg", "frame_from": Vector2(0.58, 0.49), "focus": Vector2(0.44, 0.63), "zoom": Vector2(1.01, 1.11),
 						"zh": "茹科夫把配给审计账推到你面前。桌后是焚化炉，门外有人在地下室里敲门。",
 						"en": "Zhukov pushes the ration ledger toward you. The furnace stands behind him; someone knocks from the cellar beyond the door."},
-					{"img": CG + "cg_manor_scene.jpg", "focus": Vector2(0.72, 0.48), "zoom": Vector2(1.08, 1.2),
+					{"img": action_img, "frame_from": Vector2(0.45, 0.38), "focus": Vector2(0.5, 0.4 if absent_plan == "evidence" else 0.58), "zoom": Vector2(1.03, 1.13),
 						"zh": absent_action_zh,
 						"en": absent_action_en},
 				]
@@ -625,7 +636,7 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			]
 		"manor_outcome":
 			var outcome_plan := String(context.get("manor_plan", "evidence"))
-			var manor_img := CG + "cg_manor_scene.jpg"
+			var manor_img := CG + "cg_manor_c0c.jpg" if outcome_plan == "evidence" else CG + "cg_manor_scene.jpg"
 			var outcome_text_zh := "你把焚化记录的底片带回 602 室。"
 			var outcome_text_en := "You bring the negative of the burn record back to Room 602."
 			if bool(context.get("yelena_present", false)):
@@ -655,7 +666,7 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 				{"img": CG + "cg_station_handover_desk_solo.jpg", "focus": Vector2(0.52, 0.54),
 					"zh": "检修柜里的底单没有销账章。车里的人还不能被账本判死。",
 					"en": "The copy in the maintenance locker carries no closure stamp. The ledger cannot declare the people aboard dead."},
-				{"img": CG + "cg_station_handover_desk_solo.jpg", "focus": Vector2(0.52, 0.54), "zoom": Vector2(1.08, 1.14),
+				{"img": CG + "cg_station_buran_scene_alt.jpg", "frame_from": Vector2(0.46, 0.49), "focus": Vector2(0.6, 0.54), "zoom": Vector2(1.01, 1.1),
 					"zh": "底单与西站发车令对上了。你把通往鹰嘴崖的检修线记在地图上。",
 					"en": "The copy matches the West Yard dispatch order. You mark the maintenance route to Eagle's Crag on the map."},
 			]
@@ -697,7 +708,7 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			if names_aired and mate_id == "":
 				operator_img = CG + "cg_tower302_lana_first_name_v2.jpg"
 			if mate_id == "yelena":
-				operator_img = CG + "cg_broadcast_scene_alt_yelena.jpg"
+				operator_img = CG + "cg_broadcast_yelena_goldbraid_alt2.jpg"
 				operator_zh = "叶莲娜守住频率，发射机没有在播报中断线。"
 				operator_en = "Yelena holds the frequency steady; the transmitter does not drop the broadcast."
 			elif mate_id == "pavel":
@@ -705,8 +716,8 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 				operator_zh = "帕维尔撑住开关，阿列克谢对着话筒把证词送上频率。"
 				operator_en = "Pavel holds the switch while Aleksei sends the testimony over the air."
 			if names_aired:
-				return [
-					{"img": operator_img, "focus": Vector2(0.5, 0.5),
+				var named_pages: Array = [
+					{"img": operator_img, "frame_from": Vector2(0.51, 0.36), "focus": Vector2(0.55, 0.42),
 						"zh": operator_zh + "\n电流声吞了第一个音。拉娜等它过去，重新念了一遍：「拉娜·莫罗佐娃。档案号 0420。」",
 						"en": operator_en + "\nStatic swallows the first sound. Lana waits, then starts again. “Lana Morozova. File 0420.”"},
 					{"img": CG + "cg_broadcast_city_listeners_dawn_alt.jpg", "focus": Vector2(0.5, 0.56),
@@ -716,8 +727,13 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 						"zh": "西站候车室里，伊万放下信号灯。工人和旅客停在结霜的窗边，听完拉娜念出的名字。",
 						"en": "In the West Yard waiting room, Ivan lowers his signal lantern. Workers and travelers stand by the frosted windows and listen as Lana reads the names."},
 				]
+				# After the locked gate there is no confirmation of Ivan's fate.
+				# Keep the broadcast and the civilian listeners; omit his station shot.
+				if bool(context.get("betrayed", false)):
+					named_pages.pop_back()
+				return named_pages
 			return [
-				{"img": operator_img, "focus": Vector2(0.5, 0.5),
+				{"img": operator_img, "frame_from": Vector2(0.51, 0.36), "focus": Vector2(0.55, 0.42),
 					"zh": operator_zh + "\n拉娜的手按在名单上。阿列克谢读出「零四二零」，翻过了这一页。",
 					"en": operator_en + "\nLana keeps her hand on the list. Aleksei reads “zero four two zero” and turns the page."},
 				{"img": CG + "cg_tower302_listener_numbers_only.jpg", "focus": Vector2(0.48, 0.52),
@@ -725,13 +741,16 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 					"en": "Listeners hear that the evidence is out, but no names to write down. The pencil pauses over the blank page."},
 			]
 		"market_refuge":
+			var rescued := bool(context.get("eagle_escape", false))
 			return [
 				{"img": "res://art/40_interiors/BG_Market_Hideout.png", "focus": Vector2(0.5, 0.55),
 					"zh": "电台里传来一串断续的调度呼号。阿列克谢把频率抄进工作日志，随后关掉发射机——这间废信号室只供暂住一夜。",
 					"en": "A broken dispatch call sign crackles over the radio. Aleksei copies the frequency into his logbook, then switches the set off. The abandoned signal room is only a one-night refuge."},
 				{"img": "res://art/40_interiors/BG_Market_Hideout.png", "focus": Vector2(0.58, 0.46), "zoom": Vector2(1.08, 1.16),
-					"zh": "炉子没有烧起来，门外仍有巡逻声。天亮后，阿列克谢会回 602 整理母亲留下的东西，再继续追查拉娜的下落。",
-					"en": "The stove stays cold, and patrols still pass outside. At dawn Aleksei will return to Room 602 for what Mother left behind, then continue searching for Lana."},
+					"zh": "炉子没有烧起来。拉娜已经平安。天亮后，阿列克谢要回 602，取回母亲留在床边的围巾。" if rescued else
+						"炉子没有烧起来，门外仍有巡逻声。天亮后，阿列克谢会回 602 整理母亲留下的东西，再继续追查拉娜的下落。",
+					"en": "The stove stays cold. Lana is safe. At dawn Aleksei will return to Room 602 for the scarf Mother left by the bed." if rescued else
+						"The stove stays cold, and patrols still pass outside. At dawn Aleksei will return to Room 602 for what Mother left behind, then continue searching for Lana."},
 			]
 		"zakhar_betrayed":
 			return [{

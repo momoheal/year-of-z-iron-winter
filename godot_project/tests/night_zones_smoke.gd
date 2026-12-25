@@ -328,7 +328,7 @@ func _canteen() -> void:
 	var s := _scene(SCENES["canteen"])
 	var zs: Array = s.zones
 	var sv := get_nodes_in_group("night_survivor")
-	_assert(sv.size() == 2, "canteen 独眼老炊事员 + 老铁路工 2 人（十九只碗 = 十九个人）", str(sv.size()))
+	_assert(sv.size() == 2, "canteen 老炊事员 + 老铁路工 2 人（十九只碗 = 十九个人）", str(sv.size()))
 	for p in sv:
 		var pz := Zones.zone_at(zs, NightExplore_to_m((p as Node2D).global_position))
 		_assert(pz == "black" or pz == "white", "canteen 幸存者在灶边或碗旁", pz)

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "asset_count": 894,
+  "asset_count": 903,
   "generated_by": "tools/art_gen/verify_assets.py",
   "manifest_files": [
    "night_archive_manifest.json",
@@ -3127,8 +3127,8 @@
     294,
     396
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Archive_FieldCableReel.png": {
    "bytes": 133272,
@@ -3161,8 +3161,8 @@
     216,
     400
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Archive_FileCabinet_Open.png": {
    "bytes": 66114,
@@ -3229,8 +3229,8 @@
     421,
     346
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Archive_RecordShelf.png": {
    "bytes": 379257,
@@ -3249,8 +3249,8 @@
     778,
     263
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Archive_TelegraphDesk.png": {
    "bytes": 316987,
@@ -3269,8 +3269,8 @@
     542,
     419
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Ash_BrokenWireCollar.png": {
    "bytes": 74804,
@@ -3715,8 +3715,8 @@
     291,
     258
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Birch_AidCache_Opened.png": {
    "bytes": 102105,
@@ -3769,8 +3769,8 @@
     351,
     442
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Birch_HunterShack.png": {
    "bytes": 448591,
@@ -3789,8 +3789,8 @@
     519,
     530
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Birch_HunterShack_DoorOpen.png": {
    "bytes": 297234,
@@ -3823,8 +3823,8 @@
     305,
     474
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Birch_WoodCrateStack.png": {
    "bytes": 174328,
@@ -3843,8 +3843,8 @@
     338,
     335
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Boiler_ConcretePier.png": {
    "bytes": 166923,
@@ -3863,8 +3863,8 @@
     321,
     312
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Boiler_FuelLocker.png": {
    "bytes": 287378,
@@ -3883,8 +3883,8 @@
     421,
     341
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Boiler_HandValveWheel.png": {
    "bytes": 147969,
@@ -3971,8 +3971,8 @@
     1757,
     225
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Boiler_ValveShelf.png": {
    "bytes": 222962,
@@ -5349,8 +5349,8 @@
     1050,
     352
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Greenhouse_RyeCrate.png": {
    "bytes": 146943,
@@ -5369,8 +5369,8 @@
     349,
     335
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Greenhouse_RyeCrate_Open.png": {
    "bytes": 170157,
@@ -5417,8 +5417,8 @@
     321,
     790
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Greenhouse_WaterChest.png": {
    "bytes": 298194,
@@ -5437,8 +5437,8 @@
     419,
     386
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Greenhouse_WaterChest_Open.png": {
    "bytes": 125408,
@@ -8663,8 +8663,8 @@
     274,
     464
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Underpass_DispatchLocker.png": {
    "bytes": 146682,
@@ -8683,8 +8683,8 @@
     270,
     303
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Underpass_HeaterDrum.png": {
    "bytes": 121714,
@@ -8737,8 +8737,8 @@
     483,
     203
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Underpass_SteamPipe.png": {
    "bytes": 329935,
@@ -8891,8 +8891,8 @@
     644,
     480
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Workshop_Forklift_Parked.png": {
    "bytes": 288661,
@@ -8945,8 +8945,8 @@
     500,
     460
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Workshop_LatheBench.png": {
    "bytes": 712634,
@@ -8965,8 +8965,8 @@
     817,
     519
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Workshop_ScrapDumpster.png": {
    "bytes": 373167,
@@ -9960,6 +9960,62 @@
    "ref": "runtime",
    "ref_by": "res://art/30_props/PRP_%s_%s.png"
   },
+  "30_props/review_details/field_medical_box.png": {
+   "bytes": 54212,
+   "declared_size": null,
+   "family": "prop",
+   "manifest": null,
+   "path": "res://art/30_props/review_details/field_medical_box.png",
+   "pivot": null,
+   "real_size": [
+    166,
+    158
+   ],
+   "ref": "code",
+   "ref_by": "完整文件名"
+  },
+  "30_props/review_details/gate_keyring.png": {
+   "bytes": 30697,
+   "declared_size": null,
+   "family": "prop",
+   "manifest": null,
+   "path": "res://art/30_props/review_details/gate_keyring.png",
+   "pivot": null,
+   "real_size": [
+    157,
+    171
+   ],
+   "ref": "code",
+   "ref_by": "完整文件名"
+  },
+  "30_props/review_details/kettle_bowl_tray.png": {
+   "bytes": 55846,
+   "declared_size": null,
+   "family": "prop",
+   "manifest": null,
+   "path": "res://art/30_props/review_details/kettle_bowl_tray.png",
+   "pivot": null,
+   "real_size": [
+    199,
+    163
+   ],
+   "ref": "code",
+   "ref_by": "完整文件名"
+  },
+  "30_props/review_details/tied_dossiers.png": {
+   "bytes": 77474,
+   "declared_size": null,
+   "family": "prop",
+   "manifest": null,
+   "path": "res://art/30_props/review_details/tied_dossiers.png",
+   "pivot": null,
+   "real_size": [
+    212,
+    195
+   ],
+   "ref": "code",
+   "ref_by": "完整文件名"
+  },
   "40_interiors/BG_602_Arsenal.png": {
    "bytes": 2760774,
    "declared_size": null,
@@ -10003,7 +10059,7 @@
    "ref_by": null
   },
   "40_interiors/BG_602_Mother_Alive_Integrated.png": {
-   "bytes": 2635818,
+   "bytes": 2393889,
    "declared_size": null,
    "family": "other",
    "manifest": null,
@@ -10017,7 +10073,7 @@
    "ref_by": "完整路径"
   },
   "40_interiors/BG_602_Mother_Integrated.png": {
-   "bytes": 2630768,
+   "bytes": 2341030,
    "declared_size": null,
    "family": "other",
    "manifest": null,
@@ -10764,8 +10820,8 @@
     1920,
     1080
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "60_ui/backgrounds/BG_Title_602_Stairwell_Night.jpg": {
    "bytes": 473564,
@@ -10778,8 +10834,8 @@
     1920,
     1080
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "60_ui/cg/cg_aftermath_a_602.jpg": {
    "bytes": 531081,
@@ -10904,8 +10960,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_apartment_mother_waiting_window_alt.jpg": {
    "bytes": 375139,
@@ -10918,8 +10974,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_archive_0420_dispatch_copy.jpg": {
    "bytes": 525723,
@@ -10946,8 +11002,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_birch_ash_tracking_scene_alt.jpg": {
    "bytes": 474786,
@@ -11170,8 +11226,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_broadcast_yelena_manor_route_alt.jpg": {
    "bytes": 361124,
@@ -11184,8 +11240,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_canteen_c0.jpg": {
    "bytes": 176272,
@@ -11338,8 +11394,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_coldstore_c1.jpg": {
    "bytes": 208354,
@@ -11366,8 +11422,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_coldstore_scene.jpg": {
    "bytes": 226920,
@@ -11702,8 +11758,8 @@
     1376,
     768
    ],
-   "ref": "runtime",
-   "ref_by": "cg_%s_scene.jpg"
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_fire_rescue_scene_alt.jpg": {
    "bytes": 432172,
@@ -11898,8 +11954,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_manor_confront_challenge_v2.jpg": {
    "bytes": 444499,
@@ -11982,8 +12038,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_manor_yelena_arrival_alt.jpg": {
    "bytes": 423302,
@@ -12094,8 +12150,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_market_c2.jpg": {
    "bytes": 195086,
@@ -12276,8 +12332,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_marshalling_scene.jpg": {
    "bytes": 279458,
@@ -12388,8 +12444,8 @@
     1672,
     941
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_mine_sporeface_scene.jpg": {
    "bytes": 523058,
@@ -12402,8 +12458,8 @@
     1376,
     768
    ],
-   "ref": "runtime",
-   "ref_by": "cg_%s_scene.jpg"
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_mine_sporeface_scene_alt.jpg": {
    "bytes": 455822,
@@ -12612,8 +12668,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_sanitarium_escape_corridor_alt.jpg": {
    "bytes": 388099,
@@ -12682,8 +12738,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_station_handover_desk_solo.jpg": {
    "bytes": 662910,
@@ -12710,8 +12766,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_tower302_aleksei_at_transmitter.jpg": {
    "bytes": 673150,
@@ -12892,8 +12948,8 @@
     1376,
     768
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整文件名"
   },
   "60_ui/cg/cg_zakhar_quota_betrayal_alt.jpg": {
    "bytes": 357356,
@@ -12994,6 +13050,61 @@
    "real_size": null,
    "ref": "code",
    "ref_by": "完整路径"
+  },
+  "70_audio/winter_score/black_wires.ogg": {
+   "bytes": 754659,
+   "declared_size": null,
+   "family": "audio",
+   "manifest": null,
+   "path": "res://art/70_audio/winter_score/black_wires.ogg",
+   "pivot": null,
+   "real_size": null,
+   "ref": "code",
+   "ref_by": "前缀常量+后缀字面量"
+  },
+  "70_audio/winter_score/crossing.ogg": {
+   "bytes": 501794,
+   "declared_size": null,
+   "family": "audio",
+   "manifest": null,
+   "path": "res://art/70_audio/winter_score/crossing.ogg",
+   "pivot": null,
+   "real_size": null,
+   "ref": "code",
+   "ref_by": "前缀常量+后缀字面量"
+  },
+  "70_audio/winter_score/northbound.ogg": {
+   "bytes": 966064,
+   "declared_size": null,
+   "family": "audio",
+   "manifest": null,
+   "path": "res://art/70_audio/winter_score/northbound.ogg",
+   "pivot": null,
+   "real_size": null,
+   "ref": "code",
+   "ref_by": "前缀常量+后缀字面量"
+  },
+  "70_audio/winter_score/return.ogg": {
+   "bytes": 674884,
+   "declared_size": null,
+   "family": "audio",
+   "manifest": null,
+   "path": "res://art/70_audio/winter_score/return.ogg",
+   "pivot": null,
+   "real_size": null,
+   "ref": "code",
+   "ref_by": "前缀常量+后缀字面量"
+  },
+  "70_audio/winter_score/room_602.ogg": {
+   "bytes": 740854,
+   "declared_size": null,
+   "family": "audio",
+   "manifest": null,
+   "path": "res://art/70_audio/winter_score/room_602.ogg",
+   "pivot": null,
+   "real_size": null,
+   "ref": "code",
+   "ref_by": "前缀常量+后缀字面量"
   },
   "80_maps/Archive/cutout-source.png": {
    "bytes": 1537654,
@@ -13985,8 +14096,8 @@
     1672,
     941
    ],
-   "ref": "none",
-   "ref_by": null
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "90_concept/CON_07_666MHz_BrandingForge.png": {
    "bytes": 3108800,

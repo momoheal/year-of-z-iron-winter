@@ -278,6 +278,12 @@ func _ready() -> void:
 	modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(modal)
 
+	# 界面按状态签名整块重建，签名不含窗口尺寸：拖边框 / 切全屏时得手动推一次重建，
+	# 否则下面那些按 _canvas() 算出来的宽度只会停在启动那一刻。
+	var vp := get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_on_viewport_resized):
+		vp.size_changed.connect(_on_viewport_resized)
+
 	if sim != null:
 		_refresh(true)
 
@@ -418,6 +424,39 @@ func _clear(node: Node) -> void:
 func _tr(zh: String, en: String) -> String:
 	return zh if sim != null and sim.lang == "zh" else en
 
+## 当前画布尺寸（单位与本文件里所有 offset / minimum 尺寸一致）。
+## project.godot 用 stretch/mode="canvas_items" + aspect="expand"：窗口比 16:9 更宽 / 更高时，
+## 画布会跟着变大（2560×1080 → 画布 2560×1080；1920×1440 → 画布 1920×1440）。
+## 写死 1920×1080 的面板宽度 / 偏移在那种窗口下会拉伸或错位，所以统一从这里取值。
+func _canvas() -> Vector2:
+	var vp := get_viewport()
+	if vp != null:
+		var r := vp.get_visible_rect().size
+		if r.x > 1.0 and r.y > 1.0:
+			return r
+	if root != null and root.size.x > 1.0 and root.size.y > 1.0:
+		return root.size
+	return SCREEN
+
+
+## 按画布宽度等比缩放一个 1920 下的基准值，并夹在 [lo, hi] 之间（1920 下原样返回）。
+func _scaled_x(base: float, lo: float, hi: float) -> float:
+	return clampf(base * _canvas().x / SCREEN.x, lo, hi)
+
+
+## 按画布高度等比缩放一个 1080 下的基准值，并夹在 [lo, hi] 之间（1080 下原样返回）。
+func _scaled_y(base: float, lo: float, hi: float) -> float:
+	return clampf(base * _canvas().y / SCREEN.y, lo, hi)
+
+
+## 窗口尺寸变了（玩家拖边框 / 切全屏）：界面是按签名整块重建的，签名里没有尺寸，
+## 不强制重建的话自适应只会停在启动那一刻。
+func _on_viewport_resized() -> void:
+	if sim == null or root == null:
+		return
+	_sig = ""
+	_refresh(false)
+
 # ============================================================================
 # 顶栏
 # ============================================================================
@@ -451,7 +490,7 @@ func _build_top_bar() -> void:
 
 	var tl := _vbox(0)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var title := _label("一年之后 · 铁冬", 24, SovietUI.BONE)
+	var title := _label("Z年纪事 · 凛冬铁轨", 24, SovietUI.BONE)
 	title.add_theme_font_override("font", SovietUI.display_font())
 	tl.add_child(title)
 	_lbl_sub = _label("ГОД Z · ЖЕЛЕЗНАЯ ЗИМА　|　YEAR OF Z: IRON WINTER", 11, SovietUI.BONE_DIM)
@@ -576,7 +615,7 @@ func _advance_campaign_story_slides() -> void:
 			return
 		sim.flags["ending_cutscene_seen"] = true
 		_persist_story_cutscene_state()
-		play_slides(ending_pages, "結局與余波 · " + ending_key, "ENDING & AFTERMATH · " + ending_key)
+		play_slides(ending_pages, "结局与余波 · " + ending_key, "ENDING & AFTERMATH · " + ending_key)
 
 
 func _persist_story_cutscene_state() -> void:
@@ -798,7 +837,9 @@ func _build_title() -> void:
 	stamp_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF    # CenterContainer 按最小宽度排：换行会把章竖成一列
 	stamp_box.add_child(stamp_lbl)
 
-	var sub := _label("基地 602 室 → 地图选点 → 夜潜 → 撤离 → 结算　　BASE → MAP → NIGHT → EXTRACT → REPORT",
+	var sub := _label(_tr(
+		"基地 602 室 → 地图选点 → 夜潜 → 撤离 → 结算",
+		"ROOM 602 → CITY MAP → NIGHT RAID → EXTRACT → REPORT"),
 		FONT_SIZES["h3"], SovietUI.BONE_DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(sub)
@@ -807,9 +848,9 @@ func _build_title() -> void:
 	var pv := _vbox(12)
 	pv.add_child(_label(_tr(
 		"为了母亲的 409 批腹透液，你曾在第 004 号车皮调拨单上签名；如今，筛查队带走了妹妹拉娜。回执上的档案号是 0420。\n" \
-		+ "白昼替台账搬运活人，黑夜在探照灯之间把他们找回来。每夜只能去一个地方，天亮前必须回到撤离点。",
-		"You signed Car 004's transfer order to buy Mother's Batch-409 dialysis fluid; now the screening patrol has taken Lana. The receipt says File 0420.\n" \
-		+ "By day the ledger moves living people; by night you try to bring them back. One location per night. Return before dawn."),
+		+ "白天替台账搬运物资，黑夜在探照灯之间把失踪的人找回来。每夜只能去一个地方，天亮前必须回到撤离点。",
+		"You signed Car 004's transfer order to buy Mother's Batch-409 dialysis fluid; now the screening patrol has taken your sister Lana. The receipt says File 0420.\n" \
+		+ "By day you haul supplies for the ledger; by night you slip between the searchlights to bring the missing back. One location per night. Return before dawn."),
 		FONT_SIZES["body"], Color("#b4ad9c")))
 	pv.add_child(_sep())
 	pv.add_child(_label(_tr(
@@ -1269,11 +1310,42 @@ func _build_map() -> void:
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(h)
 
-	# 左侧留白给 Campaign.gd 画的城市地图；不拦鼠标，点击要能落到 _unhandled_input
+	# 左侧上段留白给 Campaign.gd 画的城市地图（不拦鼠标）；下段放置当前指令与图例档案卡，填补空区。
+	var left_col := _vbox(12)
+	left_col.custom_minimum_size = Vector2(920, 0)
+	left_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(left_col)
+
 	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(920, 0)
+	spacer.custom_minimum_size = Vector2(920, 584)
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(spacer)
+	left_col.add_child(spacer)
+
+	var map_dossier := _panel()
+	map_dossier.add_theme_stylebox_override("panel", SovietUI.archive_panel())
+	var mdv := _vbox(10)
+	map_dossier.add_child(mdv)
+	var md_head := _hbox(10)
+	md_head.add_child(_chip(_tr("当前指令", "ACTIVE DIRECTIVE"), SovietUI.BLOOD, SovietUI.TITLE))
+	md_head.add_child(_label(_tr("诺沃斯克-17 · 第 %d 夜 · 已开放 %d/%d 处地点", "Novorsk-17 · Night %d · %d/%d sites open")
+		% [sim.day, sim.unlocked_count(), Data.LOCS.size()], FONT_SIZES["small"], SovietUI.OCHRE))
+	mdv.add_child(md_head)
+	mdv.add_child(_label(sim.objective_text(), FONT_SIZES["body"], SovietUI.BONE))
+	mdv.add_child(_sep())
+	var leg := _hbox(16)
+	leg.add_child(_label(_tr("● 琥珀：主线节点", "● Amber: Story site"), FONT_SIZES["small"], Color("#f5b038")))
+	leg.add_child(_label(_tr("● 霜蓝：可潜入点", "● Frost: Open site"), FONT_SIZES["small"], Color("#8fb4c4")))
+	leg.add_child(_label(_tr("● 暗灰：未解锁", "● Slate: Locked"), FONT_SIZES["small"], SovietUI.BONE_DIM))
+	leg.add_child(_label(_tr("◎ 中心空洞：物资见底", "◎ Hollow: Depleted"), FONT_SIZES["small"], SovietUI.BONE_DIM))
+	mdv.add_child(leg)
+	var status_row := _hbox(16)
+	var mom_txt := _tr("母亲余量 %.1f 天（机器旁 %d 袋）", "Mother reserve %.1f d (%d beside machine)") % [sim.dial, sim.dial_machine_bags] \
+		if sim.mother_alive else _tr("602 室已空 · 母亲已离世", "Room 602 empty · Mother lost")
+	status_row.add_child(_label(mom_txt, FONT_SIZES["small"], SovietUI.TITLE if sim.mother_alive else Color("#e0897e")))
+	status_row.add_child(_label(_tr("良知 %d · 卌 %d · 情报 ×%d", "Conscience %d · Marks %d · Intel ×%d")
+		% [int(sim.conscience), sim.tally, sim.intel_count()], FONT_SIZES["small"], SovietUI.OCHRE))
+	mdv.add_child(status_row)
+	left_col.add_child(map_dossier)
 
 	var right := _panel()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1282,6 +1354,11 @@ func _build_map() -> void:
 	if L.is_empty():
 		rv.add_child(_label(_tr("在地图上点选一个目标。", "Select a target on the map."),
 			FONT_SIZES["h3"], SovietUI.BONE_DIM))
+		# 没有选中地点时面板几乎是空的：把返回按钮压到底边，别留一整块空黑。
+		var empty_filler := Control.new()
+		empty_filler.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		empty_filler.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rv.add_child(empty_filler)
 		var back := _btn(_tr("返回基地（Esc 取消）", "Back to base"), func(): sim.phase = "base")
 		rv.add_child(back)
 		right.add_child(rv)
@@ -1299,12 +1376,15 @@ func _build_map() -> void:
 	# 俯视成图用于出发前辨认地点；正式潜行场景仍使用各自的碰撞与巡逻布局。
 	var reveal_crag := String(L["id"]) != "eagle_beak_cliff" or bool(sim.flags.get("station_route", false))
 	var map_art_path := _map_art_path(String(L["id"]))
-	if reveal_crag and map_art_path != "":
+	var has_overview := reveal_crag and map_art_path != ""
+	if has_overview:
 		var overview := TextureRect.new()
 		overview.name = "SelectedLocationArtPreview"
 		overview.texture = load(map_art_path) as Texture2D
 		overview.custom_minimum_size = Vector2(0, 145)
 		overview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# 面板下半截原本是一片空黑：让俯视图吃掉剩余高度（内容不够长时它就是最该变大的那块）。
+		overview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		overview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		overview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		overview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -1393,7 +1473,16 @@ func _build_map() -> void:
 
 	var depart := _btn(_tr("出发（Enter）", "DEPART (Enter)"), func(): depart_to(L), true)
 	depart.custom_minimum_size = Vector2(0, 54)
+	if float(st["left"]) <= 0.06 and sim.story_retry_pending(String(L["id"])):
+		depart.text = _tr("重试剧情 · 箱子不补货（Enter）", "RETRY STORY · NO RESTOCK (Enter)")
 	depart.disabled = not sim.can_depart(L)
+	# 没有俯视图的地点（鹰嘴崖等）没有可撑高的内容：垫一块弹性留白，把出发 / 返回按钮压到面板底边，
+	# 面板下半截至少读得出「这里是操作区」，而不是一片空黑。
+	if not has_overview:
+		var filler := Control.new()
+		filler.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		filler.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rv.add_child(filler)
 	rv.add_child(depart)
 	if _departure_error:
 		rv.add_child(_label(_tr("场景加载失败。携带物已退回，可以重新出发。", "The scene failed to load. Your supplies were returned. Try departing again."),
@@ -1652,7 +1741,9 @@ func _build_report() -> void:
 
 	var wrap := _vbox(12)
 	wrap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	wrap.offset_left = 760
+	# 左侧那一大片留给夜景背景：按画布宽度等比缩放（1920 下正好 760，和改造前一致），
+	# 同时保证结算栏至少 900 宽——窄画布下不把两列挤成一条。
+	wrap.offset_left = maxf(320.0, minf(_scaled_x(760.0, 0.0, 1.0e9), _canvas().x - 940.0))
 	wrap.offset_right = -40
 	wrap.offset_top = 12
 	wrap.offset_bottom = -20
@@ -1743,7 +1834,9 @@ func _build_report() -> void:
 		"knife": _tr("武器", "BLADE"), "witness": _tr("目击", "WITNESS"),
 	}
 	var ev_scroll := ScrollContainer.new()
-	ev_scroll.custom_minimum_size = Vector2(0, 330)
+	# 事件列表高度跟着画布高度走（1080 下正好 330，和改造前一致）：矮画布不至于把右列顶出屏幕，
+	# 高画布不浪费下半屏。
+	ev_scroll.custom_minimum_size = Vector2(0, _scaled_y(330.0, 200.0, 620.0))
 	ev_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var evv := _vbox(4)
 	evv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1814,7 +1907,7 @@ func _build_ending() -> void:
 	c.offset_top = -480
 	c.offset_bottom = 480
 	body.add_child(c)
-	var t := _label(_tr("一年之后 · 铁冬", "YEAR OF Z: IRON WINTER"), 40, SovietUI.TITLE)
+	var t := _label(_tr("Z年纪事 · 凛冬铁轨", "YEAR OF Z: IRON WINTER"), 40, SovietUI.TITLE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
 	var sub := _label(String(prev["key"]), FONT_SIZES["body"], SovietUI.MUTED)
@@ -1988,6 +2081,7 @@ func _add_displayed_weapon_props(parent: Control) -> void:
 
 func _add_room_art(content: HBoxContainer) -> void:
 	var panel := _panel()
+	panel.add_theme_stylebox_override("panel", SovietUI.plate(Color("#0c0f12"), SovietUI.OCHRE_DIM, 2, 12))
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.clip_contents = true
 	content.add_child(panel)
@@ -2030,6 +2124,24 @@ func _build_mother_zone(actions: VBoxContainer) -> void:
 		actions.add_child(_label(_tr("透析机停了。母亲的床和围巾留在这里；602 室仍是她的纪念地。",
 			"The dialysis machine has stopped. Her bed and scarf remain here; Room 602 is still her memorial."), FONT_SIZES["body"], Color("#b9b5a8")))
 		actions.add_child(_btn(_tr("想起妈妈", "Remember Mother"), _talk_to_mother, true))
+	# 602 室档案便签：补足右栏下半区视觉重心，提供关键状态速览
+	actions.add_child(_sep())
+	var note_box := PanelContainer.new()
+	note_box.add_theme_stylebox_override("panel", SovietUI.plate(Color("#15181a"), SovietUI.OCHRE_DIM, 1, 12))
+	var nv := _vbox(6)
+	note_box.add_child(nv)
+	nv.add_child(_label(_tr("ДЕЛО № 0420 · 602 室手记", "ДЕЛО № 0420 · ROOM 602 NOTES"), FONT_SIZES["small"], SovietUI.OCHRE))
+	nv.add_child(_label(_tr("第 %d 天 · 良知 %d · 卌划痕 %d", "Day %d · Conscience %d · Marks %d")
+		% [sim.day, int(sim.conscience), sim.tally], FONT_SIZES["small"], SovietUI.BONE))
+	nv.add_child(_label(_tr("日志背面记下的姓名：%d 个 · 情报线索 ×%d", "Names recorded on back page: %d · Intel ×%d")
+		% [sim.names.size(), sim.intel_count()], FONT_SIZES["small"], SovietUI.BONE_DIM))
+	var recent: Array = sim.recent_log(1)
+	if not recent.is_empty():
+		var last_entry: Dictionary = recent[0]
+		nv.add_child(_sep())
+		nv.add_child(_label(String(last_entry.get("zh" if sim.lang == "zh" else "en", "")),
+			FONT_SIZES["small"], Color("#b7af9e")))
+	actions.add_child(note_box)
 
 
 func _build_storage_zone(actions: VBoxContainer) -> void:
@@ -2082,7 +2194,10 @@ func _build_refuge_zone(actions: VBoxContainer) -> void:
 			"黑市栖身处", "MARKET REFUGE"), true))
 	actions.add_child(_label(_tr("临时栖身处已记录到存档。", "Temporary refuge recorded in the save."), FONT_SIZES["small"], Color("#a7e8bf")))
 
-func _dim(alpha: float = 0.82) -> ColorRect:
+## 弹窗遮罩。面板本身是不透明铁板（见 SovietUI.plate），正文对比度与遮罩深浅无关，
+## 遮罩只决定面板外面还能不能看见底下的界面：0.82 时整屏几乎全黑、看不出自己还在哪张界面里，
+## 0.62 既压住背景抢戏、又留得住轮廓。
+func _dim(alpha: float = 0.62) -> ColorRect:
 	var d := ColorRect.new()
 	d.color = Color(0.01, 0.02, 0.03, alpha)
 	d.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -2095,8 +2210,10 @@ func _modal_panel(w: float) -> VBoxContainer:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modal.add_child(center)
-	var p := _panel(w)
-	p.custom_minimum_size = Vector2(w, 0)
+	# 弹窗宽度按设计尺寸居中即可；画布比设计尺寸窄时收一收，别把面板顶出屏幕。
+	var pw := clampf(w, 480.0, maxf(480.0, _canvas().x - 120.0))
+	var p := _panel(pw)
+	p.custom_minimum_size = Vector2(pw, 0)
 	center.add_child(p)
 	var v := _vbox(12)
 	p.add_child(v)
@@ -2146,16 +2263,22 @@ func _build_story_modal() -> void:
 	var dock := _vbox(0)
 	dock.name = "GalgameBottomDock"
 	dock.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dock.offset_left = 90.0
+	# 面板宽度跟着画布走：1920 下左右各留 90、面板正好 1740（与改造前一致）；
+	# 更宽的画布（21:9）封顶 1740 并居中——再宽字行就长得读不动了，场景图也能从两侧露出来；
+	# 更窄的画布按比例收窄，最少 720，不硬撑出屏幕。
+	var side := _scaled_x(90.0, 40.0, 90.0)
+	var story_w := clampf(_canvas().x - side * 2.0, 720.0, 1740.0)
+	dock.offset_left = side
 	dock.offset_top = TOP_H + 12.0
-	dock.offset_right = -90.0
+	dock.offset_right = -side
 	dock.offset_bottom = -28.0
 	dock.alignment = BoxContainer.ALIGNMENT_END
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modal.add_child(dock)
-	var p := _panel(1740.0)
+	var p := _panel(story_w)
 	p.name = "GalgameStoryPanel"
-	p.custom_minimum_size = Vector2(1740, 0)
+	p.custom_minimum_size = Vector2(story_w, 0)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER    # 不跟着 dock 横向拉满
 	p.add_theme_stylebox_override("panel", SovietUI.archive_panel())
 	dock.add_child(p)
 	var v := _vbox(10)
@@ -2350,7 +2473,8 @@ func _companion_join_pages(previous_mates: Dictionary) -> Array:
 
 ## 关键抉择之后的图片幻灯：几页「余波」+ 最后一页「档案变更」结果卡（这次选择改了什么）。
 func play_aftermath(story_id: String, choice_index: int, res: Dictionary, companion_pages: Array = []) -> void:
-	var pages: Array = CutsceneData.aftermath(story_id, choice_index)
+	var pages: Array = CutsceneData.aftermath(story_id, choice_index,
+		sim.mate == "ash" and bool(sim.mates.get("ash", false)))
 	if pages.is_empty():
 		play_slides(companion_pages, "同行伙伴", "COMPANIONS")
 		return

@@ -15,6 +15,7 @@ const Data := preload("res://scripts/CampaignData.gd")
 const BackdropScript := preload("res://scripts/ui/CampaignBackdrop.gd")
 const SovietUI := preload("res://scripts/ui/SovietUI.gd")
 const TEX_CITY_MAP := preload("res://art/60_ui/UI_City_Map.png")
+const TEX_RADIAL := preload("res://art/50_vfx/VFX_Light_Radial_Soft.png")
 # 支线夜潜（_draw_raid）材质化：可平铺雪 / 灰泥地面、侧视立面、容器贴图。
 # 实体（玩家 / 敌人 / 伙伴）保持与节点化场景一致的程序化风格。
 const TEX_SNOW := preload("res://art/20_tileset/TIL_Snow_Tile.png")
@@ -377,58 +378,98 @@ func _draw() -> void:
 		_draw_raid_overlays()
 
 func _draw_snow() -> void:
-	var a := 0.05 if sim.phase == "raid" else 0.16
-	for s in snow:
-		draw_circle(Vector2(s.x, s.y), 1.2, Color(0.88, 0.94, 1.0, a))
+	var base_a := 0.06 if sim.phase == "raid" else 0.22
+	for i in snow.size():
+		var s := snow[i]
+		# 三层景深飘雪：远景细雪雾、中景雪片、近景柔和风雪斜飘
+		var depth := clampf((s.z - 12.0) / 46.0, 0.0, 1.0)
+		var rad := lerpf(0.9, 2.3, depth)
+		var a := base_a * lerpf(0.45, 1.0, depth)
+		var p := Vector2(s.x, s.y)
+		if depth > 0.65:
+			draw_line(p, p + Vector2(-rad * 1.4, -rad * 2.2), Color(0.86, 0.93, 1.0, a * 0.55), 1.2, true)
+		draw_circle(p, rad, Color(0.90, 0.95, 1.0, a))
 
 func _draw_city_map() -> void:
-	# 地图底板：AI 手绘城区夜景（雪覆街区 / 冰河 / 铁路），替代原色块 + 线条灰盒；
-	# 节点 / 解锁路径 / 地名标签仍在下方用 _draw 叠加，保持交互
+	# 地图底板：AI 手绘城区夜景（雪覆街区 / 冰河 / 铁路），配双层黄铜钢板档案框
+	draw_rect(MAP_RECT.grow(6.0), Color(0.02, 0.03, 0.04, 0.82), true)
 	draw_texture_rect(TEX_CITY_MAP, MAP_RECT, false)
-	draw_rect(MAP_RECT, Color("#1d2a26"), false, 2.0)
+	# 四周轻暗角压边，让地图融入战役界面
+	draw_rect(MAP_RECT, Color(0.02, 0.03, 0.04, 0.16), false, 6.0)
+	draw_rect(MAP_RECT.grow(1.0), Color(SovietUI.STEEL.r, SovietUI.STEEL.g, SovietUI.STEEL.b, 0.85), false, 2.0)
+	draw_rect(MAP_RECT.grow(5.0), Color(SovietUI.OCHRE_DIM.r, SovietUI.OCHRE_DIM.g, SovietUI.OCHRE_DIM.b, 0.72), false, 1.5)
+	# 四角 L 形黄铜角码
+	var cl := 22.0
+	var corner_col := Color(SovietUI.OCHRE, 0.82)
+	var mr := MAP_RECT.grow(5.0)
+	draw_line(mr.position, mr.position + Vector2(cl, 0), corner_col, 2.5)
+	draw_line(mr.position, mr.position + Vector2(0, cl), corner_col, 2.5)
+	draw_line(Vector2(mr.end.x, mr.position.y), Vector2(mr.end.x - cl, mr.position.y), corner_col, 2.5)
+	draw_line(Vector2(mr.end.x, mr.position.y), Vector2(mr.end.x, mr.position.y + cl), corner_col, 2.5)
+	draw_line(Vector2(mr.position.x, mr.end.y), Vector2(mr.position.x + cl, mr.end.y), corner_col, 2.5)
+	draw_line(Vector2(mr.position.x, mr.end.y), Vector2(mr.position.x, mr.end.y - cl), corner_col, 2.5)
+	draw_line(mr.end, mr.end + Vector2(-cl, 0), corner_col, 2.5)
+	draw_line(mr.end, mr.end + Vector2(0, -cl), corner_col, 2.5)
 	# 路径：从 3 号居住区（基地）连到每个已解锁节点
 	var base_pos := Vector2(150, 330)
+	var q := MAP_RECT.position + base_pos
 	for L in Data.LOCS:
 		var ok: bool = sim.loc_unlocked(L)
 		if not ok:
 			continue
 		var p := MAP_RECT.position + Vector2(float(L["x"]), float(L["y"]))
-		var q := MAP_RECT.position + base_pos
-		draw_dashed_line(q, p, Color("#2c4a3a"), 2.0, 9.0)
-	# 节点
+		var sel_line: bool = String(L["id"]) == sim.selected_loc
+		var line_col := Color(SovietUI.OCHRE, 0.65) if sel_line else Color(0.32, 0.50, 0.44, 0.55)
+		draw_dashed_line(q, p, Color(0.01, 0.02, 0.03, 0.55), 3.4 if sel_line else 2.6, 9.0)
+		draw_dashed_line(q, p, line_col, 2.2 if sel_line else 1.6, 9.0)
+	# 节点与高可读性深色铭牌标签
+	var pulse := 0.5 + 0.5 * sin(t * 3.2)
 	for L in Data.LOCS:
 		var p2 := MAP_RECT.position + Vector2(float(L["x"]), float(L["y"]))
 		var ok2: bool = sim.loc_unlocked(L)
 		var sel: bool = String(L["id"]) == sim.selected_loc
+		var is_story: bool = String(L.get("story", "")) != ""
 		var st: Dictionary = sim.node_state(String(L["id"]))
 		var rad := 9.0 if ok2 else 6.0
-		var col := Color("#8aa0b4") if ok2 else Color("#2f3a46")
-		if String(L.get("story", "")) != "":
-			col = Color("#f59e0b") if ok2 else Color("#4a3a1a")
-		draw_circle(p2, rad + 2.0, Color(0.02, 0.03, 0.04, 0.9))
+		var col := Color("#8fb4c4") if ok2 else Color("#34414e")
+		if is_story:
+			col = Color("#f5b038") if ok2 else Color("#5c4724")
+		if sel or (ok2 and is_story):
+			var gr := (30.0 + 6.0 * pulse) if sel else 22.0
+			var gcol := Color(0.98, 0.74, 0.22, 0.28 + 0.14 * pulse) if sel else Color(0.95, 0.65, 0.18, 0.16)
+			draw_texture_rect(TEX_RADIAL, Rect2(p2 - Vector2(gr, gr), Vector2(gr * 2.0, gr * 2.0)), false, gcol)
+		draw_circle(p2, rad + 2.4, Color(0.02, 0.03, 0.04, 0.92))
 		draw_circle(p2, rad, col)
 		if ok2:
-			draw_arc(p2, rad + 5.0, 0.0, TAU, 24, Color(0.02, 0.03, 0.04, 0.55), 2.0)
+			draw_arc(p2, rad + 4.5, 0.0, TAU, 24, Color(0.02, 0.03, 0.04, 0.65), 2.0, true)
 			if float(st.get("left", 1.0)) < 0.35:
 				draw_circle(p2, rad * 0.45, Color("#0b1015"))
 		if sel:
-			draw_arc(p2, rad + 12.0, -PI / 2, -PI / 2 + TAU, 28, Color("#fbbf24"), 2.0)
+			draw_arc(p2, rad + 11.0 + 2.0 * pulse, -PI / 2, -PI / 2 + TAU, 32, Color("#fbbf24"), 2.4, true)
+			draw_arc(p2, rad + 15.0 + 2.0 * pulse, -PI / 2, -PI / 2 + TAU, 32, Color(0.98, 0.75, 0.14, 0.35), 1.4, true)
 		var label: String = String(L["zh"] if sim.lang == "zh" else L["en"])
 		if label.contains(" · "):
 			label = label.split(" · ")[1]
-		# 可读性：18 px + 深色描边（压在雪地 / 灯光上也看得清）；未解锁的地点调暗但仍可辨认
-		var fs := 18
+		var fs := 16
 		var tw := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var lp := p2 + Vector2(-tw / 2.0, 33)
-		# 贴边的地名收进地图框内（字号放大后最右侧的地名会出框）
-		lp.x = clampf(lp.x, MAP_RECT.position.x + 8.0, MAP_RECT.end.x - tw - 8.0)
-		draw_string_outline(font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5,
-			Color(0.02, 0.03, 0.04, 0.85 if ok2 else 0.6))
-		draw_string(font, lp, label,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.72, 0.79, 0.86, 0.92 if ok2 else 0.55))
-	draw_string(font, MAP_RECT.position + Vector2(16, 30),
-		"НОВОРСК-17 · 第 %d 夜" % sim.day if sim.lang == "zh" else "NOVORSK-17 · NIGHT %d" % sim.day,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.45, 0.6, 0.55, 0.8))
+		var lp := p2 + Vector2(-tw / 2.0, 31)
+		lp.x = clampf(lp.x, MAP_RECT.position.x + 12.0, MAP_RECT.end.x - tw - 12.0)
+		lp.y = clampf(lp.y, MAP_RECT.position.y + 44.0, MAP_RECT.end.y - 10.0)
+		# 半透明墨色底牌，让地名在雪地、铁轨与高光上都清晰锐利
+		var pill := Rect2(lp.x - 6.0, lp.y - fs + 1.0, tw + 12.0, fs + 6.0)
+		draw_rect(pill, Color(0.03, 0.045, 0.06, 0.84 if ok2 else 0.62), true)
+		var border_col := Color(SovietUI.OCHRE, 0.88) if sel else (Color(SovietUI.STEEL_LIT, 0.65) if ok2 else Color(SovietUI.STEEL, 0.35))
+		draw_rect(pill, border_col, false, 1.2 if sel else 1.0)
+		var text_col := Color("#f5ebd6") if sel else (Color(0.84, 0.88, 0.92, 0.96) if ok2 else Color(0.62, 0.68, 0.74, 0.68))
+		draw_string(font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, text_col)
+	# 左上角图幅标头牌
+	var header_txt := "НОВОРСК-17 · 第 %d 夜" % sim.day if sim.lang == "zh" else "NOVORSK-17 · NIGHT %d" % sim.day
+	var htw := font.get_string_size(header_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var hbox := Rect2(MAP_RECT.position + Vector2(10, 10), Vector2(htw + 22.0, 26.0))
+	draw_rect(hbox, Color(0.04, 0.055, 0.065, 0.90), true)
+	draw_rect(hbox, Color(SovietUI.OCHRE_DIM, 0.8), false, 1.2)
+	draw_rect(Rect2(hbox.position, Vector2(4.0, hbox.size.y)), SovietUI.BLOOD_LIT, true)
+	draw_string(font, hbox.position + Vector2(12, 18), header_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, SovietUI.OCHRE)
 
 # ----------------------------------------------------------------------------
 # 夜潜世界

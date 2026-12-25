@@ -68,17 +68,18 @@ func _process(delta: float) -> void:
 # 底：天空 / 远景 / 近景 / 灯杆 / 雪地
 # ----------------------------------------------------------------------------
 func _draw() -> void:
-	# 天空：顶上沥青黑，地平线一层被城市灯光托起来的脏蓝
-	_vgrad(0.0, HORIZON - 120.0, Color("03050a"), Color("0d1626"))
-	_vgrad(HORIZON - 120.0, GROUND, Color("0d1626"), Color("111b2b"))
+	# 天空：极夜深靛蓝到被雪雾与城市灯火托起的地平线冷灰蓝，避免纯死黑空顶
+	_vgrad(0.0, HORIZON - 240.0, Color("04070e"), Color("0a1220"))
+	_vgrad(HORIZON - 240.0, HORIZON - 40.0, Color("0a1220"), Color("121e31"))
+	_vgrad(HORIZON - 40.0, GROUND, Color("121e31"), Color("152133"))
 	# 远景：楼群剪影，几乎是黑的，只有窗光透出来
 	var far := _facade_rect(TEX_FAR, FAR_SCALE, HORIZON, -260.0)
 	for i in 2:
 		var r := Rect2(far.position + Vector2(far.size.x * i, 0), far.size)
-		draw_texture_rect(TEX_FAR, r, false, Color(0.07, 0.085, 0.13))
+		draw_texture_rect(TEX_FAR, r, false, Color(0.08, 0.10, 0.15))
 	# 近景：602 室对面那栋楼。夜里的预制板墙是冷蓝灰
 	var near := _facade_rect(TEX_NEAR, NEAR_SCALE, GROUND, -60.0)
-	draw_texture_rect(TEX_NEAR, near, false, Color(0.22, 0.27, 0.38))
+	draw_texture_rect(TEX_NEAR, near, false, Color(0.24, 0.29, 0.40))
 	# 灯杆
 	for lp in LAMPS:
 		var foot := Vector2(lp.x, GROUND + 40.0)
@@ -94,27 +95,34 @@ func _draw() -> void:
 # 光（加色）：窗光 / 钠灯 / 雪地上的光斑
 # ----------------------------------------------------------------------------
 func _draw_glow() -> void:
+	# 远处铁路防线缓慢扫过极夜云层的两道微弱探照灯束（诺沃斯克-17 宵禁天际线）
+	var beam_a := sin(_t * 0.28) * 0.26 - 0.18
+	var beam_b := sin(_t * 0.21 + 2.3) * 0.22 + 0.16
+	_searchlight_beam(Vector2(420.0, HORIZON - 20.0), beam_a, 720.0, 150.0, Color(0.42, 0.54, 0.72, 0.075))
+	_searchlight_beam(Vector2(1480.0, HORIZON - 10.0), beam_b, 760.0, 165.0, Color(0.45, 0.56, 0.72, 0.065))
+	# 高空一层极淡的冷月霜晕，让标题字后的夜空有空气深度
+	_radial(Vector2(SCREEN.x * 0.5, 290.0), 560.0, Color(0.20, 0.30, 0.48, 0.14))
 	var far := _facade_rect(TEX_FAR, FAR_SCALE, HORIZON, -260.0)
 	var fg_size := Vector2(TEX_FAR_GLOW.get_size()) * FAR_SCALE
 	for i in 2:
 		_glow.draw_texture_rect(TEX_FAR_GLOW,
-			Rect2(far.position + Vector2(far.size.x * i, 0), fg_size), false, Color(0.55, 0.38, 0.2))
+			Rect2(far.position + Vector2(far.size.x * i, 0), fg_size), false, Color(0.58, 0.40, 0.22))
 	var near := _facade_rect(TEX_NEAR, NEAR_SCALE, GROUND, -60.0)
 	var ng_size := Vector2(TEX_NEAR_GLOW.get_size()) * NEAR_SCALE
-	_glow.draw_texture_rect(TEX_NEAR_GLOW, Rect2(near.position, ng_size), false, Color(0.95, 0.66, 0.34))
-	# 钠灯：一大一小两层，慢呼吸；右边那盏偶尔接触不良
+	_glow.draw_texture_rect(TEX_NEAR_GLOW, Rect2(near.position, ng_size), false, Color(0.96, 0.68, 0.36))
+	# 钠灯：一大一小两层，慢呼吸；右边那盏偶尔轻闪，但保持温暖照明不熄灭
 	for i in LAMPS.size():
 		var head: Vector2 = LAMPS[i] + Vector2(39, -4)
-		var k := 0.92 + 0.08 * sin(_t * 1.3 + float(i) * 2.1)
-		if i == 1 and fmod(_t, 7.3) < 0.12:
-			k *= 0.35
-		_radial(head, 420.0, Color(0.85, 0.5, 0.18, 0.55 * k))
-		_radial(head, 110.0, Color(1.0, 0.78, 0.45, 0.9 * k))
+		var k := 0.93 + 0.07 * sin(_t * 1.3 + float(i) * 2.1)
+		if i == 1 and fmod(_t, 7.3) < 0.09:
+			k *= 0.68
+		_radial(head, 460.0, Color(0.86, 0.52, 0.20, 0.54 * k))
+		_radial(head, 125.0, Color(1.0, 0.80, 0.48, 0.92 * k))
 		# 雪地上的光斑（压扁的椭圆）
 		var pool := Vector2(head.x, GROUND + 52.0)
 		_glow.draw_set_transform(pool, 0.0, Vector2(1.0, 0.28))
-		_glow.draw_texture_rect(TEX_RADIAL, Rect2(Vector2(-260, -260), Vector2(520, 520)), false,
-			Color(0.8, 0.52, 0.25, 0.5 * k))
+		_glow.draw_texture_rect(TEX_RADIAL, Rect2(Vector2(-280, -280), Vector2(560, 560)), false,
+			Color(0.82, 0.54, 0.26, 0.52 * k))
 		_glow.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -122,15 +130,17 @@ func _draw_glow() -> void:
 # 前：低雾 / 暗角 / 标题区压暗 / 按界面整体压暗
 # ----------------------------------------------------------------------------
 func _draw_front() -> void:
-	# 低雾：两层反向漂移，只在地平线和雪地附近
+	# 低雾与高空雪云：三层反向漂移，给标题天空与楼脚带来层次
 	var drift := fmod(_t * 14.0, 512.0)
-	for layer in 2:
-		var off := drift if layer == 0 else -drift * 0.6
-		var y0 := HORIZON - 40.0 if layer == 0 else GROUND - 90.0
+	for layer in 3:
+		var off := drift * (0.45 if layer == 2 else (1.0 if layer == 0 else -0.6))
+		var y0 := 90.0 if layer == 2 else (HORIZON - 40.0 if layer == 0 else GROUND - 90.0)
+		var band_h := 300.0 if layer == 2 else 220.0
+		var band_a := 0.045 if layer == 2 else 0.075
 		var x := -512.0 + fmod(off, 512.0)
 		while x < SCREEN.x:
-			_front.draw_texture_rect(TEX_FOG, Rect2(Vector2(x, y0), Vector2(512, 220)), false,
-				Color(0.45, 0.55, 0.72, 0.07))
+			_front.draw_texture_rect(TEX_FOG, Rect2(Vector2(x, y0), Vector2(512, band_h)), false,
+				Color(0.48, 0.58, 0.76, band_a))
 			x += 512.0
 	# 标题页：字底下压一团暗，让钢印标题从夜景里站出来
 	if mode == "title":
@@ -159,6 +169,15 @@ func _vgrad(y0: float, y1: float, top: Color, bottom: Color) -> void:
 
 func _radial(c: Vector2, r: float, col: Color) -> void:
 	_glow.draw_texture_rect(TEX_RADIAL, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false, col)
+
+
+func _searchlight_beam(origin: Vector2, angle_from_up: float, length: float, spread: float, col: Color) -> void:
+	var dir := Vector2(sin(angle_from_up), -cos(angle_from_up))
+	var perp := Vector2(-dir.y, dir.x)
+	var tip := origin + dir * length
+	var pts := PackedVector2Array([origin - perp * 6.0, origin + perp * 6.0, tip + perp * spread, tip - perp * spread])
+	var fade := Color(col.r, col.g, col.b, 0.0)
+	_glow.draw_polygon(pts, PackedColorArray([col, col, fade, fade]))
 
 
 ## 矩形中间暗、四边渐隐到 0（四块梯形渐变拼出来，不需要贴图）。

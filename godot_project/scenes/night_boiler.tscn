@@ -165,6 +165,9 @@ color = Color(0.85, 0.9, 1, 0.3)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_30"]
 shader = ExtResource("27_shad")
 shader_parameter/fog_tex = ExtResource("28_text")
+shader_parameter/fog_amount = 0.06
+shader_parameter/wind_speed = 0.28
+shader_parameter/air_tint = Vector3(0.59, 0.50, 0.44)
 
 [node name="NightExplore" type="Node2D"]
 texture_filter = 2

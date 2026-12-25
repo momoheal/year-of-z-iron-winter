@@ -6,13 +6,18 @@ const SQ := 0.62
 const REACH := 1.45
 const Data := preload("res://scripts/CampaignData.gd")
 const MiniMap := preload("res://scripts/night/NightMiniMap.gd")
+## 配色唯一数据源：世界读数（曳光 / 命中标记 / 提示 / 头顶读数）全部走 SovietUI 常量，
+## 不再自带一套亮色 —— 夜潜画面里只留「铁灰档案 + 军旗红 / 黄铜 / 霜蓝」这一套语言。
+const SovietUI := preload("res://scripts/ui/SovietUI.gd")
 ## 声纹可访问性：六类声纹的非颜色冗余（线型 + 中心图标）。纯数据模块，见其内注释。
 const RippleStyle := preload("res://scripts/night/NightRippleStyle.gd")
 const CAN_TEX := preload("res://art/30_props/PRP_TinCan.png")
 const SPARK_TEX := preload("res://art/50_vfx/VFX_Impact_Spark.png")
 const BLOOD_TEX := preload("res://art/50_vfx/VFX_Blood_Mist.png")
-## 顶部 HUD 面板（左档案卡 / 右任务卡）的下沿，屏幕像素
+const RADIAL_TEX := preload("res://art/50_vfx/VFX_Light_Radial_Soft.png")
+## 顶部 HUD 面板（左档案卡 / 右任务卡）的下沿、底部操作栏的上沿，屏幕像素
 const FLOAT_TOP_PX := 225.0
+const FLOAT_BOTTOM_PX := 128.0
 const CASING_TEX := preload("res://art/50_vfx/VFX_Shell_Casing.png")
 ## F3 调试层直接复用 AI 脚本的视锥口径，避免调试图和真实判定各画一套。
 const SoldierScript := preload("res://scripts/night/NightSoldier.gd")
@@ -24,6 +29,9 @@ func _draw() -> void:
 	if ctl == null or ctl.player == null:
 		return
 	var p: Vector2 = ctl.player.global_position
+	if ctl.state == "play":
+		_draw_service_marks(p)
+		_draw_posture(ctl.player.visual_position())
 	# 噪声波纹（按地面压缩成椭圆）
 	for r in ctl.ripples:
 		var rad: float = float(r["r"]) * 64.0
@@ -35,8 +43,8 @@ func _draw() -> void:
 	# 战斗特效：曳光 / 弹着 / 血雾 / 弹壳 / 命中标记
 	for tr in ctl.tracers:
 		var ta: float = clampf(float(tr["life"]) / 0.07, 0.0, 1.0)
-		draw_line(tr["from"], tr["to"], Color(1.0, 0.86, 0.58, 0.85 * ta), 2.4, true)
-		draw_circle(tr["to"], 2.2, Color(1.0, 0.94, 0.75, ta))
+		draw_line(tr["from"], tr["to"], Color(SovietUI.SIGNAL, 0.85 * ta), 2.4, true)
+		draw_circle(tr["to"], 2.2, Color(SovietUI.TITLE, ta))
 	for im in ctl.impacts:
 		var life: float = float(im["life"])
 		var tex: Texture2D = SPARK_TEX
@@ -54,31 +62,42 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0)
 	for hm in ctl.hit_marks:
 		var ha: float = clampf(float(hm["life"]) / 0.45, 0.0, 1.0)
-		var hc := Color(1.0, 0.82, 0.45, ha)
+		var hc := Color(SovietUI.OCHRE, ha)
 		if bool(hm.get("kill", false)):
-			hc = Color(1.0, 0.28, 0.24, ha)
+			hc = Color(SovietUI.BLOOD_HI, ha)
 		var hp2: Vector2 = hm["pos"]
 		var spread := 7.0 + (1.0 - ha) * 9.0
 		for d in [Vector2(-spread, -spread), Vector2(spread, spread), Vector2(-spread, spread), Vector2(spread, -spread)]:
 			draw_line(hp2, hp2 + d, hc, 3.4 if bool(hm.get("kill", false)) else 2.8, true)
 		draw_circle(hp2, 2.4, hc)
-	# 撤离点使用与小地图相同的蓝色方形标记。
+	# 撤离点使用与小地图相同的蓝色方形标记，叠加雪地柔和泛光与苏联战术虚线双环。
 	var ex: Vector2 = ctl.exit_px
 	var pulse := 0.5 + 0.5 * sin(ctl.t * 3.0)
 	if ctl.state == "play" and ctl.dist_m(p, ex) <= 18.0:
-		var ec := Color(MiniMap.EXIT_COLOR, 0.58 + 0.3 * pulse)
+		var ec := Color(MiniMap.EXIT_COLOR, 0.58 + 0.28 * pulse)
 		var reach_px := REACH * 64.0
-		_ellipse(ex, reach_px, reach_px * SQ, ec, 2.5)
-		_text(ex + Vector2(0, -84), "■ 撤离点", MiniMap.EXIT_COLOR, 17)
+		var ry := reach_px * SQ
+		# 柔和的雪地蓝白信标光晕，让几何圈融入油画雪地
+		draw_set_transform(ex, 0.0, Vector2(1.0, SQ))
+		draw_texture_rect(RADIAL_TEX, Rect2(Vector2(-reach_px * 1.18, -reach_px * 1.18), Vector2(reach_px * 2.36, reach_px * 2.36)),
+			false, Color(MiniMap.EXIT_COLOR.r, MiniMap.EXIT_COLOR.g, MiniMap.EXIT_COLOR.b, 0.14 + 0.08 * pulse))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		# 外虚线脉冲环 + 内实线环 + 暗底描边
+		_ellipse(ex, reach_px + 2.0, ry + 1.4, Color(0.02, 0.04, 0.07, 0.55), 3.6)
+		_ellipse_styled(ex, reach_px + 7.0 + pulse * 3.0, (reach_px + 7.0 + pulse * 3.0) * SQ,
+			Color(MiniMap.EXIT_COLOR, 0.26 + 0.18 * pulse), 1.6, "dashed")
+		_ellipse(ex, reach_px, ry, ec, 2.2)
+		_exit_paint(ex, ec)
+		_exit_badge(ex + Vector2(0, -86), "■ 撤离点", MiniMap.EXIT_COLOR)
 		if ctl.extract_prog > 0.0:
-			_ellipse(ex, reach_px, reach_px * SQ, MiniMap.EXIT_COLOR, 4.0, ctl.extract_prog)
+			_ellipse(ex, reach_px, ry, Color(SovietUI.TITLE, 0.95), 4.5, ctl.extract_prog)
 	# 与任务卡、小地图共用当前目标，走近才在场景中标记。
 	if ctl.state == "play" and ctl.mission_marker is Vector2:
 		var op: Vector2 = ctl.mission_marker
 		var od: float = ctl.dist_m(p, op)
 		if od <= 18.0:
 			var k0: float = clampf((18.0 - od) / 8.0, 0.0, 1.0)
-			_ellipse(op, 30.0, 30.0 * SQ, Color(0.85, 0.72, 0.42, 0.22 + 0.3 * k0), 1.5)
+			_ellipse(op, 30.0, 30.0 * SQ, Color(SovietUI.OCHRE, 0.22 + 0.3 * k0), 1.5)
 			var glyph := "◇ " if ctl.mission_marker_optional else "◆ "
 			_text(op + Vector2(0, -78), glyph + String(ctl.mission_marker_title),
 				Color(MiniMap.TARGET_COLOR, 0.55 + 0.35 * k0), 14)
@@ -94,33 +113,38 @@ func _draw() -> void:
 			if distance > 8.0:
 				continue
 			var alpha: float = clampf((8.0 - distance) / 3.0, 0.25, 0.9)
+			if ctl.mission_marker is Vector2 and cp.distance_to(ctl.mission_marker) < 40.0:
+				continue
 			var marker := cp + Vector2(0, -48)
 			var diamond := PackedVector2Array([marker + Vector2(0, -9), marker + Vector2(7, 0), marker + Vector2(0, 9), marker + Vector2(-7, 0), marker + Vector2(0, -9)])
-			draw_polyline(diamond, Color(1.0, 0.82, 0.39, alpha), 2.5, true)
-			draw_circle(marker, 2.5, Color(1.0, 0.91, 0.62, alpha))
-	# 可搜刮提示
-	if ctl.state == "play":
+			draw_colored_polygon(PackedVector2Array([marker + Vector2(0, -10), marker + Vector2(8, 0), marker + Vector2(0, 10), marker + Vector2(-8, 0)]),
+				Color(0.03, 0.04, 0.05, alpha * 0.65))
+			draw_polyline(diamond, Color(SovietUI.OCHRE, alpha), 2.4, true)
+			draw_circle(marker, 2.4, Color(SovietUI.TITLE, alpha))
+	# 与底部 HUD 和 E 的交互优先级一致，避免撤离时仍提示搜刮。
+	if ctl.state == "play" and ctl.prioritizes_extraction():
+		_text(ex + Vector2(0, -114), "长按 E 撤离", MiniMap.EXIT_COLOR, 15)
+	elif ctl.state == "play":
 		var c2: Node2D = ctl.nearest_container()
 		var hf = ctl.nearest_half()
 		var mech: Dictionary = ctl.nearest_mechanism()
 		var drop: Node2D = ctl.nearest_loot_pickup()
 		if hf != null:
-			_ellipse(hf.global_position, 34.0, 34.0 * SQ, Color(0.96, 0.62, 0.04, 0.6), 1.5)
-			_text(p + Vector2(0, -132), "按 E · 他在发烧（半人 %s）" % hf.tag, Color("#fcd34d"), 15)
+			_ellipse(hf.global_position, 34.0, 34.0 * SQ, Color(SovietUI.SIGNAL, 0.6), 1.5)
+			_text(p + Vector2(0, -132), "按 E · 他在发烧（半人 %s）" % hf.tag, SovietUI.SIGNAL, 15)
 		elif not mech.is_empty():
 			var mnode: Node2D = mech["node2d"]
-			_ellipse(mnode.global_position, 38.0, 38.0 * SQ, Color(0.78, 0.63, 0.34, 0.55), 1.5)
-			_text(p + Vector2(0, -132), "按 E · " + String(mech.get("prompt", "操作")), Color(0.88, 0.76, 0.46, 0.95), 15)
+			_interaction_badge(mnode.global_position + Vector2(0, -89), String(mech.get("label", "操作")))
 		elif drop != null:
-			_ellipse(drop.global_position, 30.0, 30.0 * SQ, Color(0.98, 0.73, 0.3, 0.62), 2.0)
-			_text(p + Vector2(0, -132), "按 E · 拾取 " + String(drop.get_meta("label_zh", "物资")), Color(0.99, 0.83, 0.5, 0.95), 15)
+			_ellipse(drop.global_position, 30.0, 30.0 * SQ, Color(SovietUI.OCHRE, 0.62), 2.0)
+			_text(p + Vector2(0, -132), "按 E · 拾取 " + String(drop.get_meta("label_zh", "物资")), Color(SovietUI.OCHRE, 0.95), 15)
 		elif c2 != null:
 			var ip: Vector2 = ctl.interact_point(c2)
-			_ellipse(ip, 34.0, 34.0 * SQ, Color(0.99, 0.85, 0.45, 0.5), 1.5)
+			_ellipse(ip, 34.0, 34.0 * SQ, Color(SovietUI.OCHRE, 0.5), 1.5)
 			var nm := _cont_name(c2)
-			_text(p + Vector2(0, -132), "长按 E 搜刮 · " + nm, Color(0.99, 0.9, 0.6, 0.95), 15)
+			_interaction_badge(p+Vector2(0,-137), "长按搜刮 · " + nm)
 			if ctl.search_prog > 0.0:
-				_arc(p + Vector2(0, -50), 34.0, ctl.search_prog, Color(0.99, 0.85, 0.4, 0.95), 4.0)
+				_arc(p + Vector2(0, -50), 34.0, ctl.search_prog, Color(SovietUI.OCHRE, 0.95), 4.0)
 	# 清杀兵头顶读数
 	for s in ctl.soldiers:
 		if not s.is_alive():
@@ -128,15 +152,15 @@ func _draw() -> void:
 		var sp: Vector2 = s.global_position + Vector2(0, -128)
 		var su: float = clampf(float(s.suspicion), 0.0, 1.0)
 		if s.state == "alert":
-			_text(sp, "!", Color("#f43f5e"), 30)
+			_text(sp, "!", SovietUI.BLOOD_HI, 30)
 		elif su > 0.05 or s.state in ["investigate", "search"]:
-			_text(sp, "?", Color(0.99, 0.75, 0.2, 0.5 + su * 0.5), 26)
-			_arc(sp + Vector2(0, -8), 18.0, su, Color(0.99, 0.75, 0.2, 0.85), 3.0)
+			_text(sp, "?", Color(SovietUI.SIGNAL, 0.5 + su * 0.5), 26)
+			_arc(sp + Vector2(0, -8), 18.0, su, Color(SovietUI.SIGNAL, 0.85), 3.0)
 		if s.aim_target != null:
 			if s.aim_target in ctl.halfs:
-				_text(sp + Vector2(0, -26), "瞄准 —— 那是半人！", Color("#f87171"), 15)
+				_text(sp + Vector2(0, -26), "瞄准 —— 那是半人！", SovietUI.BLOOD_HI, 15)
 			else:
-				_text(sp + Vector2(0, -26), "瞄准", Color(0.49, 0.83, 0.99, 0.9), 14)
+				_text(sp + Vector2(0, -26), "瞄准", Color(SovietUI.FROST, 0.9), 14)
 	# 狂暴者读数：追击 ! / 起跳预警红圈（0.45s）/ 循声 ?
 	for r in ctl.rabids:
 		if not r.is_alive():
@@ -144,12 +168,12 @@ func _draw() -> void:
 		var rp: Vector2 = r.global_position
 		if r.state == "windup":
 			var k: float = clampf(r.windup / r.WINDUP, 0.0, 1.0)
-			_ellipse(rp, 30.0 + 26.0 * (1.0 - k), (30.0 + 26.0 * (1.0 - k)) * SQ, Color(0.94, 0.27, 0.27, 0.5 + 0.5 * k), 3.0)
-			_text(rp + Vector2(0, -124), "!!", Color("#ef4444"), 30)
+			_ellipse(rp, 30.0 + 26.0 * (1.0 - k), (30.0 + 26.0 * (1.0 - k)) * SQ, Color(SovietUI.BLOOD_HI, 0.5 + 0.5 * k), 3.0)
+			_text(rp + Vector2(0, -124), "!!", SovietUI.BLOOD_HI, 30)
 		elif r.state in ["chase", "lunge"]:
-			_text(rp + Vector2(0, -124), "!", Color("#ef4444"), 28)
+			_text(rp + Vector2(0, -124), "!", SovietUI.BLOOD_HI, 28)
 		elif r.state == "investigate":
-			_text(rp + Vector2(0, -124), "?", Color(0.73, 0.11, 0.11, 0.8), 22)
+			_text(rp + Vector2(0, -124), "?", Color(SovietUI.BLOOD_LIT, 0.8), 22)
 	# 回退半人：嗅觉辨识（7m 内标注「半人」，和狂暴者区分开）
 	for h in ctl.halfs:
 		if not h.is_alive():
@@ -158,16 +182,16 @@ func _draw() -> void:
 		var d: float = ctl.dist_m(p, hp)
 		if h.state == "saved":
 			if d <= 4.0:
-				_text(hp + Vector2(0, -70), "退烧了 · 睡着", Color(0.53, 0.94, 0.67, 0.8), 13)
+				_text(hp + Vector2(0, -70), "退烧了 · 睡着", Color(SovietUI.FROST, 0.8), 13)
 			continue
 		var top := -84.0 if h.state == "huddle" else -118.0      # 蜷坐时矮一截
 		if d <= 7.0 and h != ctl.nearest_half():                  # 可交互时由「按 E」提示代替
 			var a := clampf((7.0 - d) / 2.0, 0.0, 1.0)
-			_text(hp + Vector2(0, top), "半人 %s" % h.tag, Color(0.99, 0.83, 0.3, 0.9 * a), 15)
+			_text(hp + Vector2(0, top), "半人 %s" % h.tag, Color(SovietUI.OCHRE, 0.9 * a), 15)
 		if h.state == "flinch":
-			_text(hp + Vector2(0, top - 20.0), "!", Color(0.99, 0.85, 0.5, 0.9), 22)
+			_text(hp + Vector2(0, top - 20.0), "!", Color(SovietUI.SIGNAL, 0.9), 22)
 		elif h.state == "drift":
-			_text(hp + Vector2(0, top - 20.0), "…", Color(0.99, 0.85, 0.5, 0.8), 22)
+			_text(hp + Vector2(0, top - 20.0), "…", Color(SovietUI.SIGNAL, 0.8), 22)
 	# 飞罐（抛物线）
 	for c3 in ctl.thrown:
 		var k: float = clampf(float(c3["t"]), 0.0, 1.0)
@@ -179,36 +203,128 @@ func _draw() -> void:
 		if ctl.cur_is_gun():
 			var w: Dictionary = ctl.cur_w()
 			var spread_px: float = clampf(float(w.get("spread", 2.0)) * 2.6, 5.0, 26.0)
-			var cc := Color(0.98, 0.86, 0.52, 0.75)
+			var cc := Color(SovietUI.OCHRE, 0.75)
 			for a in [0.0, PI * 0.5, PI, PI * 1.5]:
 				var u := Vector2(cos(a), sin(a))
 				draw_line(mw + u * spread_px, mw + u * (spread_px + 6.0), cc, 1.6, true)
 			draw_circle(mw, 1.6, cc)
 			if ctl.reload_left > 0.0:
 				var rk: float = 1.0 - ctl.reload_left / maxf(0.01, float(w.get("reload", 1.4)))
-				_arc(p, 52.0, clampf(rk, 0.0, 1.0), Color(0.98, 0.8, 0.4, 0.9), 4.0)
+				_arc(p, 52.0, clampf(rk, 0.0, 1.0), Color(SovietUI.OCHRE, 0.9), 4.0)
 		else:
 			var sway: float = clampf(ctl.swing_t / 0.24, 0.0, 1.0)
 			if sway > 0.0:
 				var a0: float = ctl.player.facing - 0.85 + (1.0 - sway) * 1.7
 				draw_arc(p + Vector2(0, -28), 62.0, a0 - 0.35, a0 + 0.35, 12,
-					Color(0.9, 0.84, 0.66, 0.55 * sway), 5.0, true)
-	# 浮字（屏幕上最高只到顶部 HUD 面板下沿：再往上就钻到面板后面看不见了）
+					Color(SovietUI.BONE, 0.55 * sway), 5.0, true)
+	# 浮字（上下均避让 HUD：顶部躲开档案/任务卡，底部躲开操作提示栏与金属边框）
 	var min_y := -INF
+	var max_y := INF
 	if ctl.cam != null:
-		var zy: float = maxf(0.01, ctl.cam.zoom.y)
-		min_y = ctl.cam.get_screen_center_position().y - get_viewport_rect().size.y * 0.5 / zy + FLOAT_TOP_PX / zy
+		var zy: float = maxf(0.01, float(ctl.cam.zoom.y))
+		var half_h: float = get_viewport_rect().size.y * 0.5 / zy
+		var cy: float = float(ctl.cam.get_screen_center_position().y)
+		min_y = cy - half_h + FLOAT_TOP_PX / zy
+		max_y = cy + half_h - FLOAT_BOTTOM_PX / zy
 	for f in ctl.floats:
 		var fc: Color = f["col"]
 		fc.a = clampf(float(f["life"]), 0.0, 1.0)
 		var rows := String(f["txt"]).split("\n")
 		var fp: Vector2 = f["pos"]
-		fp.y = maxf(fp.y, min_y)
+		var block_h := 22.0 * float(maxi(0, rows.size() - 1))
+		fp.y = clampf(fp.y, min_y, max_y - block_h)
 		for ri in rows.size():
 			_text(fp + Vector2(0, 22.0 * ri), rows[ri], fc, 17)
 	# F3 调试层最后画，叠在正常读数之上；开关关闭时整段不执行，画面与原来一致。
 	if bool(ctl.get("debug_draw")):
 		_draw_debug(p)
+
+func _draw_service_marks(p: Vector2) -> void:
+	for m in ctl.beats.get("mechanisms",[]):
+		var kind := String(m.get("kind",""))
+		if (kind == "forklift" and ctl.forklift_used) or (kind == "wedge" and ctl.door_wedged):
+			continue
+		var prop := ctl.get_node_or_null(String(m.get("node",""))) as Node2D
+		if prop == null:
+			continue
+		var q := prop.global_position
+		var d: float = ctl.dist_m(p,q)
+		if d >= 7.5:
+			continue
+		var close := d <= float(m.get("radius",2.4))
+		# Never suggest a shortcut to a hidden interactive through another room.
+		if not close and not ctl.los_clear(p,q+Vector2(0,16),1):
+			continue
+		var strength := 1.0 - smoothstep(3.0,7.5,d)
+		if not close and d <= 5.0:
+			_text(q+Vector2(0,-67 if kind=="wedge" else -55),String(m.get("label","")),Color(SovietUI.TITLE, strength*0.9),15)
+
+
+## Small projected posture caption: "dark" describes lighting only, not invisibility.
+## Moon, radial disc, or slush strokes provide redundancy without extra full-screen UI.
+func _draw_posture(p: Vector2) -> void:
+	if not ctl.player.crouching:
+		return
+	var light := String(ctl.exposure_label)
+	var dark := light == "暗处"
+	var tone := Color("bce4ee") if dark else Color("f0c582")
+	var wet: bool = ctl.player.on_slush
+	var label := light + (" · 雪泥" if wet else "")
+	var w: float = ctl.font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
+	var a := p+Vector2(-w*0.5-14,29)
+	var ink := Color(0.03,0.064,0.089,0.88)
+	draw_rect(Rect2(a-Vector2(13,12),Vector2(w+36,25)),ink)
+	draw_line(a+Vector2(-13,13),a+Vector2(w+23,13), Color(tone,0.67),1.3)
+	draw_circle(a,5.6 if dark else 4.0,tone,true,-1,true)
+	if dark:
+		draw_circle(a+Vector2(2.8,-2.0),5.0,Color("0a1721"),true,-1,true)
+	else:
+		for i in 8:
+			var v := Vector2.from_angle(i*TAU/8)
+			draw_line(a+v*5.5,a+v*8,tone,1.25,true)
+	draw_string(ctl.font,a+Vector2(13,5),label,HORIZONTAL_ALIGNMENT_LEFT,-1,15,tone)
+
+
+func _interaction_badge(at: Vector2, label: String) -> void:
+	var font: Font = ctl.font
+	var w: float = font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+	var pos := at-Vector2(w*0.5+24,17)
+	var ink := Color(0.036,0.053,0.066,0.92)
+	var brass := Color("e4b764")
+	draw_rect(Rect2(pos,Vector2(w+48,34)),ink)
+	draw_line(pos,pos+Vector2(w+48,0),Color(brass,0.70),1.6)
+	draw_rect(Rect2(pos+Vector2(5,5),Vector2(24,24)),brass)
+	draw_string(font,pos+Vector2(12,23),"E",HORIZONTAL_ALIGNMENT_LEFT,-1,17,ink)
+	draw_string(font,pos+Vector2(36,23),label,HORIZONTAL_ALIGNMENT_LEFT,-1,17,SovietUI.TITLE)
+	draw_colored_polygon(PackedVector2Array([at+Vector2(-6,16),at+Vector2(6,16),at+Vector2(0,22)]),brass)
+
+
+func _exit_badge(at: Vector2, label: String, tint: Color) -> void:
+	var font: Font = ctl.font
+	var w: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	var box := Rect2(at - Vector2(w * 0.5 + 12.0, 18.0), Vector2(w + 24.0, 26.0))
+	draw_rect(box, Color(0.03, 0.05, 0.08, 0.86), true)
+	draw_rect(box, Color(tint.r, tint.g, tint.b, 0.55), false, 1.2)
+	draw_line(box.position, box.position + Vector2(box.size.x, 0), Color(tint, 0.88), 2.0)
+	draw_string(font, at - Vector2(w * 0.5, 0.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, tint)
+
+
+func _exit_paint(at: Vector2, tint: Color) -> void:
+	# Worn egress stencil, projected onto the real extraction point.
+	for i in 3:
+		var y := 20.0 + i * 9.0
+		var a := at + Vector2(0, y)
+		var hue := Color(tint, tint.a * (0.42 + i * 0.22))
+		draw_polyline(PackedVector2Array([a + Vector2(-18, -6), a, a + Vector2(18, -6)]), hue, 2.8, true)
+	# 四个方向的短表尺角标，增强工业档案感
+	var rx := REACH * 64.0
+	var ry := rx * SQ
+	var tick := Color(tint, tint.a * 0.72)
+	draw_line(at + Vector2(-rx - 7, 0), at + Vector2(-rx + 5, 0), tick, 2.0, true)
+	draw_line(at + Vector2(rx - 5, 0), at + Vector2(rx + 7, 0), tick, 2.0, true)
+	draw_line(at + Vector2(0, -ry - 6), at + Vector2(0, -ry + 4), tick, 2.0, true)
+	draw_line(at + Vector2(0, ry - 4), at + Vector2(0, ry + 6), tick, 2.0, true)
+
 
 func _cont_name(c: Node) -> String:
 	var k := String(c.get_meta("container", "crate"))
@@ -237,7 +353,7 @@ func _ellipse(c: Vector2, rx: float, ry: float, col: Color, w: float, fraction :
 # 声纹可访问性冗余层 —— 形状无条件常开，与颜色设置无关
 # ============================================================================
 ## 在原色椭圆之上叠加「线型 + 中心图标」。冗余层统一用骨白高对比，不沿用声纹原色：
-## 否则暗红 #b91c1c（亮度约 50/255）在夜色里连形状一起糊掉，冗余等于没做。
+## 否则狂暴者那条军旗红 SovietUI.BLOOD_LIT（#b8281c，亮度约 40/255）在夜色里连形状一起糊掉，冗余等于没做。
 ## 颜色 / 半径 / 寿命 / 监听规则全部不改，这里只画。
 func _draw_ripple_redundancy(r: Dictionary, rad: float, base: Color) -> void:
 	if not (r is Dictionary):
@@ -354,35 +470,35 @@ func _draw_debug(p: Vector2) -> void:
 			continue
 		var sp: Vector2 = s.global_position
 		_debug_cone(sp, float(s.facing), SoldierScript.VIEW_RANGE, SoldierScript.VIEW_HALF,
-			Color(0.99, 0.85, 0.25))
+			SovietUI.OCHRE)
 		_text(sp + Vector2(0, -152),
 			"OSK %s sus=%.2f" % [String(s.state), clampf(float(s.suspicion), 0.0, 1.0)],
-			Color("#fde047"), 13)
-		_debug_target(s, Color("#fde047"))
-		_debug_nav(s, Color(0.99, 0.85, 0.25, 0.8))
+			SovietUI.OCHRE, 13)
+		_debug_target(s, SovietUI.OCHRE)
+		_debug_nav(s, Color(SovietUI.OCHRE, 0.8))
 	# 狂暴者 / 半人：状态 + 目标点 + 导航路径
 	for r in ctl.rabids:
 		if not is_instance_valid(r) or not bool(r.call("is_alive")):
 			continue
 		_text(r.global_position + Vector2(0, -142),
 			"狂 %s%s" % [String(r.state), " [壮硕]" if bool(r.get("brute")) else ""],
-			Color("#f87171"), 13)
-		_debug_target(r, Color("#f87171"))
-		_debug_nav(r, Color(0.96, 0.45, 0.42, 0.8))
+			SovietUI.BLOOD_HI, 13)
+		_debug_target(r, SovietUI.BLOOD_HI)
+		_debug_nav(r, Color(SovietUI.BLOOD_HI, 0.8))
 	for h in ctl.halfs:
 		if not is_instance_valid(h) or not bool(h.call("is_alive")):
 			continue
 		_text(h.global_position + Vector2(0, -136), "半 %s" % String(h.state),
-			Color("#fbbf24"), 13)
-		_debug_target(h, Color("#fbbf24"))
-		_debug_nav(h, Color(0.99, 0.75, 0.24, 0.8))
+			SovietUI.SIGNAL, 13)
+		_debug_target(h, SovietUI.SIGNAL)
+		_debug_nav(h, Color(SovietUI.SIGNAL, 0.8))
 	# 伙伴：跟随目标 + 导航路径
 	var mate = ctl.get("follower")
 	if mate != null and is_instance_valid(mate):
 		_text(mate.global_position + Vector2(0, -130),
-			"伴 %s" % String(mate.get("mate_id")), Color("#7dd3fc"), 13)
-		_debug_target(mate, Color("#7dd3fc"))
-		_debug_nav(mate, Color(0.49, 0.83, 0.99, 0.8))
+			"伴 %s" % String(mate.get("mate_id")), SovietUI.FROST, 13)
+		_debug_target(mate, SovietUI.FROST)
+		_debug_nav(mate, Color(SovietUI.FROST, 0.8))
 	# 玩家 / 事件噪声半径：复用 ripples 的 max，画完整的「声明半径」外圈
 	for r in ctl.ripples:
 		var rad: float = float(r["max"]) * DEBUG_PPM
@@ -392,7 +508,7 @@ func _draw_debug(p: Vector2) -> void:
 	# 图例（跟着玩家走，永远在视野里；全部半透明，不遮挡玩法读数）
 	var lx := p.x - 470.0
 	var ly := p.y - 250.0
-	var lc := Color(0.82, 0.86, 0.9, 0.8)
+	var lc := Color(SovietUI.BONE, 0.8)
 	_text(Vector2(lx, ly), "F3 调试层 · 视锥=suspicion/状态 · X=目标点 · 连线=导航路径 · 圈=噪声半径", lc, 14)
 	_text(Vector2(lx, ly + 20.0), "黄=清杀兵  红=狂暴者  橙=半人  蓝=伙伴  G=寻路终点  (再按 F3 关闭)", lc, 14)
 

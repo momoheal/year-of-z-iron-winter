@@ -253,7 +253,7 @@
         <div class="top-meta">
           <span class="meta-chip"><b>09</b> 剧情节点</span>
           <span class="meta-chip"><b>03</b> 黑市选择</span>
-          <span class="meta-chip"><b>04</b> 结局判定</span>
+          <span class="meta-chip"><b>05</b> 结局判定</span>
           <span class="meta-chip">单页离线文件 · 不加载外部资源</span>
         </div>
       </div>
@@ -358,13 +358,13 @@
             <button class="flow-node at-4-2" data-id="market" data-tags="market ending companions" data-tone="red">
               <div class="node-top"><span class="node-code">OPTIONAL / BLACK MARKET</span><span class="node-mark">三种选择</span></div>
               <h3>铁路黑市 · 老轨伊万</h3>
-              <p>公平交易、分药救人或背叛伊万。三条选择都会留下 6.66 MHz 广播信号。</p>
+              <p>公平交易、分药救人或背叛伊万。三条选择都会留下 4.17 MHz 旧信号检修室线索。</p>
               <div class="node-foot"><span class="tag green">救助：伊万入队</span><span class="tag red">背叛：划痕 +1</span></div>
             </button>
             <button class="flow-node at-5-2" data-id="broadcast" data-tags="market companions ending" data-tone="blue">
-              <div class="node-top"><span class="node-code">LANDMARK / 6.66 MHz</span><span class="node-mark">广播支线</span></div>
+              <div class="node-top"><span class="node-code">LANDMARK / 4.17 MHz</span><span class="node-mark">广播支线</span></div>
               <h3>叶莲娜的信号室</h3>
-              <p>在市场触发电台地标并成功撤离或撑到天亮后，才出现这段剧情。</p>
+              <p>在市场触发旧信号检修室地标并成功撤离或撑到天亮后，才出现这段剧情。</p>
               <div class="node-foot"><span class="tag blue">带走叶莲娜 / 留下她</span><span class="tag gold">两者都解锁庄园</span></div>
             </button>
             <button class="flow-node at-6-2" data-id="manor" data-tags="market ending" data-tone="green">
@@ -426,7 +426,7 @@
         <p>以下规则与游戏中的目标提示和结算条件同步。</p>
       </div>
       <div class="review-grid">
-        <article class="review-card"><h3>庄园入口</h3><p>在铁路黑市接触伊万，勘踏 6.66 MHz 电台棚并返回。本次夜潜的频率发现才有效。</p></article>
+        <article class="review-card"><h3>庄园入口</h3><p>在铁路黑市接触伊万，勘踏 4.17 MHz 旧信号检修室并返回。本次夜潜的频率发现才有效（6.66 MHz 仅为黑市假药商贩暗号）。</p></article>
         <article class="review-card"><h3>疗养院救援物资</h3><p>选项显示并扣除一件绷带、阿司匹林或抗生素。腹透液可留给母亲。</p></article>
         <article class="review-card"><h3>线索顺序</h3><p>北雨棚的残号 04 是可选线索。维京娜指出底单去向，货场编组单提供纸面旁证，安娜亲眼见过拉娜，鹰嘴崖才见到本人。</p></article>
         <article class="review-card"><h3>结局 β 字幕</h3><p>母亲在世但队伍遭背叛时，沿用 β 的判定，以对应字幕说明母亲仍在。</p></article>
@@ -470,7 +470,7 @@
       <div class="source-panel">
         <p><span class="source-label">剧情节点：</span><code>godot_project/scripts/CampaignData.gd</code> 中的 <code>STORY</code> 与 <code>LOCS</code>。</p>
         <p><span class="source-label">条件与触发：</span><code>godot_project/scripts/CampaignSim.gd</code> 中的 <code>objective()</code>、<code>loc_unlocked()</code>、<code>resolve_story()</code>、<code>advance_day()</code>、<code>finish_raid()</code> 与 <code>ending_key()</code>。</p>
-        <p><span class="source-label">广播触发：</span><code>godot_project/scripts/night/LevelBeats.gd</code> 的 6.66 MHz 地标，以及 <code>NightExplore.gd</code> 的撤离后触发。</p>
+        <p><span class="source-label">广播触发：</span><code>godot_project/scripts/night/LevelBeats.gd</code> 的 4.17 MHz 旧信号检修室地标，以及 <code>NightExplore.gd</code> 的撤离后触发。</p>
         <p><span class="source-label">余波幻灯：</span><code>godot_project/scripts/data/CutsceneData.gd</code> 中对应的选择后片段。</p>
       </div>
     </section>
@@ -525,7 +525,7 @@
       sidegate: {
         title: "第一幕后的可选地点", sub: "主目标之外的首次访问剧情。",
         trigger: ["第一幕完成后，地点选择可前往多个地图；故事顺序并非完全固定。", "当前 objective() 不会把 Yard 或 Canteen 强制列为下一步。"],
-        effects: ["货场先揭示 0420 属于第三节车厢，但不设置 lana_car3。", "食堂提供一段自卫后的罪疚剧情；市场提供伊万与 6.66 MHz 线索。"],
+        effects: ["货场先揭示 0420 属于第三节车厢，但不设置 lana_car3。", "食堂提供一段自卫后的罪疚剧情；市场提供伊万与 4.17 MHz 线索。"],
         next: ["点右侧节点查看每段支线具体代价。", "如果希望有单一线性叙事顺序，需要决定这些信息是否允许提前出现。"],
         source: "CampaignData.gd · LOCS / STORY；CampaignSim.gd · depart(), objective()"
       },
@@ -547,12 +547,12 @@
         title: "黑市：伊万的三种交易", sub: "三种选择都写入 broadcast_signal。",
         trigger: ["首次访问市场时触发；市场在第一幕后可进入。", "若母亲已经离世，objective() 会优先要求去市场找栖身处。"],
         effects: ["公平交易：废钢 −2、情报 +1。", "分药救人：抗生素 −1、良知 +10、伊万入队。", "背叛伊万：药品 +2、废钢 +3、透析液 +1、划痕 +1、良知 −14，并写入 betrayed。"],
-        next: ["无论哪种选择，都得到 broadcast_signal。", "进入市场后还要实际触发 6.66 MHz 地标；离开时成功撤离或撑到天亮才会展开广播剧情。"],
+        next: ["无论哪种选择，都得到 broadcast_signal。", "进入市场后还要实际触发 4.17 MHz 旧信号检修室地标；离开时成功撤离或撑到天亮才会展开广播剧情。"],
         source: "CampaignData.gd · STORY[market]；NightExplore.gd · landmark trigger；CampaignSim.gd · finish_raid()"
       },
       broadcast: {
         title: "广播：叶莲娜的抉择", sub: "先要有市场信号，再在地图中触发地标。",
-        trigger: ["市场选择设置 broadcast_signal。", "在市场夜潜接触“6.66 电台棚”后设置 broadcast_pending；成功撤离或 dawn 才打开广播剧情。"],
+        trigger: ["市场选择设置 broadcast_signal。", "在市场夜潜接触“旧信号检修室”（4.17 MHz）后设置 market_signal_found；成功撤离或 dawn 才打开广播剧情。"],
         effects: ["带叶莲娜同行：叶莲娜入队并设置 manor_tip。", "只记路线：叶莲娜留下，但同样设置 manor_tip。"],
         next: ["两种选择都开放松林庄园。", "如果没有触发这个地标，当前实现没有其他写入 manor_tip 的途径。"],
         source: "LevelBeats.gd · market.landmarks；NightExplore.gd · broadcast trigger；CampaignData.gd · STORY[broadcast]"

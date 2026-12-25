@@ -13,6 +13,9 @@
     --ochre:#c8a257; --ochre-dim:#8c7139;
     --blood:#8c1c14; --blood-lit:#b8281c;
     --signal:#d9a326; --frost:#8fb4c4; --crt:#63d18a; --ash:#6d7173;
+    --title:#e3ddcd; --muted:#6d6f66; --slate:#94a3b8;
+    /* 世界读数档：只给夜潜世界空间的浮字 / 描边 / 声纹用（面板档在雪地上会糊） */
+    --blood-hi:#e0564a;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--ink);color:var(--bone);
@@ -209,9 +212,15 @@
         <div class="sw" style="background:#d9a326"><span style="color:#151208">SIGNAL #d9a326</span><em style="color:#3a3018">钠灯：可疑</em></div>
         <div class="sw" style="background:#8fb4c4"><span style="color:#08110f">FROST #8fb4c4</span><em style="color:#132326">霜蓝：失温</em></div>
         <div class="sw" style="background:#63d18a"><span style="color:#08110f">CRT #63d18a</span><em style="color:#0f2a1a">电传绿</em></div>
+        <div class="sw" style="background:#e3ddcd"><span style="color:#070809">TITLE #e3ddcd</span><em style="color:#3a352c">标题骨白</em></div>
+        <div class="sw" style="background:#94a3b8"><span style="color:#070809">SLATE #94a3b8</span><em style="color:#1c2430">石板灰：回绝提示</em></div>
+        <div class="sw" style="background:#6d6f66"><span style="color:#070809">MUTED #6d6f66</span><em style="color:#23241f">暗注释</em></div>
+        <div class="sw" style="background:#e0564a"><span style="color:#1a0705">BLOOD_HI #e0564a</span><em style="color:#3a0f0a">亮军旗红：世界读数</em></div>
       </div>
       <div class="ruler"></div>
-      <div class="note">绿只给电传机；红只给红章与警示；黄铜只给关键读数。除此之外全是骨白与铁灰 —— 这是「厚重」的来源。</div>
+      <div class="note">绿只给电传机；红只给红章与警示；黄铜只给关键读数。除此之外全是骨白与铁灰 —— 这是「厚重」的来源。
+        <br><span class="mono ochre">BLOOD_HI</span> 是唯一为「世界空间」新增的一档：夜潜画面被 CanvasModulate 压暗，
+        面板档的 <span class="mono">BLOOD_LIT</span> 落在雪地上会糊，危险浮字 / 击杀标记 / 低血填充改用这一档。</div>
     </div>
     <div class="plate thin">
       <div class="label">DISPLAY · 钢印字</div>
@@ -253,6 +262,34 @@
       <p class="note">22m 内、视线没被松树/车皮/钢管挡住 → 影子被钉在雪上：34m 内特勤直接转警戒。
         蹲进遮挡后面则安全。</p>
     </div>
+  </div>
+
+  <h2>04 · 夜潜世界读数（旧色 → 新色）</h2>
+  <p class="note" style="margin-bottom:14px">
+    夜潜画面里原本同时存在「铁灰档案面板」和一套 Tailwind 亮色浮字（<span class="mono">#fca5a5 / #fbbf24 / #7dd3fc …</span>），
+    同一屏两套色彩语言。这一轮把 <span class="mono">scripts/night/NightExplore.gd</span> 与
+    <span class="mono">scripts/night/NightOverlay.gd</span> 的世界读数全部收敛到本板的常量上，
+    语义不变：<span class="blood">危险 = 红系</span>、<span class="ochre">警戒 = 黄铜系</span>、
+    <span class="frost">撤离 / 安全 / 冷读数 = 霜蓝</span>，绿色只留给电传机。只改颜色，不改布局 / 文案 / 逻辑。
+  </p>
+  <div class="plate thin">
+    <table>
+      <tr><th>旧色（Tailwind）</th><th>新色</th><th>语义</th><th>落点</th></tr>
+      <tr><td class="n">#fca5a5 / #f87171 / #f43f5e / #ef4444<br>rgb(1,.28,.24) · rgb(.94,.27,.27)</td><td class="n">BLOOD_HI #e0564a</td><td>危险：被咬 / 被锁定 / 探照灯 / 灭口 / 击杀标记 / 低血填充</td><td>浮字、清杀兵「!」、狂暴者「!!」与起跳红圈、半人误杀提示</td></tr>
+      <tr><td class="n">rgb(.73,.11,.11)</td><td class="n">BLOOD_LIT #b8281c</td><td>狂暴者循声「?」与狂暴者声纹（暗一档）</td><td>NightOverlay 头顶读数 / emit_noise</td></tr>
+      <tr><td class="n">#fbbf24 / #fcd34d<br>rgb(.96,.62,.04) · rgb(.99,.75,.2) · rgb(.99,.85,.5)</td><td class="n">SIGNAL #d9a326</td><td>警戒 / 提示：焊死、背包满、改造不适用、天边发白、半人发烧、怀疑「?」</td><td>浮字、交互提示、头顶读数、罐头声纹</td></tr>
+      <tr><td class="n">#fde68a / #f3d293<br>rgb(.85,.72,.42) · rgb(1,.82,.39) · rgb(.98,.86,.52) · rgb(.98,.8,.4)</td><td class="n">OCHRE #c8a257</td><td>关键读数 / 所得：+ 物资、拾取标签、准星与装填环、搜刮声纹</td><td>浮字、地面标记、准星</td></tr>
+      <tr><td class="n">#7dd3fc / #7fb2e0 / #bae6fd / #bbf7d0 / #86efac / #34d399<br>rgb(.49,.83,.99) · rgb(.53,.94,.67)</td><td class="n">FROST #8fb4c4</td><td>撤离 / 安全 / 冷读数：失温、天亮、撤离成功、救下半人、良知 +3、缴获</td><td>浮字、中央读数、「瞄准」「退烧了」</td></tr>
+      <tr><td class="n">#cbd5e1 / #c7d2fe<br>rgb(.9,.84,.66) · rgb(.82,.86,.9)</td><td class="n">BONE #d8d1bf</td><td>中性：幸存者台词、玩家声纹、撬棍挥击弧、调试图例</td><td>浮字、声纹、挥击弧</td></tr>
+      <tr><td class="n">#fcd9a0</td><td class="n">BONE_DIM #928c7c</td><td>半人声纹（旧纸色：与玩家声纹同族，靠线型 + 图标区分）</td><td>emit_noise</td></tr>
+      <tr><td class="n">#fde047 · #f87171 · #fbbf24 · #7dd3fc（F3 调试层）</td><td class="n">OCHRE / BLOOD_HI / SIGNAL / FROST</td><td>F3 调试图例「黄=清杀兵 红=狂暴者 橙=半人 蓝=伙伴」保持成立</td><td>NightOverlay._draw_debug</td></tr>
+      <tr><td class="n">#131719 · rgb(.54,.39,.18)</td><td class="n">IRON #121618 · OCHRE_DIM #8c7139</td><td>拾取标签描边 / 拾取物地面菱形</td><td>NightExplore 掉落物</td></tr>
+    </table>
+    <p class="note" style="margin-bottom:0">
+      声纹的颜色只换了色值，六套线型 + 中心图标的形状冗余（<span class="mono">NightRippleStyle.gd</span>）一字未动。
+      开场档案卡同时去掉了 <span class="mono">scale = Vector2(0.78, 0.78)</span>：宽度、边距与字号按同一比例直接算成像素
+      （720 → 562 px、边距 20 → 16、字号 16 → 12），文字按整数像素栅格化，边缘不再发虚。
+    </p>
   </div>
 
   <h2>05 · 军械库与灰盒新道具</h2>

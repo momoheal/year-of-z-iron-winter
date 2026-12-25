@@ -112,13 +112,17 @@ func _draw_corners(w: float, h: float) -> void:
 		draw_line(o + inward, b.lerp(o, 0.08) + inward, dim, 1.0)
 
 
-## 上下边框上的铆钉：间距 132px，绕开四角的角码。
+## 上下边框上的铆钉：双色受光金属头，间距 132px，绕开四角的角码。
 func _draw_rivets(w: float, h: float) -> void:
-	var col := Color(SovietUI.RIVET.r, SovietUI.RIVET.g, SovietUI.RIVET.b, 0.55)
+	var shadow := Color(0.0, 0.0, 0.0, 0.62)
+	var col := Color(SovietUI.RIVET.r, SovietUI.RIVET.g, SovietUI.RIVET.b, 0.58)
+	var hi := Color(SovietUI.BONE.r, SovietUI.BONE.g, SovietUI.BONE.b, 0.26)
 	var x := 108.0
 	while x < w - 96.0:
-		draw_circle(Vector2(x, 17.0), 2.2, col)
-		draw_circle(Vector2(x, h - 17.0), 2.2, col)
+		for ry in [17.0, h - 17.0]:
+			draw_circle(Vector2(x + 0.9, ry + 0.9), 2.5, shadow)
+			draw_circle(Vector2(x, ry), 2.2, col)
+			draw_circle(Vector2(x - 0.6, ry - 0.6), 0.9, hi)
 		x += 132.0
 
 
@@ -137,17 +141,20 @@ func _draw_alarm(w: float, h: float) -> void:
 		draw_rect(Rect2(Vector2(w - d - bw, 0), Vector2(bw, h)), c, true)
 
 
-## 右下角：红星 + 厂标；右上角：档案号。都是低透明度，不抢读数。
+## 右下角：红星 + 厂标（按文字实测宽度右对齐，绝不裁切）；右上角：档案号。都是低透明度，不抢读数。
 func _draw_mark(w: float, h: float) -> void:
-	var a := 0.30 + 0.10 * danger
+	var a := 0.34 + 0.10 * danger
 	var col := Color(SovietUI.BONE_DIM.r, SovietUI.BONE_DIM.g, SovietUI.BONE_DIM.b, a)
-	_star(Vector2(w - 214.0, h - 30.0), 7.0, Color(SovietUI.BLOOD_LIT.r, SovietUI.BLOOD_LIT.g,
-		SovietUI.BLOOD_LIT.b, a + 0.18))
+	var text_w := font.get_string_size(zone, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x if font != null else 180.0
+	var right_margin := 30.0
+	var text_x := maxf(96.0, w - right_margin - text_w)
+	_star(Vector2(text_x - 14.0, h - 29.0), 6.5, Color(SovietUI.BLOOD_LIT.r, SovietUI.BLOOD_LIT.g,
+		SovietUI.BLOOD_LIT.b, a + 0.22))
 	if font != null:
-		draw_string(font, Vector2(w - 196.0, h - 25.0), zone, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
+		draw_string(font, Vector2(text_x, h - 25.0), zone, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
 		if code != "":
 			draw_string(font, Vector2(0, 34.0), code, HORIZONTAL_ALIGNMENT_RIGHT, w - 34.0, 11,
-				Color(col.r, col.g, col.b, col.a * 0.8))
+				Color(col.r, col.g, col.b, col.a * 0.85))
 
 
 func _star(c: Vector2, r: float, col: Color) -> void:

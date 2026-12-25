@@ -27,6 +27,7 @@ LogbookManager="*res://autoload/LogbookManager.gd"
 AcousticRippleBus="*res://autoload/AcousticRippleBus.gd"
 RaidBridge="*res://autoload/RaidBridge.gd"
 SaveGame="*res://autoload/SaveGame.gd"
+WinterScore="*res://autoload/WinterScore.gd"
 
 [display]
 

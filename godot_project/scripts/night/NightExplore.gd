@@ -265,9 +265,12 @@ var _boot_side := 0
 @onready var snow_front: GPUParticles2D = get_node_or_null("FrontSnow/Flakes")
 
 var _lbl_status: Label
+var exposure_label := "暗处"          # Cached HUD sample; world caption never runs an extra light test.
 var _lbl_zone: Label
 var _lbl_bag: Label
 var _lbl_hint: Label
+var _action_panel: PanelContainer
+var _action_progress: ProgressBar
 var _lbl_center: Label
 var _btn_end_return: Button
 var _lbl_clock: Label
@@ -315,6 +318,7 @@ var beats: Dictionary = {}
 var landmarks: Array = []              # 本关地标（米制坐标）
 var landmark_seen: Array[String] = []
 var monuments = null                  # NightMonuments：旧时代纪念物（摆放 + 走近时的评语）
+var mission_retry := false              # 无普通物资的剧情补访；不刷新耗尽的箱子
 var objective_px := Vector2.ZERO       # 关键物资所在容器的交互点（方位读数用）
 var brief_t := 0.0                     # 开场档案卡剩余时间
 ## 镜头下边界比地图多放这么多像素：底部电传条约 85px 高，出生点贴着地图南沿的关卡
@@ -404,6 +408,8 @@ func _ready() -> void:
 		h.ctl = self
 		halfs.append(h)
 	containers = get_tree().get_nodes_in_group("night_container")
+	mission_retry = in_campaign and float(cfg.get("left", 1.0)) <= 0.06 and RaidBridge.sim != null \
+		and RaidBridge.sim.story_retry_pending(level_id)
 	_setup_special_containers()
 	for m in get_tree().get_nodes_in_group("night_market"):
 		markets.append(m)
@@ -737,7 +743,7 @@ func _on_night_story_slides_finished() -> void:
 			player.frozen = false
 	if is_instance_valid(_vasily_failed_target):
 		damage_player(22.0, _vasily_failed_target)
-		spawn_float(player.global_position + Vector2(0, -124), "刀没拔出来。瓦西里的手仍扣在你肩上。", Color("#fca5a5"))
+		spawn_float(player.global_position + Vector2(0, -124), "刀没拔出来。瓦西里的手仍扣在你肩上。", SovietUI.BLOOD_HI)
 		_vasily_failed_target = null
 	_night_story_kind = ""
 
@@ -766,16 +772,37 @@ func update_dawn() -> void:
 		sfx.play("dawn_horn", -3.0)          # 远处调车机车的汽笛：诺沃斯克-17 的黎明是工业的
 		add_shake(0.12)
 		spawn_float(player.global_position + Vector2(0, -150),
-			"天边发白了 —— %s" % extract_zh, Color("#fcd34d"))
+			"天边发白了 —— %s" % extract_zh, SovietUI.SIGNAL)
 	# 最后 15 秒再催一次，并把规则说清楚：天亮被抓到只带得回一半
 	if in_campaign and night_left > 0.0 and night_left <= DAWN_FINAL_WARN and not dawn_final_cued:
 		dawn_final_cued = true
 		sfx.play("dawn_horn", -1.0)
 		add_shake(0.18)
 		spawn_float(player.global_position + Vector2(0, -170),
-			"还有 %d 秒天亮 —— 来不及撤离，背包只带得回一半" % int(ceil(night_left)), Color("#fca5a5"))
+			"还有 %d 秒天亮 —— 来不及撤离，背包只带得回一半" % int(ceil(night_left)), SovietUI.BLOOD_HI)
+
+## 与撤离标记重叠的掉落物不能截获撤离；走出标记中心仍可照常拾取。
+func prioritizes_extraction() -> bool:
+	var distance := dist_m(player.global_position, exit_px)
+	return distance <= REACH * 0.55 or (extract_prog > 0.0 and distance <= REACH)
+
+
+func _hold_extract(delta: float) -> void:
+	search_target = null
+	search_prog = 0.0
+	extract_prog = minf(1.0, extract_prog + delta / EXTRACT_TIME)
+	player.frozen = true
+	if extract_prog >= 1.0:
+		_end("extracted")
+
 
 func _update_interact(delta: float) -> void:
+	var holding := Input.is_action_pressed("interact")
+	var near_exit := dist_m(player.global_position, exit_px) <= REACH
+	if holding and prioritizes_extraction():
+		_hold_extract(delta)
+		return
+	extract_prog = 0.0
 	var h = nearest_half()
 	if h != null and Input.is_action_just_pressed("interact"):
 		open_choice(h)
@@ -796,8 +823,6 @@ func _update_interact(delta: float) -> void:
 	if sv != null and Input.is_action_just_pressed("interact"):
 		_open_survivor_interaction(sv)
 		return
-	var holding := Input.is_action_pressed("interact")
-	var near_exit := dist_m(player.global_position, exit_px) <= REACH
 	var c: Node2D = nearest_container()
 	var corpse := nearest_corpse()
 	if corpse != null and (c == null or dist_m(player.global_position, corpse.global_position) <
@@ -805,12 +830,8 @@ func _update_interact(delta: float) -> void:
 		c = corpse
 	player.frozen = false
 	if holding and near_exit and c == null:
-		extract_prog += delta / EXTRACT_TIME
-		player.frozen = true
-		if extract_prog >= 1.0:
-			_end("extracted")
+		_hold_extract(delta)
 		return
-	extract_prog = 0.0
 	if holding and c != null:
 		var locked := bool(c.get_meta("locked", false))
 		if locked and mate_id != "pavel":
@@ -820,7 +841,7 @@ func _update_interact(delta: float) -> void:
 			_lock_hint_t -= delta
 			if _lock_hint_t <= 0.0:
 				_lock_hint_t = 1.6
-				spawn_float(c.global_position + Vector2(0, -90), "焊死了——需要帕维尔的撬棍", Color("#fbbf24"))
+				spawn_float(c.global_position + Vector2(0, -90), "焊死了——需要帕维尔的撬棍", SovietUI.SIGNAL)
 			return
 		if search_target != c:
 			search_target = c
@@ -841,6 +862,18 @@ func _update_interact(delta: float) -> void:
 func _setup_special_containers() -> void:
 	## 每关给普通容器放一个「焊死」箱与一个「隐藏」箱；关键目标容器始终保持可见可达。
 	## 运行时按顺序确定性选取，不重生成场景，便于测试与平衡。
+	if mission_retry:
+		var active := String({"station_buran_yard": "DispatchLocker", "eagle_beak_cliff": "BrakeVan",
+			"broadcast_tower_302": "RadioDesk"}.get(level_id, ""))
+		if level_id == "manor":
+			active = "IncineratorFeed"
+			if _campaign_flag("manor_plan_trade"):
+				active = "BatchPallet"
+			elif _campaign_flag("manor_plan_release"):
+				active = "GateBox"
+		for c in containers:
+			c.set_meta("searched", String(c.name) != active)
+		return
 	var candidates: Array[Node2D] = []
 	for c in containers:
 		if String(c.get_meta("guaranteed", "")) != prize and not (level_id == "manor" and c.name == &"IncineratorFeed"):
@@ -925,7 +958,7 @@ func _spawn_loot_pickup(kind: String, id: String, pos: Vector2, label_text: Stri
 	var ground_mark := Polygon2D.new()
 	ground_mark.polygon = PackedVector2Array([
 		Vector2(0, -11), Vector2(24, 0), Vector2(0, 11), Vector2(-24, 0)])
-	ground_mark.color = Color(0.54, 0.39, 0.18, 0.42)
+	ground_mark.color = Color(SovietUI.OCHRE_DIM, 0.42)
 	drop.add_child(ground_mark)
 	var icon_path := "res://art/30_props/PRP_Aleksei_FieldBackpack.png"
 	var icon_scale := Vector2(0.14, 0.14)
@@ -952,8 +985,8 @@ func _spawn_loot_pickup(kind: String, id: String, pos: Vector2, label_text: Stri
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tag.add_theme_font_override("font", SovietUI.mono_font())
 	tag.add_theme_font_size_override("font_size", 12)
-	tag.add_theme_color_override("font_color", Color("#f3d293"))
-	tag.add_theme_color_override("font_outline_color", Color("#131719"))
+	tag.add_theme_color_override("font_color", SovietUI.OCHRE)
+	tag.add_theme_color_override("font_outline_color", SovietUI.IRON)
 	tag.add_theme_constant_override("outline_size", 5)
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.z_index = 2
@@ -980,7 +1013,7 @@ func _spawn_osk_drops(soldier: Node2D) -> void:
 	# 掉落物是地面拾取物；corpse_searched 只由 _finish_corpse_search 记录「搜尸→直接进包」，
 	# 不能在这里提前置位，否则缴获武器/补给的搜尸路径会被整段跳过。
 	spawn_float(soldier.global_position + Vector2(0, -154),
-		"清杀兵掉落了武器和补给 · 按 E 拾取", Color("#f3d293"))
+		"清杀兵掉落了武器和补给 · 按 E 拾取", SovietUI.OCHRE)
 
 
 func _collect_loot_pickup(drop: Node2D) -> bool:
@@ -1018,7 +1051,7 @@ func _collect_loot_pickup(drop: Node2D) -> bool:
 			note = "+%d %s" % [gained, Arsenal.short_zh(id)]
 		"item":
 			if pack.size() >= bag_max:
-				spawn_float(drop.global_position + Vector2(0, -98), "背包已满 · 物资留在地上", Color("#fbbf24"))
+				spawn_float(drop.global_position + Vector2(0, -98), "背包已满 · 物资留在地上", SovietUI.SIGNAL)
 				return false
 			pack.append(id)
 			ammo_from_item(id)
@@ -1028,7 +1061,7 @@ func _collect_loot_pickup(drop: Node2D) -> bool:
 	loot_pickups.erase(drop)
 	var at := drop.global_position
 	drop.queue_free()
-	spawn_float(at + Vector2(0, -112), note, Color("#f3d293"))
+	spawn_float(at + Vector2(0, -112), note, SovietUI.OCHRE)
 	sfx.play("beep")
 	emit_noise(at, 1.2, "search")
 	return true
@@ -1052,7 +1085,7 @@ func _update_zone(delta: float) -> void:
 		zone_time += delta
 		if not zone_warned and zone_time >= Zones.CURFEW_WARN:
 			zone_warned = true
-			spawn_float(player.global_position + Vector2(0, -160), "红区 · 白区居民禁止进入", Color("#f87171"))
+			spawn_float(player.global_position + Vector2(0, -160), "红区 · 白区居民禁止进入", SovietUI.BLOOD_HI)
 			sfx.play("beep", -6.0)
 		if not zone_curfew and zone_time >= Zones.CURFEW_CHALLENGE:
 			zone_curfew = true
@@ -1345,7 +1378,7 @@ func _choose_interaction(index: int) -> void:
 			var title := String(interaction_target.get_meta("title_zh", "幸存者"))
 			interaction_message = "%s接过罐头，低声道谢。良知 +3。" % title
 			spawn_float(interaction_target.global_position + Vector2(0, -112),
-				"−1 罐头 · 良知 +3", Color("#86efac"))
+				"−1 罐头 · 良知 +3", SovietUI.FROST)
 			sfx.play("click", -4.0)
 	_show_interaction()
 
@@ -1380,7 +1413,7 @@ func _survivor_lines() -> void:
 		var line := "「不想变成账本上的死数字，就别站在探照灯底下！」"
 		if role == "trader":
 			line = "「黑麦罐头换步枪子弹，一物换一物，眼泪和良心在这儿免谈。」"
-		spawn_float(n.global_position + Vector2(0, -120), line, Color("#c7d2fe"))
+		spawn_float(n.global_position + Vector2(0, -120), line, SovietUI.BONE)
 
 
 func nearest_half():
@@ -1439,7 +1472,7 @@ func choose(idx: int) -> bool:
 			h.save()
 			if pack.size() < bag_max:
 				pack.append("intel")
-			spawn_float(top, "他眼底的紫黑血翳一点点退去，瞳孔重新聚起了人的光彩：「……谢谢你没拿撬棍砸死我……去西站水塔底下，找那个戴蓝毛线帽的老列车长……」", Color("#34d399"))
+			spawn_float(top, "他眼底的紫黑血翳一点点退去，瞳孔重新聚起了人的光彩：「……谢谢你没拿撬棍砸死我……去西站水塔底下，找那个戴蓝毛线帽的老列车长……」", SovietUI.FROST)
 			sfx.play("beep")
 		1:
 			conscience -= 2.0
@@ -1468,13 +1501,13 @@ func on_half_killed(h, by: String) -> void:
 			h.resolved = "mercy"
 			tally += 1
 			conscience -= 10.0
-		spawn_float(h.global_position + Vector2(0, -124), "撬棍落下。日志背面多了一道卌；你忽然不敢确定，这一道究竟记的是他，还是你。", Color("#fbbf24"))
+		spawn_float(h.global_position + Vector2(0, -124), "撬棍落下。日志背面多了一道卌；你忽然不敢确定，这一道究竟记的是他，还是你。", SovietUI.SIGNAL)
 		return
 	h.resolved = "osk"
 	half_lost += 1
 	conscience -= 4.0
 	spawn_float(h.global_position + Vector2(0, -124), "清杀队打死了半人 %s —— 他方才还会喊渴，眼睛里还映着灯。" % h.tag,
-		Color("#fca5a5"))
+		SovietUI.BLOOD_HI)
 
 func interact_point(c: Node2D) -> Vector2:
 	return c.global_position + Vector2(c.get_meta("interact_offset", Vector2.ZERO))
@@ -1509,7 +1542,7 @@ func _finish_search(c: Node2D) -> void:
 		return
 	if bool(c.get_meta("locked", false)):
 		c.set_meta("locked", false)
-		spawn_float(c.global_position + Vector2(0, -120), "帕维尔撬开了焊死的箱子", Color("#7fb2e0"))
+		spawn_float(c.global_position + Vector2(0, -120), "帕维尔撬开了焊死的箱子", SovietUI.FROST)
 	c.set_meta("searched", true)
 	var spr := c.get_node_or_null("Sprite") as CanvasItem
 	if spr != null:
@@ -1527,6 +1560,11 @@ func _finish_search(c: Node2D) -> void:
 	for i in n:
 		var pool: Array = Data.LOOT_CATS[cats[rng.randi() % cats.size()]]
 		got.append(String(pool[rng.randi() % pool.size()]))
+	if mission_retry:
+		got.clear()
+		# The photo or ration slip is the objective itself, not randomly rolled loot.
+		if level_id == "manor" and c.name in [&"IncineratorFeed", &"BatchPallet"] and g != "":
+			got.append(g)
 	var attempt = _campaign_attempt()          # 当局容器；独立跑 / 已结算为 null
 	var camp_flags: Dictionary = RaidBridge.sim.flags if attempt != null else {}
 	var names: Array[String] = []
@@ -1542,7 +1580,7 @@ func _finish_search(c: Node2D) -> void:
 			or bool(camp_flags.get("manor_plan_release", false))):
 			continue
 		if pack.size() >= bag_max:
-			spawn_float(c.global_position + Vector2(0, -90), "背包满了 · Bag full", Color("#fbbf24"))
+			spawn_float(c.global_position + Vector2(0, -90), "背包满了 · Bag full", SovietUI.SIGNAL)
 			break
 		if attempt != null \
 			and level_id == "manor" and c.name == &"IncineratorFeed" and id == "photo" \
@@ -1573,7 +1611,7 @@ func _finish_search(c: Node2D) -> void:
 			spawn_float(c.global_position + Vector2(0, -150), message, SovietUI.OCHRE)
 			if level_id == "eagle_beak_cliff":
 				_show_night_story_slides("crag_reveal")
-		if level_id == "manor":
+		if level_id == "manor" and not RaidBridge.sim.manor_choice_settled():
 			var manor_plan := "evidence"
 			if bool(camp_flags.get("manor_plan_trade", false)):
 				manor_plan = "trade"
@@ -1593,12 +1631,12 @@ func _finish_search(c: Node2D) -> void:
 				var done_note := "地下室的人已放出。现在可以撤离。" if manor_plan == "release" else "目标已完成。现在可以撤离。"
 				spawn_float(c.global_position + Vector2(0, -176), done_note, SovietUI.OCHRE)
 	if not names.is_empty():
-		spawn_float(c.global_position + Vector2(0, -90), "+ " + "、".join(names), Color("#fde68a"))
+		spawn_float(c.global_position + Vector2(0, -90), "+ " + "、".join(names), SovietUI.OCHRE)
 	if g != "" and item_name(g) in names:
 		var note := "拿到了 %s" % item_name(g)
 		if g == "dial":
 			note = "找到了妈妈的透析液"
-		spawn_float(c.global_position + Vector2(0, -122), note, Color("#7dd3fc"))
+		spawn_float(c.global_position + Vector2(0, -122), note, SovietUI.FROST)
 	sfx.play("beep")
 	search_target = null
 	search_prog = 0.0
@@ -1638,7 +1676,7 @@ func _collect_osk_corpse(body: Node2D) -> void:
 	var weapon_note := "缴获武器：%s" % Arsenal.name_zh(id)
 	if not acquired:
 		weapon_note += " · 弹匣与备弹已补充"
-	spawn_float(body.global_position + Vector2(0, -142), weapon_note, Color("#7dd3fc"))
+	spawn_float(body.global_position + Vector2(0, -142), weapon_note, SovietUI.FROST)
 	var count := 2 if mate_id == "zakhar" else 1
 	var got := _roll_items(OSK_SUPPLY_CATS, count)
 	_award_loot_items(got, body.global_position, "清杀队补给")
@@ -1665,7 +1703,7 @@ func _award_loot_items(got: Array[String], pos: Vector2, source: String) -> void
 		names.append(item_name(id))
 		ammo_from_item(id)
 	var note := "%s · +%s" % [source, "、".join(names)] if not names.is_empty() else "背包满了 · Bag full"
-	spawn_float(pos + Vector2(0, -104), note, Color("#fde68a"))
+	spawn_float(pos + Vector2(0, -104), note, SovietUI.OCHRE)
 
 func item_name(id: String) -> String:
 	var it: Dictionary = Data.ITEMS.get(id, {})
@@ -1690,7 +1728,7 @@ func _update_warmth(delta: float) -> void:
 		chill_step = step
 		sfx.play("chill", -8.0)
 		spawn_float(player.global_position + Vector2(0, -146),
-			"你在失温 —— 找火堆，或者回 602 室", Color("#bae6fd"))
+			"你在失温 —— 找火堆，或者回 602 室", SovietUI.FROST)
 	if warmth <= 0.0:
 		warmth = 0.0
 		_end("frozen")
@@ -1768,23 +1806,23 @@ func rabid_sees_player(r: Node2D) -> bool:
 		return false
 	return los_clear(r.global_position, p, 1 | (2 if player.crouching else 0))
 
-## 三色声纹：灰白=玩家 / 暗红=狂暴者 / 冷蓝=清杀队；琥珀=罐头。
+## 三色声纹：骨白=玩家 / 军旗红=狂暴者 / 霜蓝=清杀队；钠灯=罐头、黄铜=搜刮、旧纸=半人。
 ## 谁听得见：清杀兵听玩家与罐头；狂暴者听一切人造声音（含枪声），不理同类的低吼和半人的呻吟；
 ## 半人被罐头 / 搜刮声吸引，听见枪声就逃。
 ## P2.5：声纹同时是真声音 —— quiet=true 表示只画波纹（例：子弹落点的二次标记，别重复响一枪）。
 func emit_noise(pos: Vector2, radius_m: float, kind: String, quiet := false) -> void:
-	var col := Color("#cbd5e1")
+	var col := SovietUI.BONE
 	match kind:
 		"can":
-			col = Color("#fbbf24")
+			col = SovietUI.SIGNAL
 		"search":
-			col = Color("#e2c48a")
+			col = SovietUI.OCHRE
 		"rabid":
-			col = Color("#b91c1c")
+			col = SovietUI.BLOOD_LIT
 		"gun":
-			col = Color("#7dd3fc")
+			col = SovietUI.FROST
 		"half":
-			col = Color("#fcd9a0")
+			col = SovietUI.BONE_DIM
 	ripples.append({"pos": pos, "r": 0.0, "max": radius_m, "col": col, "life": 1.0, "kind": kind})
 	if not quiet:
 		_voice_noise(pos, radius_m, kind)
@@ -1878,7 +1916,7 @@ func damage_player(amount: float, _by: Node) -> void:
 	punch = 1.0
 	emit_noise(player.global_position, 6.0, "hit", downed_by_osk)
 	var injury := "枪击" if downed_by_osk else "被咬了"
-	spawn_float(player.global_position + Vector2(0, -120), "-%d %s！" % [int(amount), injury], Color("#f87171"))
+	spawn_float(player.global_position + Vector2(0, -120), "-%d %s！" % [int(amount), injury], SovietUI.BLOOD_HI)
 	if hp <= 0.0:
 		_check_downed()
 
@@ -1889,7 +1927,7 @@ func on_soldier_opened_fire(_by: Node) -> void:
 		return
 	kill_squad_engaged = true
 	show_osk_bark("execute")
-	spawn_float(player.global_position + Vector2(0, -148), "清杀队锁定了你！找掩体或还击。", Color("#fca5a5"))
+	spawn_float(player.global_position + Vector2(0, -148), "清杀队锁定了你！找掩体或还击。", SovietUI.BLOOD_HI)
 	add_shake(0.32)
 
 
@@ -2075,19 +2113,19 @@ func on_rabid_killed(r: Node2D, by: String) -> void:
 	sfx.play_at("bonejam", r.global_position, -6.0)      # 一百公斤的东西倒在雪里
 	if by == "player":
 		rabid_kills += 1
-		spawn_float(r.global_position + Vector2(0, -130), "亲手放倒 1 只狂暴者", Color("#fca5a5"))
+		spawn_float(r.global_position + Vector2(0, -130), "亲手放倒 1 只狂暴者", SovietUI.BLOOD_HI)
 	elif by == "companion":
 		companion_kills += 1
-		spawn_float(r.global_position + Vector2(0, -130), "伙伴协助放倒 1 只狂暴者", Color("#7dd3fc"))
+		spawn_float(r.global_position + Vector2(0, -130), "伙伴协助放倒 1 只狂暴者", SovietUI.FROST)
 	elif by != "":
 		borrowed += 1
-		spawn_float(r.global_position + Vector2(0, -130), "借刀杀人：清杀队替你清掉 1 只狂暴者", Color("#7dd3fc"))
+		spawn_float(r.global_position + Vector2(0, -130), "借刀杀人：清杀队替你清掉 1 只狂暴者", SovietUI.FROST)
 
 func raise_alarm(pos: Vector2, _by: Node) -> void:
 	sfx.play("radio", -4.0)
 	sfx.play_at("klaxon", pos, -6.0)
 	add_shake(0.3)
-	spawn_float(pos + Vector2(0, -120), "探照灯锁定！", Color("#f43f5e"))
+	spawn_float(pos + Vector2(0, -120), "探照灯锁定！", SovietUI.BLOOD_HI)
 	for s in soldiers:
 		if dist_m(s.global_position, pos) <= 30.0:
 			s.alert_to(pos)
@@ -2429,14 +2467,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				if state == "play":
 					open_pause()
 					get_viewport().set_input_as_handled()
-				elif state != "choice":
-					# 结束画面：战役回写结算，独立地图重开。
+				elif END_STATES.has(state):
+					# 只在真正结束后回写结算／重开；过场输入由过场接管。
 					if in_campaign:
 						_return_to_campaign(state)
 					else:
 						get_tree().reload_current_scene()
 			KEY_ENTER, KEY_KP_ENTER:
-				if state != "play":
+				if END_STATES.has(state):
 					if in_campaign:
 						_return_to_campaign(state)
 					else:
@@ -2463,7 +2501,7 @@ func _command_yelena_stop() -> void:
 		return
 	best.call("command_stop", YELENA_STOP_SECONDS)
 	_yelena_stop_cooldown = YELENA_STOP_COOLDOWN
-	spawn_float(best.global_position + Vector2(0, -122), "叶莲娜喝令：停步！", Color("#7dd3fc"))
+	spawn_float(best.global_position + Vector2(0, -122), "叶莲娜喝令：停步！", SovietUI.FROST)
 	sfx.play("radio", -10.0)
 
 
@@ -2620,24 +2658,24 @@ func _mod_installed(weapon_id: String, mod_id: String) -> bool:
 func _toggle_weapon_mod(mod_id: String) -> void:
 	if not _mod_compatible(mod_id, weapon):
 		spawn_float(player.global_position + Vector2(0, -125),
-			"這件改造不適用於" + Arsenal.name_zh(weapon), Color("#fbbf24"))
+			"這件改造不適用於" + Arsenal.name_zh(weapon), SovietUI.SIGNAL)
 		return
 	var installed: Array = weapon_mods.get(weapon, []).duplicate()
 	if installed.has(mod_id):
 		if pack.size() >= bag_max:
-			spawn_float(player.global_position + Vector2(0, -125), "背包已滿，無法拆下改造件", Color("#fbbf24"))
+			spawn_float(player.global_position + Vector2(0, -125), "背包已滿，無法拆下改造件", SovietUI.SIGNAL)
 			return
 		installed.erase(mod_id)
 		pack.append(mod_id)
-		spawn_float(player.global_position + Vector2(0, -125), "已拆下" + item_name(mod_id), Color("#7dd3fc"))
+		spawn_float(player.global_position + Vector2(0, -125), "已拆下" + item_name(mod_id), SovietUI.FROST)
 	else:
 		var slot := pack.find(mod_id)
 		if slot < 0:
-			spawn_float(player.global_position + Vector2(0, -125), "背包里没有" + item_name(mod_id), Color("#fbbf24"))
+			spawn_float(player.global_position + Vector2(0, -125), "背包里没有" + item_name(mod_id), SovietUI.SIGNAL)
 			return
 		_remove_pack_item(slot)
 		installed.append(mod_id)
-		spawn_float(player.global_position + Vector2(0, -125), "已装上" + item_name(mod_id), Color("#7dd3fc"))
+		spawn_float(player.global_position + Vector2(0, -125), "已装上" + item_name(mod_id), SovietUI.FROST)
 	if installed.is_empty():
 		weapon_mods.erase(weapon)
 	else:
@@ -3098,7 +3136,7 @@ func _update_execute(delta: float) -> void:
 	_damage_enemy(e, 1e9, "player", true)   # 一击毙命，走同一个死亡 / 战果回调
 	emit_noise(e.global_position, EXEC_NOISE, "step")   # 3m 噪声：有真实脚步声，也会惊动近处清杀兵
 	add_shake(0.18)
-	spawn_float(e.global_position + Vector2(0, -132), "背后处决", Color("#fca5a5"))
+	spawn_float(e.global_position + Vector2(0, -132), "背后处决", SovietUI.BLOOD_HI)
 
 
 func _cancel_execute() -> void:
@@ -3232,6 +3270,8 @@ func _update_fade() -> void:
 		var target := 0.55 if behind else 1.0
 		spr.modulate.a = move_toward(spr.modulate.a, target, get_process_delta_time() * 3.0)
 
+var _shadow_adapt := 0.0
+
 func _update_post() -> void:
 	var g := dawn_grade()
 	var mat := post.material as ShaderMaterial
@@ -3250,6 +3290,11 @@ func _update_post() -> void:
 		mat.set_shader_parameter("alarm", alarm)
 		mat.set_shader_parameter("dawn", g)
 		mat.set_shader_parameter("cam_offset", cam.get_screen_center_position())
+		var center: Vector2 = (player.get_global_transform_with_canvas().origin + Vector2(0,-33)) / get_viewport_rect().size
+		mat.set_shader_parameter("eye_uv", center)
+		var target := 1.0 if player.crouching and not player.flashlight_on else 0.0
+		_shadow_adapt = lerpf(_shadow_adapt,target,1.0-exp(-get_process_delta_time()*7.0))
+		mat.set_shader_parameter("eye_gain", _shadow_adapt)
 	# 炉口爆燃：补光灯顶上（火焰那两盏归 NightFlicker 管，别去抢）
 	if _flare_light != null and is_instance_valid(_flare_light):
 		_flare_light.energy = 3.4 * beat_flare
@@ -3341,12 +3386,26 @@ func _init_beats() -> void:
 	forklift_used = false
 	door_wedged = false
 	objective_px = _find_objective_point()
+	for m in beats.get("mechanisms",[]):
+		var prop := get_node_or_null(String(m.get("node",""))) as Node2D
+		if prop != null and not prop.has_node("ServiceSill"):
+			var plate := preload("res://scripts/night/NightServiceSill.gd").new()
+			plate.configure(self,prop,String(m.get("kind","")))
 	_gather_furnace_lights()
 
 
 ## 关键物资在哪：优先找「必出 prize」的容器，找不到就退回撤离点（HUD 不会指错方向）。
+func _tracking_signal() -> bool:
+	return level_id == "market" and _campaign_attempt() != null and _campaign_flag("broadcast_signal") \
+		and not bool(RaidBridge.sim.story_done.get("broadcast", false)) and not _campaign_flag("manor_tip")
+
+
 func _find_objective_point() -> Vector2:
-	if in_campaign and level_id == "manor" and RaidBridge.sim != null and not RaidBridge.sim.flags.get("truth", false):
+	if _tracking_signal():
+		for landmark in landmarks:
+			if landmark.get("story_trigger", "") == "broadcast":
+				return _m_px(landmark["pos"])
+	if in_campaign and level_id == "manor" and RaidBridge.sim != null and not RaidBridge.sim.manor_choice_settled():
 		if bool(RaidBridge.sim.flags.get("manor_plan_trade", false)):
 			return interact_point($World/Props/BatchPallet)
 		if bool(RaidBridge.sim.flags.get("manor_plan_release", false)):
@@ -3456,7 +3515,7 @@ func _update_landmarks() -> void:
 						continue
 					campaign_sim.raid.market_signal_found = true
 					spawn_float(player.global_position + Vector2(0, -190),
-						"频率确认：撤离后前往信号室", SovietUI.OCHRE)
+						"已确认 4.17 MHz · 撤离后听取线索", SovietUI.OCHRE)
 
 
 # ---------------------------------------------------------------------------
@@ -3572,7 +3631,7 @@ func _tick_hump(ev: Dictionary, k: float, delta: float) -> void:
 		punch = 1.0
 		emit_noise(player.global_position, 12.0, "can")
 		spawn_float(player.global_position + Vector2(0, -140), "被溜放的车皮刮倒了 —— 整个货场都听见了",
-			Color("#f87171"))
+			SovietUI.BLOOD_HI)
 		if hp <= 0.0:
 			_check_downed()
 
@@ -3597,7 +3656,7 @@ func _tick_flare(ev: Dictionary, k: float) -> void:
 		return
 	beat_shoved = true
 	spawn_float(player.global_position + Vector2(0, -140), "炉口爆燃 —— 你的影子被钉在雪地上",
-		Color("#fca5a5"))
+		SovietUI.BLOOD_HI)
 	# 附近的清杀队会顺着这片亮压过来；狂暴者也会被惊动
 	for s in soldiers:
 		if dist_m(s.global_position, player.global_position) <= 34.0:
@@ -3778,8 +3837,8 @@ func _build_hud() -> void:
 	var action_holder := CenterContainer.new()
 	action_holder.name = "ActionHint"
 	action_holder.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	action_holder.offset_top = -78
-	action_holder.offset_bottom = -26
+	action_holder.offset_top = -88
+	action_holder.offset_bottom = -22
 	action_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_root.add_child(action_holder)
 	var bar := PanelContainer.new()
@@ -3788,10 +3847,26 @@ func _build_hud() -> void:
 		SovietUI.plate(Color(0.035, 0.04, 0.042, 0.94), SovietUI.STEEL, 1, 12))
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	action_holder.add_child(bar)
-	_lbl_hint = _label("", 16, SovietUI.BONE)
-	_lbl_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_action_panel = bar
+	var actions := VBoxContainer.new()
+	actions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	actions.add_theme_constant_override("separation", 5)
+	bar.add_child(actions)
+	_lbl_hint = _label("", 17, SovietUI.BONE)
+	_lbl_hint.custom_minimum_size.x = 540
 	_lbl_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	bar.add_child(_lbl_hint)
+	actions.add_child(_lbl_hint)
+	_action_progress = ProgressBar.new()
+	_action_progress.name = "HoldProgress"
+	_action_progress.custom_minimum_size.y = 5
+	_action_progress.max_value = 1.0
+	_action_progress.step = 0.0
+	_action_progress.show_percentage = false
+	_action_progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_action_progress.add_theme_stylebox_override("background", SovietUI.plate(SovietUI.IRON, SovietUI.STEEL, 1, 0))
+	_action_progress.add_theme_stylebox_override("fill", SovietUI.plate(SovietUI.FROST, SovietUI.FROST, 0, 0))
+	_action_progress.hide()
+	actions.add_child(_action_progress)
 
 	# ---- 清杀队短对白：右下角头像，不暂停战斗、不挡住底部操作提示 ----
 	_osk_bark_panel = PanelContainer.new()
@@ -3836,20 +3911,20 @@ func _build_hud() -> void:
 	_brief_card = PanelContainer.new()
 	_brief_card.name = "Brief"
 	_brief_card.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_brief_card.offset_left = -360
-	_brief_card.offset_right = 360
+	# 卡片宽度按原设计（720 px × 0.78）直接算成像素，不再缩放整个 Control：
+	# 缩放 Control 会让整块文字走双线性采样，字边缘发虚；改成字号与边距按比例缩小，文字按整数像素栅格化。
+	_brief_card.offset_left = -281
+	_brief_card.offset_right = 281
 	# 顶部正中：落在左右两块 HUD 面板之间，不压在游戏画面中央
 	_brief_card.offset_top = 24
 	_brief_card.offset_bottom = 24
 	_brief_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_brief_card.grow_vertical = Control.GROW_DIRECTION_END
 	_brief_card.add_theme_stylebox_override("panel",
-		SovietUI.plate(Color(0.04, 0.042, 0.045, 0.96), beats.get("accent", SovietUI.BLOOD), 2, 20))
+		SovietUI.plate(Color(0.04, 0.042, 0.045, 0.96), beats.get("accent", SovietUI.BLOOD), 2, 16))
 	_brief_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_brief_card.scale = Vector2(0.78, 0.78)
-	_brief_card.pivot_offset = Vector2(360, 0)
 	hud_root.add_child(_brief_card)
-	_brief_lbl = _label("", 16, SovietUI.BONE)   # 卡片整体缩到 0.78，16 px 实际约 12.5 px
+	_brief_lbl = _label("", 12, SovietUI.BONE)   # 原 16 px × 0.78 ≈ 12.5 px，取整到 12 px 按字号缩放
 	_brief_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_brief_card.add_child(_brief_lbl)
 
@@ -4054,7 +4129,7 @@ func _meter_row(parent: Node, zh: String, col: Color) -> Array:
 	var m = SovietStarMeter.new()
 	m.name = "StarMeter_" + zh
 	m.fill = col
-	m.fill_low = SovietUI.FROST if zh == "体温" else Color("e04432")
+	m.fill_low = SovietUI.FROST if zh == "体温" else SovietUI.BLOOD_HI
 	m.track = SovietUI.INK
 	m.edge = SovietUI.OCHRE_DIM if zh == "体温" else SovietUI.STEEL_LIT
 	m.custom_minimum_size = Vector2(98, 70)
@@ -4186,7 +4261,8 @@ func _refresh_hud() -> void:
 	# --- 姿态 / 读数一行 ---
 	var stance := "蹲伏" if player.crouching else ("冲刺" if player.sprinting else "步行")
 	var light := "手电开" if player.flashlight_on else "手电关"
-	var lit := "暴露" if player.flashlight_on or is_lit(player.global_position) else "暗处"
+	exposure_label = "手电亮" if player.flashlight_on else ("灯下" if is_lit(player.global_position) else "暗处")
+	var lit := "暴露" if exposure_label != "暗处" else "暗处"
 	_lbl_status.text = "%s  ·  %s  ·  %s  ·  罐头 %d\n借刀 %d  ·  良知 %+d  ·  卌 %s" % [
 		stance, light, lit, cans, borrowed, int(conscience), SovietUI.tally_glyphs(tally)]
 
@@ -4251,7 +4327,21 @@ func _refresh_hud() -> void:
 				_lbl_target.text = "正在传输 · %d%%" % int(search_prog * 100)
 		_lbl_bearing.text = "" if attempt.story_objective_reached else "目标方位  " + SovietUI.bearing_line(to_m(objective_px - player.global_position))
 		_hud_color(_lbl_bearing, SovietUI.OCHRE)
-	elif attempt != null and level_id == "manor" and not RaidBridge.sim.flags.get("truth", false):
+	elif _tracking_signal():
+		mission_marker = null if attempt.market_signal_found else objective_px
+		mission_marker_title = "4.17 MHz · 旧信号检修室"
+		_lbl_target.text = "已确认 4.17 MHz。撤回后听叶莲娜的线索。" if attempt.market_signal_found else "到旧信号检修室确认 4.17 MHz。6.66 MHz 是假药摊。"
+		_lbl_bearing.text = "" if attempt.market_signal_found else "检修室  " + SovietUI.bearing_line(to_m(objective_px - player.global_position))
+		_hud_color(_lbl_bearing, SovietUI.OCHRE)
+	elif attempt != null and level_id == "market" and mission_retry:
+		mission_marker = null
+		_lbl_target.text = "黑市的物资已经耗尽。沿标记撤离，确认栖身处。"
+		_lbl_bearing.text = ""
+	elif attempt != null and level_id == "manor" and RaidBridge.sim.manor_choice_settled():
+		mission_marker = null
+		_lbl_target.text = "庄园抉择已结算。可以搜集余下物资，或沿标记撤离。"
+		_lbl_bearing.text = ""
+	elif attempt != null and level_id == "manor":
 		mission_marker = objective_px
 		var manor_plan := "evidence"
 		if bool(RaidBridge.sim.flags.get("manor_plan_trade", false)):
@@ -4366,11 +4456,13 @@ func _refresh_hud() -> void:
 			if in_campaign and RaidBridge.sim != null and RaidBridge.sim.lang == "en"
 			else "Enter 展开清单    ↑↓ 挑选后按 Enter 确定    1 换取    Esc 合盖")
 	elif extract_prog > 0.0 and state == "play":
-		_lbl_hint.text = "持续按住 E · 撤离中 %d%%" % floori(extract_prog * 100.0)
+		_lbl_hint.text = "持续按住 E · 撤离中 %d%%" % mini(99, roundi(extract_prog * 100.0))
 	elif search_prog > 0.0 and state == "play":
 		_lbl_hint.text = "持续按住 E · %s %d%%" % [
 			"传输中" if level_id == "broadcast_tower_302" and search_target != null and search_target.name == &"RadioDesk" else "搜刮中",
 			floori(search_prog * 100.0)]
+	elif prioritizes_extraction():
+		_lbl_hint.text = "长按 E 撤离"
 	elif near_half != null:
 		_lbl_hint.text = "E · 半人 %s 在发烧 —— 喂药 / 绕开 / 灭口" % near_half.tag
 	elif not mech.is_empty():
@@ -4388,10 +4480,14 @@ func _refresh_hud() -> void:
 	elif dawn_t > 0.0:
 		_lbl_hint.text = "天快亮了 · 沿右上的蓝色方位前往撤离点"
 	else:
-		_lbl_hint.text = "Ctrl 蹲行    F 手电    E 互动    左键 攻击    R 装填    1–4 换武器    T 改造    Esc 暂停"
-	if state == "play" and mate_id == "yelena":
-		_lbl_hint.text += "　·　C 命令 OSK 停步 8 秒（冷却 %.0f 秒）" % ceilf(_yelena_stop_cooldown)
-	elif state == "play" and mate_id == "zakhar":
+		_lbl_hint.text = "WASD 移动   Ctrl 蹲行   F 手电   E 互动   Esc 暂停"
+		if cur_is_gun():
+			_lbl_hint.text += "   R 装填"
+	var hold_progress := maxf(extract_prog, search_prog)
+	var show_side_action := state == "play" and hold_progress <= 0.0 and not near_exit
+	if show_side_action and mate_id == "yelena":
+		_lbl_hint.text += "\nC 命令清杀兵停步" if _yelena_stop_cooldown <= 0.0 else "　·　C 冷却 %.0fs" % ceilf(_yelena_stop_cooldown)
+	elif show_side_action and mate_id == "zakhar":
 		var near_trader := nearest_market()
 		var near_body := nearest_corpse()
 		var zakhar_hint := "V 抢劫商人/半人"
@@ -4404,6 +4500,11 @@ func _refresh_hud() -> void:
 		elif near_body != null:
 			zakhar_hint = "尸体搜刮额外 +1"
 		_lbl_hint.text += "　·　" + zakhar_hint
+	_action_panel.visible = state == "play" or (state == "interaction" and interaction_kind == "sealed_meds")
+	_action_progress.visible = state == "play" and hold_progress > 0.0
+	_action_progress.value = clampf(hold_progress, 0.0, 1.0)
+	var hint_color := SovietUI.FROST if prioritizes_extraction() else SovietUI.BONE
+	_hud_color(_lbl_hint, hint_color)
 
 	# --- 屏幕边框：警报时边缘渗红 ---
 	if _chrome != null:
@@ -4421,13 +4522,13 @@ func _refresh_hud() -> void:
 			var downed_text := "被狂暴者扑倒了\n高烧的身体烫得像炉子。" \
 				if not downed_by_osk else "被清杀队枪击倒下\n枪声在雪地里远远传开。"
 			_lbl_center.text = "%s\n\n%s" % [downed_text, again_hint]
-			_hud_color(_lbl_center, Color("#fca5a5"))
+			_hud_color(_lbl_center, SovietUI.BLOOD_HI)
 		"frozen":
 			_lbl_center.text = "体温耗尽，倒在了雪里\n\n%s" % again_hint
-			_hud_color(_lbl_center, Color("#bae6fd"))
+			_hud_color(_lbl_center, SovietUI.FROST)
 		"dawn":
 			_lbl_center.text = "天亮了\n你连滚带爬回到撤离点——只带得回一半。\n\n%s" % again_hint
-			_hud_color(_lbl_center, Color("#bae6fd"))
+			_hud_color(_lbl_center, SovietUI.FROST)
 		"abort":
 			_lbl_center.text = "你放弃了这次夜潜\n背包里的东西全留在了雪里。\n\n%s" % again_hint
 			_hud_color(_lbl_center, SovietUI.SIGNAL)
@@ -4447,12 +4548,12 @@ func _refresh_hud() -> void:
 			_lbl_center.text = "撤离成功 · %d 件物资\n%s\n%s\n%s\n%s\n\n%s" % [
 				pack.size(), "、".join(names2), line, moral, lmk_line,
 				"F5 / Enter / Esc 再来一夜" if not in_campaign else "Enter 回 602 室 · 结算"]
-			_hud_color(_lbl_center, Color("#bbf7d0"))
+			_hud_color(_lbl_center, SovietUI.FROST)
 	if _btn_end_return != null:
-		_btn_end_return.visible = in_campaign and state not in ["play", "choice", "modding", "interaction"]
+		_btn_end_return.visible = in_campaign and END_STATES.has(state)
 		_btn_end_return.text = "回到 602 室" if in_campaign else ""
 
 
 func _on_end_return_pressed() -> void:
-	if in_campaign and state not in ["play", "choice", "modding", "interaction"]:
+	if in_campaign and END_STATES.has(state):
 		_return_to_campaign(state)

@@ -12,6 +12,7 @@ const SQ := 0.62
 const SIGHT := 7.0
 const LUNGE_RANGE := 1.15
 const WINDUP := 0.45
+const CharAnim := preload("res://scripts/night/CharAnim.gd")
 
 @export var brute := false
 @export var home_radius := 2.5
@@ -35,6 +36,7 @@ var _growl := 0.0
 var _lunge_dir := Vector2.ZERO
 var _anim := 0.0
 var _rng := RandomNumberGenerator.new()
+var anim = null                 # 程序化动画层（CharAnim.gd）
 
 @onready var sprite: Sprite2D = $Sprite
 
@@ -46,7 +48,16 @@ func _ready() -> void:
 	_growl = 1.0 + _rng.randf() * 3.0
 	if brute:
 		sprite.scale = Vector2(1.14, 1.14)
-		sprite.self_modulate = Color(0.82, 0.8, 0.8)
+	# 必须在壮硕变体的缩放设好之后再挂：base_scale 要读到 1.14
+	anim = CharAnim.new(sprite, _rng.randf())
+	anim.flash_gain = 0.45          # NightExplore 已经给过一层命中闪白
+	if brute:
+		anim.set_tint(Color(0.82, 0.8, 0.8))
+
+
+func _process(delta: float) -> void:
+	if anim != null:
+		anim.update(delta)
 
 func _physics_process(delta: float) -> void:
 	if state == "dead":
@@ -141,6 +152,8 @@ func hit(dmg: float, by: String) -> void:
 		die(by)
 	else:
 		state = "chase"
+		if anim != null:
+			anim.hurt(-Vector2(cos(facing), sin(facing) * SQ))
 
 func die(by: String) -> void:
 	state = "dead"
@@ -150,7 +163,14 @@ func die(by: String) -> void:
 	collision_layer = 0
 	collision_mask = 0
 	sprite.frame = sprite.frame - sprite.frame % 12 + 11   # 11 = 倒地尸体
-	sprite.self_modulate = Color(0.75, 0.75, 0.78)
+	if anim != null:
+		anim.set_tint(Color(0.75, 0.75, 0.78))
+		anim.moving = false
+		anim.tremble = 0.0
+		anim.pose_squash = 0.0
+		anim.fall(-signf(cos(facing)))
+	else:
+		sprite.self_modulate = Color(0.75, 0.75, 0.78)
 	ctl.on_rabid_killed(self, by)
 
 func is_alive() -> bool:
@@ -184,28 +204,25 @@ static func _m2px(v: Vector2) -> Vector2:
 	return Vector2(v.x * PPM, v.y * PPM * SQ)
 
 func _animate(delta: float, moving: bool) -> void:
-	var deg := rad_to_deg(wrapf(facing, -PI, PI))
-	var row := 0
-	sprite.flip_h = false
-	if absf(deg) <= 50.0:
-		row = 1
-	elif absf(deg) >= 130.0:
-		row = 1
-		sprite.flip_h = true
-	elif deg > 0.0:
-		row = 0
-	else:
-		row = 2
-	# 12 列：0 待机 / 1-8 行走 / 9 蓄力·警嗜 / 10 前扑 / 11 倒地
-	var col := 0
+	if anim == null:
+		return
+	var active := moving and state not in ["windup", "lunge"]
+	var col: int = anim.locomotion(delta, velocity, facing, active, false, 1.93)
 	if state == "windup":
 		col = 9
 	elif state == "lunge":
 		col = 10
-	elif moving:
-		_anim += delta * (1.6 if state == "chase" else 0.8)
-		col = 1 + int(_anim * 7.0) % 8
-	else:
+	elif not moving:
 		_anim += delta
 		col = 9 if fmod(_anim, 2.4) < 0.25 else 0
-	sprite.frame = row * 12 + col
+	sprite.frame = anim.stride.row * 12 + col
+	# 蓄力：整个身子压下去、绷着发抖；前扑：拉长着飞出去
+	if state == "windup":
+		anim.pose_squash = -0.07
+		anim.tremble = 0.9
+	elif state == "lunge":
+		anim.pose_squash = 0.06
+		anim.tremble = 0.0
+	else:
+		anim.pose_squash = 0.0
+		anim.tremble = 0.0
