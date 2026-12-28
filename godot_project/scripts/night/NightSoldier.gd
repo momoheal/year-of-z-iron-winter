@@ -46,9 +46,16 @@ var _wp := 0
 var _dir := 1
 var _timer := 0.0
 var _look_base := 0.0
+var _look_t := 0.0
 var _moving := false
 var _command_stop_t := 0.0
 var anim = null                    # 程序化动画层（CharAnim.gd）
+var _prev_pos := Vector2.ZERO
+var _cur_pos := Vector2.ZERO
+var _prev_facing := 0.0
+var _cur_facing := 0.0
+var _sprite_base := Vector2.ZERO
+var _visual_base: Array = []
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var flash_pivot: Node2D = $Flashlight/Pivot
@@ -56,6 +63,10 @@ var anim = null                    # 程序化动画层（CharAnim.gd）
 
 func _ready() -> void:
 	_configure_flashlight_occlusion()
+	for c in get_children():
+		if c is Node2D and not (c is CollisionShape2D or c is CollisionPolygon2D):
+			_visual_base.append([c, (c as Node2D).position])
+	_sprite_base = sprite.position
 	anim = CharAnim.new(sprite, 0.37)
 	# NightExplore 的 _damage_enemy 已经给了一次命中闪白；这里只叠一层轻的，别把画面闪爆
 	anim.flash_gain = 0.45
@@ -64,10 +75,33 @@ func _ready() -> void:
 		_wp = mini(1, route.size() - 1)
 		var d := route[_wp] - route[0]
 		facing = atan2(d.y / SQ, d.x)
+	snap_visual()
+
+
+func snap_visual() -> void:
+	_prev_pos = global_position
+	_cur_pos = global_position
+	_prev_facing = facing
+	_cur_facing = facing
+
+
+func visual_position() -> Vector2:
+	if global_position != _cur_pos:
+		return global_position
+	return _prev_pos.lerp(_cur_pos, clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0))
 
 
 func _process(delta: float) -> void:
+	var frac := clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0)
+	var off := visual_position() - global_position
+	for pair in _visual_base:
+		var n = pair[0]
+		if is_instance_valid(n):
+			n.position = pair[1] + off
+	if is_instance_valid(flash_pivot):
+		flash_pivot.rotation = lerp_angle(_prev_facing, _cur_facing, frac) if not dead else facing
 	if anim != null:
+		anim.base_pos = _sprite_base + off
 		anim.update(delta)
 
 
@@ -78,13 +112,19 @@ func _configure_flashlight_occlusion() -> void:
 func _physics_process(delta: float) -> void:
 	if ctl == null:
 		return
+	_prev_pos = global_position
+	_prev_facing = facing
 	if dead:
 		velocity = Vector2.ZERO
+		_cur_pos = global_position
+		_cur_facing = facing
 		sprite.modulate.a = maxf(0.42, sprite.modulate.a - delta * 0.22)
 		return
 	if ctl.state != "play":
 		velocity = Vector2.ZERO
 		_moving = false
+		_cur_pos = global_position
+		_cur_facing = facing
 		_animate(delta, 1.0)
 		return
 	_perceive(delta)
@@ -94,12 +134,16 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		_moving = false
 		flash_pivot.rotation = facing
+		_cur_pos = global_position
+		_cur_facing = facing
 		_animate(delta, 1.0)
 		return
 	if _engage_rabids(delta):
 		velocity = Vector2.ZERO
 		_moving = false
 		flash_pivot.rotation = facing
+		_cur_pos = global_position
+		_cur_facing = facing
 		_animate(delta, 1.0)
 		return
 	var spd := 0.0
@@ -110,7 +154,8 @@ func _physics_process(delta: float) -> void:
 				_arrive_waypoint()
 		"pause":
 			_timer -= delta
-			facing = wrapf(_look_base + sin(_timer * 1.7) * 0.9, -PI, PI)
+			_look_t += delta
+			facing = wrapf(_look_base + sin(_look_t * 1.7) * 0.9, -PI, PI)
 			if _timer <= 0.0:
 				_next_waypoint()
 				state = "patrol"
@@ -120,9 +165,11 @@ func _physics_process(delta: float) -> void:
 				state = "search"
 				_timer = 3.5
 				_look_base = facing
+				_look_t = 0.0
 		"search":
 			_timer -= delta
-			facing = wrapf(_look_base + sin(_timer * 2.3) * 1.3, -PI, PI)
+			_look_t += delta
+			facing = wrapf(_look_base + sin(_look_t * 2.3) * 1.3, -PI, PI)
 			if _timer <= 0.0:
 				_resume_route()
 		"alert":
@@ -131,6 +178,8 @@ func _physics_process(delta: float) -> void:
 	if state in ["pause", "search"] or (state == "alert" and velocity.length() < 1.0):
 		velocity = Vector2.ZERO
 	_moving = velocity.length() > 4.0
+	_cur_pos = global_position
+	_cur_facing = facing
 	flash_pivot.rotation = facing
 	_animate(delta, maxf(spd, 0.1) / SPEED_PATROL)
 	if ctl != null and ctl.has_method("ai_step"):
@@ -171,6 +220,7 @@ func _perceive(delta: float) -> void:
 				state = "search"
 				_timer = 4.0
 				_look_base = facing
+				_look_t = 0.0
 				suspicion = 0.6
 
 ## 光锥里的狂暴者 / 半人：返回 true 表示本帧在瞄准 / 射击（停止移动）。
@@ -259,7 +309,8 @@ func _move_to(p: Vector2, spd_m: float, arrive_px: float = 6.0) -> bool:
 			(p.y - global_position.y) / (PPM * SQ))
 		if to_target.length_squared() > 0.0001:
 			face_dir = to_target.normalized()
-	facing = lerp_angle(facing, atan2(face_dir.y, face_dir.x), 0.18)
+	var turn_k := clampf(1.0 - exp(-10.0 * get_physics_process_delta_time()), 0.0, 1.0)
+	facing = lerp_angle(facing, atan2(face_dir.y, face_dir.x), turn_k)
 	return false
 
 
@@ -298,6 +349,7 @@ func _arrive_waypoint() -> void:
 		state = "pause"
 		_timer = pause_time
 		_look_base = facing
+		_look_t = 0.0
 	else:
 		_next_waypoint()
 

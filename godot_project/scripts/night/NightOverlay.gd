@@ -25,6 +25,14 @@ const DEBUG_PPM := 64.0
 
 @onready var ctl = owner
 
+
+func _is_en() -> bool:
+	return ctl != null and ctl.has_method("_is_en") and bool(ctl._is_en())
+
+
+func _tr(zh: String, en: String) -> String:
+	return en if _is_en() else zh
+
 func _draw() -> void:
 	if ctl == null or ctl.player == null:
 		return
@@ -88,7 +96,7 @@ func _draw() -> void:
 			Color(MiniMap.EXIT_COLOR, 0.26 + 0.18 * pulse), 1.6, "dashed")
 		_ellipse(ex, reach_px, ry, ec, 2.2)
 		_exit_paint(ex, ec)
-		_exit_badge(ex + Vector2(0, -86), "■ 撤离点", MiniMap.EXIT_COLOR)
+		_exit_badge(ex + Vector2(0, -86), _tr("■ 撤离点", "■ Extraction"), MiniMap.EXIT_COLOR)
 		if ctl.extract_prog > 0.0:
 			_ellipse(ex, reach_px, ry, Color(SovietUI.TITLE, 0.95), 4.5, ctl.extract_prog)
 	# 与任务卡、小地图共用当前目标，走近才在场景中标记。
@@ -123,7 +131,7 @@ func _draw() -> void:
 			draw_circle(marker, 2.4, Color(SovietUI.TITLE, alpha))
 	# 与底部 HUD 和 E 的交互优先级一致，避免撤离时仍提示搜刮。
 	if ctl.state == "play" and ctl.prioritizes_extraction():
-		_text(ex + Vector2(0, -114), "长按 E 撤离", MiniMap.EXIT_COLOR, 15)
+		_text(ex + Vector2(0, -114), _tr("长按 E 撤离", "Hold E to extract"), MiniMap.EXIT_COLOR, 15)
 	elif ctl.state == "play":
 		var c2: Node2D = ctl.nearest_container()
 		var hf = ctl.nearest_half()
@@ -131,18 +139,21 @@ func _draw() -> void:
 		var drop: Node2D = ctl.nearest_loot_pickup()
 		if hf != null:
 			_ellipse(hf.global_position, 34.0, 34.0 * SQ, Color(SovietUI.SIGNAL, 0.6), 1.5)
-			_text(p + Vector2(0, -132), "按 E · 他在发烧（半人 %s）" % hf.tag, SovietUI.SIGNAL, 15)
+			_text(p + Vector2(0, -132), _tr("按 E · 他在发烧（半人 %s）", "Press E · Feverish (Half-human %s)") % hf.tag, SovietUI.SIGNAL, 15)
 		elif not mech.is_empty():
 			var mnode: Node2D = mech["node2d"]
-			_interaction_badge(mnode.global_position + Vector2(0, -89), String(mech.get("label", "操作")))
+			_interaction_badge(mnode.global_position + Vector2(0, -89), String(mech.get("label", _tr("操作", "Use"))))
 		elif drop != null:
 			_ellipse(drop.global_position, 30.0, 30.0 * SQ, Color(SovietUI.OCHRE, 0.62), 2.0)
-			_text(p + Vector2(0, -132), "按 E · 拾取 " + String(drop.get_meta("label_zh", "物资")), Color(SovietUI.OCHRE, 0.95), 15)
+			var drop_id := String(drop.get_meta("loot_id", ""))
+			var drop_lbl := String(ctl.item_name(drop_id)) if (_is_en() and String(drop.get_meta("loot_kind", "")) == "item" and drop_id != "") \
+				else String(drop.get_meta("label_zh", _tr("物资", "Supplies")))
+			_text(p + Vector2(0, -132), _tr("按 E · 拾取 ", "Press E · Pick up ") + drop_lbl, Color(SovietUI.OCHRE, 0.95), 15)
 		elif c2 != null:
 			var ip: Vector2 = ctl.interact_point(c2)
 			_ellipse(ip, 34.0, 34.0 * SQ, Color(SovietUI.OCHRE, 0.5), 1.5)
 			var nm := _cont_name(c2)
-			_interaction_badge(p+Vector2(0,-137), "长按搜刮 · " + nm)
+			_interaction_badge(p+Vector2(0,-137), _tr("长按搜刮 · ", "Hold E · Search ") + nm)
 			if ctl.search_prog > 0.0:
 				_arc(p + Vector2(0, -50), 34.0, ctl.search_prog, Color(SovietUI.OCHRE, 0.95), 4.0)
 	# 清杀兵头顶读数
@@ -158,9 +169,9 @@ func _draw() -> void:
 			_arc(sp + Vector2(0, -8), 18.0, su, Color(SovietUI.SIGNAL, 0.85), 3.0)
 		if s.aim_target != null:
 			if s.aim_target in ctl.halfs:
-				_text(sp + Vector2(0, -26), "瞄准 —— 那是半人！", SovietUI.BLOOD_HI, 15)
+				_text(sp + Vector2(0, -26), _tr("瞄准 —— 那是半人！", "Aiming — half-human!"), SovietUI.BLOOD_HI, 15)
 			else:
-				_text(sp + Vector2(0, -26), "瞄准", Color(SovietUI.FROST, 0.9), 14)
+				_text(sp + Vector2(0, -26), _tr("瞄准", "Aiming"), Color(SovietUI.FROST, 0.9), 14)
 	# 狂暴者读数：追击 ! / 起跳预警红圈（0.45s）/ 循声 ?
 	for r in ctl.rabids:
 		if not r.is_alive():
@@ -182,12 +193,12 @@ func _draw() -> void:
 		var d: float = ctl.dist_m(p, hp)
 		if h.state == "saved":
 			if d <= 4.0:
-				_text(hp + Vector2(0, -70), "退烧了 · 睡着", Color(SovietUI.FROST, 0.8), 13)
+				_text(hp + Vector2(0, -70), _tr("退烧了 · 睡着", "Fever broke · asleep"), Color(SovietUI.FROST, 0.8), 13)
 			continue
 		var top := -84.0 if h.state == "huddle" else -118.0      # 蜷坐时矮一截
 		if d <= 7.0 and h != ctl.nearest_half():                  # 可交互时由「按 E」提示代替
 			var a := clampf((7.0 - d) / 2.0, 0.0, 1.0)
-			_text(hp + Vector2(0, top), "半人 %s" % h.tag, Color(SovietUI.OCHRE, 0.9 * a), 15)
+			_text(hp + Vector2(0, top), _tr("半人 %s", "Half-human %s") % h.tag, Color(SovietUI.OCHRE, 0.9 * a), 15)
 		if h.state == "flinch":
 			_text(hp + Vector2(0, top - 20.0), "!", Color(SovietUI.SIGNAL, 0.9), 22)
 		elif h.state == "drift":
@@ -217,27 +228,106 @@ func _draw() -> void:
 				var a0: float = ctl.player.facing - 0.85 + (1.0 - sway) * 1.7
 				draw_arc(p + Vector2(0, -28), 62.0, a0 - 0.35, a0 + 0.35, 12,
 					Color(SovietUI.BONE, 0.55 * sway), 5.0, true)
-	# 浮字（上下均避让 HUD：顶部躲开档案/任务卡，底部躲开操作提示栏与金属边框）
-	var min_y := -INF
-	var max_y := INF
-	if ctl.cam != null:
-		var zy: float = maxf(0.01, float(ctl.cam.zoom.y))
-		var half_h: float = get_viewport_rect().size.y * 0.5 / zy
-		var cy: float = float(ctl.cam.get_screen_center_position().y)
-		min_y = cy - half_h + FLOAT_TOP_PX / zy
-		max_y = cy + half_h - FLOAT_BOTTOM_PX / zy
+	# 浮字（避让四周 HUD 面板，并防止同时冒出的多条浮字互相叠盖）
+	var obstacles: Array[Rect2] = _hud_obstacles()
+	var placed_rects: Array[Rect2] = []
 	for f in ctl.floats:
 		var fc: Color = f["col"]
 		fc.a = clampf(float(f["life"]), 0.0, 1.0)
 		var rows := String(f["txt"]).split("\n")
-		var fp: Vector2 = f["pos"]
-		var block_h := 22.0 * float(maxi(0, rows.size() - 1))
-		fp.y = clampf(fp.y, min_y, max_y - block_h)
+		var max_w := 0.0
+		for row in rows:
+			max_w = maxf(max_w, ctl.font.get_string_size(row, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x)
+		var block_h := 22.0 * float(maxi(0, rows.size() - 1)) + 24.0
+		var fp: Vector2 = _place_float_world(Vector2(f["pos"]), Vector2(max_w, block_h), obstacles, placed_rects)
 		for ri in rows.size():
 			_text(fp + Vector2(0, 22.0 * ri), rows[ri], fc, 17)
 	# F3 调试层最后画，叠在正常读数之上；开关关闭时整段不执行，画面与原来一致。
 	if bool(ctl.get("debug_draw")):
 		_draw_debug(p)
+
+
+func _hud_obstacles() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if ctl == null:
+		return rects
+	var hud_root := ctl.get_node_or_null("HUD/Root") as Control
+	if hud_root == null:
+		return rects
+	for path in ["Dossier", "Navigation", "Brief", "ActionHint/Teletype", "RelicTalk", "OSKBark"]:
+		var node := hud_root.get_node_or_null(path) as Control
+		if node == null or not node.is_visible_in_tree():
+			continue
+		if path == "Brief" and node.modulate.a <= 0.08:
+			continue
+		var r: Rect2 = node.get_global_rect()
+		if r.size.x > 4.0 and r.size.y > 4.0:
+			rects.append(r.grow(14.0))
+	return rects
+
+
+func _place_float_world(wp: Vector2, text_size_world: Vector2, obstacles: Array[Rect2], placed: Array[Rect2]) -> Vector2:
+	if ctl.cam == null:
+		return wp
+	var vp_size: Vector2 = get_viewport_rect().size
+	var cam_center: Vector2 = ctl.cam.get_screen_center_position()
+	var cam_zoom: Vector2 = ctl.cam.zoom
+	var zx: float = maxf(0.01, float(cam_zoom.x))
+	var zy: float = maxf(0.01, float(cam_zoom.y))
+	var sp := Vector2((wp.x - cam_center.x) * zx + vp_size.x * 0.5, (wp.y - cam_center.y) * zy + vp_size.y * 0.5)
+	var w_px: float = maxf(48.0, text_size_world.x * zx)
+	var h_px: float = maxf(24.0, text_size_world.y * zy)
+	var half_w: float = w_px * 0.5
+	var top_ascent: float = 18.0 * zy
+	sp.x = clampf(sp.x, half_w + 26.0, maxf(half_w + 26.0, vp_size.x - half_w - 26.0))
+	sp.y = clampf(sp.y, top_ascent + 26.0, maxf(top_ascent + 26.0, vp_size.y - FLOAT_BOTTOM_PX - (h_px - top_ascent)))
+	# 先避开屏幕四周可见的 HUD 面板（左上档案卡、右上导航、顶部简报、底部操作栏/对白框）
+	for _pass in 2:
+		for obs in obstacles:
+			var box := Rect2(sp.x - half_w, sp.y - top_ascent, w_px, h_px)
+			if not box.intersects(obs):
+				continue
+			var obs_cx: float = obs.position.x + obs.size.x * 0.5
+			var obs_cy: float = obs.position.y + obs.size.y * 0.5
+			if obs_cx < vp_size.x * 0.34 and obs_cy < vp_size.y * 0.55:
+				# 左上角档案卡：优先推到卡片右侧，若推不进去则落到卡片下方
+				var push_right: float = obs.end.x + half_w + 6.0
+				if push_right + half_w <= vp_size.x - 26.0:
+					sp.x = maxf(sp.x, push_right)
+				else:
+					sp.y = maxf(sp.y, obs.end.y + top_ascent + 4.0)
+			elif obs_cx > vp_size.x * 0.66 and obs_cy < vp_size.y * 0.55:
+				# 右上角小地图与任务卡：优先推到左侧
+				var push_left: float = obs.position.x - half_w - 6.0
+				if push_left - half_w >= 26.0:
+					sp.x = minf(sp.x, push_left)
+				else:
+					sp.y = maxf(sp.y, obs.end.y + top_ascent + 4.0)
+			elif obs_cy < vp_size.y * 0.35:
+				# 顶部居中简报卡：推到卡片下方
+				sp.y = maxf(sp.y, obs.end.y + top_ascent + 4.0)
+			else:
+				# 底部操作栏 / 对白框：推到上方
+				sp.y = minf(sp.y, obs.position.y - (h_px - top_ascent) - 4.0)
+		sp.x = clampf(sp.x, half_w + 26.0, maxf(half_w + 26.0, vp_size.x - half_w - 26.0))
+		sp.y = clampf(sp.y, top_ascent + 26.0, maxf(top_ascent + 26.0, vp_size.y - FLOAT_BOTTOM_PX - (h_px - top_ascent)))
+	# 再错开同帧内的其他浮字，避免「列宁立像」「白区 · 安全区」「游乐穹顶」叠成一团
+	var step_y: float = maxf(26.0, 24.0 * zy)
+	for _i in 6:
+		var box := Rect2(sp.x - half_w, sp.y - top_ascent, w_px, h_px)
+		var clash := false
+		for prev in placed:
+			if box.intersects(prev):
+				clash = true
+				break
+		if not clash:
+			break
+		if sp.y + step_y <= vp_size.y - FLOAT_BOTTOM_PX - (h_px - top_ascent):
+			sp.y += step_y
+		else:
+			sp.y = maxf(top_ascent + 26.0, sp.y - step_y)
+	placed.append(Rect2(sp.x - half_w, sp.y - top_ascent, w_px, h_px))
+	return Vector2((sp.x - vp_size.x * 0.5) / zx + cam_center.x, (sp.y - vp_size.y * 0.5) / zy + cam_center.y)
 
 func _draw_service_marks(p: Vector2) -> void:
 	for m in ctl.beats.get("mechanisms",[]):
@@ -269,7 +359,10 @@ func _draw_posture(p: Vector2) -> void:
 	var dark := light == "暗处"
 	var tone := Color("bce4ee") if dark else Color("f0c582")
 	var wet: bool = ctl.player.on_slush
-	var label := light + (" · 雪泥" if wet else "")
+	var light_disp := light
+	if _is_en():
+		light_disp = "Dark" if dark else ("Light on" if light == "手电亮" else "Lit")
+	var label := light_disp + (_tr(" · 雪泥", " · Slush") if wet else "")
 	var w: float = ctl.font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x
 	var a := p+Vector2(-w*0.5-14,29)
 	var ink := Color(0.03,0.064,0.089,0.88)
@@ -329,11 +422,11 @@ func _exit_paint(at: Vector2, tint: Color) -> void:
 func _cont_name(c: Node) -> String:
 	var k := String(c.get_meta("container", "crate"))
 	if k == "corpse":
-		return "冻僵的尸体"
+		return _tr("冻僵的尸体", "Frozen corpse")
 	if k == "supply" and String(c.get_meta("guaranteed", "")) != "":
-		return "三号闷罐车厢"
+		return _tr("三号闷罐车厢", "Boxcar No. 3")
 	var d: Dictionary = Data.CONTAINER_NAMES.get(k, {})
-	return String(d.get("zh", k))
+	return String(d.get("en" if _is_en() else "zh", k))
 
 func _text(pos: Vector2, s: String, c: Color, size: int) -> void:
 	var w: float = ctl.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

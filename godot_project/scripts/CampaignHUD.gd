@@ -213,6 +213,13 @@ const MAP_ART_FOLDERS := {
 	"marshalling": "Marshalling", "mine": "MineNo3", "birch": "Birch", "workshop": "Workshop",
 	"greenhouse": "Greenhouse", "archive": "Archive",
 }
+const ENDING_TITLES := {
+	"ENDING_A_RETURN_HOME": ["结局 A · 留在 602", "ENDING A · ROOM 602"],
+	"ENDING_B_FLAWED_LIBERATION": ["结局 B · 有瑕的破晓", "ENDING B · FLAWED DAWN"],
+	"ENDING_C_NUMBNESS": ["结局 C · 铁窗之下", "ENDING C · BENEATH THE IRON"],
+	"TRUE_ALPHA_HELLO_LANA": ["真结局 α · 你好，拉娜", "TRUE ENDING α · HELLO, LANA"],
+	"TRUE_BETA_OUTLAND_FIRE": ["真结局 β · 城外篝火", "TRUE ENDING β · OUTLAND FIRE"],
+}
 
 var sim
 var game
@@ -240,12 +247,17 @@ var save_menu: Node = null         # 打开着的存档 / 读档面板
 var art_archive: CanvasLayer = null
 var _sub_warn_shown := false       # 副标题当前是不是警告色（只在切换时改字色，别每帧发主题变更）
 
-# 顶栏标签
+# 顶栏标签与按钮
+var _lbl_title: Label
 var _lbl_day: Label
 var _lbl_tally: Label
 var _lbl_sub: Label
 var _btn_lang: Button
+var _btn_log: Button
+var _btn_art: Button
+var _btn_help: Button
 var _btn_sound: Button
+var _btn_save: Button
 var _chrome
 
 func bind_campaign(campaign_sim, campaign_node) -> void:
@@ -490,9 +502,9 @@ func _build_top_bar() -> void:
 
 	var tl := _vbox(0)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var title := _label("Z年纪事 · 凛冬铁轨", 24, SovietUI.BONE)
-	title.add_theme_font_override("font", SovietUI.display_font())
-	tl.add_child(title)
+	_lbl_title = _label("Z年纪事 · 凛冬铁轨", 24, SovietUI.BONE)
+	_lbl_title.add_theme_font_override("font", SovietUI.display_font())
+	tl.add_child(_lbl_title)
 	_lbl_sub = _label("ГОД Z · ЖЕЛЕЗНАЯ ЗИМА　|　YEAR OF Z: IRON WINTER", 11, SovietUI.BONE_DIM)
 	_lbl_sub.add_theme_font_override("font", SovietUI.mono_font())
 	tl.add_child(_lbl_sub)
@@ -513,15 +525,16 @@ func _build_top_bar() -> void:
 
 	_btn_lang = _btn("中文 / EN (L)", func(): sim.toggle_lang())
 	h.add_child(_btn_lang)
-	var b_log := _btn("日志 (Tab)", func(): sim.logbook_open = true)
-	h.add_child(b_log)
-	h.add_child(_btn("美术档案", open_art_archive))
-	var b_help := _btn("帮助 (?)", func(): sim.help_open = true)
-	h.add_child(b_help)
+	_btn_log = _btn("日志 (Tab)", func(): sim.logbook_open = true)
+	h.add_child(_btn_log)
+	_btn_art = _btn("美术档案", open_art_archive)
+	h.add_child(_btn_art)
+	_btn_help = _btn("帮助 (?)", func(): sim.help_open = true)
+	h.add_child(_btn_help)
 	_btn_sound = _btn("音效：开 (M)", _toggle_sound)
 	h.add_child(_btn_sound)
-	var b_save := _btn("存档 / 读档 (F9)", open_save_menu)
-	h.add_child(b_save)
+	_btn_save = _btn("存档 / 读档 (F9)", open_save_menu)
+	h.add_child(_btn_save)
 
 func _toggle_sound() -> void:
 	sound_on = not sound_on
@@ -541,7 +554,17 @@ func set_sound_on(value: bool) -> void:
 
 func _sync_sound_button() -> void:
 	if _btn_sound != null:
-		_btn_sound.text = "音效：开 (M)" if sound_on else "音效：关 (M)"
+		if sim != null and sim.lang == "en":
+			_btn_sound.text = "SFX: ON (M)" if sound_on else "SFX: OFF (M)"
+		else:
+			_btn_sound.text = "音效：开 (M)" if sound_on else "音效：关 (M)"
+
+
+func _ending_title_for(key: String, lang: String) -> String:
+	var pair: Array = ENDING_TITLES.get(key, [])
+	if pair.size() == 2:
+		return String(pair[0 if lang == "zh" else 1])
+	return key
 
 
 func open_art_archive() -> void:
@@ -615,7 +638,9 @@ func _advance_campaign_story_slides() -> void:
 			return
 		sim.flags["ending_cutscene_seen"] = true
 		_persist_story_cutscene_state()
-		play_slides(ending_pages, "结局与余波 · " + ending_key, "ENDING & AFTERMATH · " + ending_key)
+		play_slides(ending_pages,
+			"结局与余波 · " + _ending_title_for(ending_key, "zh"),
+			"ENDING & AFTERMATH · " + _ending_title_for(ending_key, "en"))
 
 
 func _persist_story_cutscene_state() -> void:
@@ -629,6 +654,8 @@ func _persist_story_cutscene_state() -> void:
 func _refresh(force: bool) -> void:
 	if sim == null or root == null:
 		return
+	if _lbl_title != null:
+		_lbl_title.text = _tr("Z年纪事 · 凛冬铁轨", "YEAR OF Z: IRON WINTER")
 	_lbl_day.text = ("第 %d 天 · 夜" % sim.day) if sim.lang == "zh" else ("DAY %d · NIGHT" % sim.day)
 	_lbl_tally.text = "卌 %d" % sim.tally
 	var warn := _save_warn != "" and Time.get_ticks_msec() < _save_warn_until
@@ -640,11 +667,20 @@ func _refresh(force: bool) -> void:
 		if bool(sim.flags.get("market_refuge_found", false)):
 			_lbl_sub.text = ("黑市栖身处已找到 · 602 室仍可返回" if sim.lang == "zh" else "MARKET REFUGE FOUND · ROOM 602 REMAINS OPEN")
 		else:
-			_lbl_sub.text = ("探索循环 · 夜潜 DEMO" if sim.lang == "zh" else "EXPLORATION LOOP · NIGHT RAID DEMO")
+			_lbl_sub.text = ("诺沃斯克-17 · 602 室档案" if sim.lang == "zh" else "NOVORSK-17 · ROOM 602 DOSSIER")
 	if warn != _sub_warn_shown:
 		_sub_warn_shown = warn
 		_lbl_sub.add_theme_color_override("font_color", SovietUI.BLOOD_LIT if warn else SovietUI.BONE_DIM)
 	_btn_lang.text = "EN (L)" if sim.lang == "zh" else "中文 (L)"
+	if _btn_log != null:
+		_btn_log.text = _tr("日志 (Tab)", "Logbook (Tab)")
+	if _btn_art != null:
+		_btn_art.text = _tr("美术档案", "Art Archive")
+	if _btn_help != null:
+		_btn_help.text = _tr("帮助 (?)", "Help (?)")
+	if _btn_save != null:
+		_btn_save.text = _tr("存档 / 读档 (F9)", "Save / Load (F9)")
+	_sync_sound_button()
 	var sig := _make_sig()
 	if force or sig != _sig:
 		_sig = sig
@@ -818,7 +854,7 @@ func _build_title() -> void:
 	t.add_theme_constant_override("outline_size", 10)
 	c.add_child(t)
 
-	var t2 := _label("Z年纪事 · 凛冬铁轨", 30, SovietUI.OCHRE)
+	var t2 := _label(_tr("Z年纪事 · 凛冬铁轨", "YEAR OF Z: IRON WINTER"), 30, SovietUI.OCHRE)
 	t2.add_theme_font_override("font", SovietUI.display_font())
 	t2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t2)
@@ -832,7 +868,8 @@ func _build_title() -> void:
 	stamp_box.rotation = 0.045
 	stamp_box.pivot_offset = Vector2(90, 18)
 	stamp_wrap.add_child(stamp_box)
-	var stamp_lbl := _label("СЕКРЕТНО · 机密 · ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ", 12, SovietUI.BLOOD_LIT)
+	var stamp_lbl := _label(_tr("СЕКРЕТНО · 机密 · ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ",
+		"СЕКРЕТНО · CLASSIFIED · OFFICIAL USE ONLY"), 12, SovietUI.BLOOD_LIT)
 	stamp_lbl.add_theme_font_override("font", SovietUI.mono_font())
 	stamp_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF    # CenterContainer 按最小宽度排：换行会把章竖成一列
 	stamp_box.add_child(stamp_lbl)
@@ -855,9 +892,9 @@ func _build_title() -> void:
 	pv.add_child(_sep())
 	pv.add_child(_label(_tr(
 		"WASD 移动 · Ctrl 潜行 · Shift 冲刺 · 鼠标瞄准 · 空格/左键 攻击 · 长按 E 交互\n" \
-		+ "Q 热水 · H 绷带 · G 扔空罐 · R 装弹 · Tab 日志 · Esc 取消",
+		+ "F 手电 · Q 背后处决 · Z 热水 · H 绷带 · G 扔空罐 · R 装弹 · 1–4 切武器 · T 改造 · Esc 暂停",
 		"WASD move · Ctrl sneak · Shift sprint · mouse aim · Space/LMB attack · hold E interact\n" \
-		+ "Q water · H bandage · G throw tin · R reload · Tab logbook · Esc cancel"),
+		+ "F flashlight · Q execute · Z water · H bandage · G throw tin · R reload · 1–4 weapons · T mod · Esc pause"),
 		FONT_SIZES["small"], SovietUI.MUTED))
 	p.add_child(pv)
 	c.add_child(p)
@@ -1620,8 +1657,8 @@ func _build_raid_hud() -> void:
 		vitals.add_child(cell)
 	var stam_note := _vbox(5)
 	stam_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stam_note.add_child(_label("生命 / 体温", FONT_SIZES["small"], SovietUI.BONE_DIM))
-	stam_note.add_child(_label("每半角 = 10%", 11, SovietUI.ASH))
+	stam_note.add_child(_label(_tr("生命 / 体温", "HP / Warmth"), FONT_SIZES["small"], SovietUI.BONE_DIM))
+	stam_note.add_child(_label(_tr("每半角 = 10%", "Half-point = 10%"), 11, SovietUI.ASH))
 	vitals.add_child(stam_note)
 	tv.add_child(vitals)
 
@@ -1642,7 +1679,8 @@ func _build_raid_hud() -> void:
 	var wpn := _label("", FONT_SIZES["body"], SovietUI.OCHRE)
 	_live["weapon"] = wpn
 	wrow.add_child(wpn)
-	wrow.add_child(_label("  Q 水 · H 绷带 · G 罐 · R 装弹", FONT_SIZES["small"], SovietUI.MUTED))
+	wrow.add_child(_label(_tr("  F 手电 · Q 处决 · Z 热水 · H 绷带 · G 罐 · R 装弹",
+		"  F light · Q exec · Z water · H band · G tin · R reload"), FONT_SIZES["small"], SovietUI.MUTED))
 	tv.add_child(wrow)
 	tl.add_child(tv)
 	body.add_child(tl)
@@ -1910,7 +1948,7 @@ func _build_ending() -> void:
 	var t := _label(_tr("Z年纪事 · 凛冬铁轨", "YEAR OF Z: IRON WINTER"), 40, SovietUI.TITLE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var sub := _label(String(prev["key"]), FONT_SIZES["body"], SovietUI.MUTED)
+	var sub := _label(_ending_title_for(String(prev["key"]), sim.lang), FONT_SIZES["h3"], SovietUI.OCHRE)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(sub)
 	var ending_image := StorySlides.tex_of(CutsceneData.ending_scene(String(prev["key"]), sim.flags))
@@ -1948,7 +1986,9 @@ func _build_ending() -> void:
 func _replay_ending_cg() -> void:
 	var prev: Dictionary = sim.ending_preview()
 	var key := String(prev["key"])
-	play_slides(CutsceneData.ending_slides(key, sim.mother_alive, sim.ending_scene_context()), "结局与余波 · " + key, "ENDING & AFTERMATH · " + key)
+	play_slides(CutsceneData.ending_slides(key, sim.mother_alive, sim.ending_scene_context()),
+		"结局与余波 · " + _ending_title_for(key, "zh"),
+		"ENDING & AFTERMATH · " + _ending_title_for(key, "en"))
 
 # ============================================================================
 # 模态框
@@ -2079,6 +2119,101 @@ func _add_displayed_weapon_props(parent: Control) -> void:
 		slot_index += 1
 
 
+func _displayed_item_art(item_id: String) -> String:
+	match item_id:
+		"rye": return "res://art/30_props/PRP_RyeBread_ClothWrapped.png"
+		"can": return "res://art/30_props/PRP_Greenhouse_RyeSeedTin.png"
+		"water": return "res://art/30_props/PRP_Canteen_RyeSoupBowl.png"
+		"asp", "band": return "res://art/30_props/PRP_Anna_FieldMedicalSatchel.png"
+		"abx": return "res://art/30_props/PRP_Manor_MedPallet.png"
+		"dial": return "res://art/30_props/PRP_602_DialysisMachine.png"
+		"scrap": return "res://art/30_props/PRP_Boiler_ScrapBin.png"
+		"wire": return "res://art/30_props/PRP_Ash_BrokenWireCollar.png"
+		"elec": return "res://art/30_props/PRP_Market_ShortwaveRadio.png"
+		"wood": return "res://art/30_props/PRP_Birch_WoodCrateStack.png"
+		"kero": return "res://art/30_props/PRP_Archive_KeroseneDeskLamp.png"
+		"intel": return "res://art/30_props/PRP_Zakhar_RationLedger_Armband.png"
+		"photo": return "res://art/30_props/PRP_Manor_FilmCanister_Open.png"
+		"barrel", "stock": return "res://art/30_props/PRP_Pavel_InsulatedPipeWrench.png"
+		"pin", "ammo": return "res://art/30_props/PRP_MineNo3_EvidenceCase_Sealed.png"
+		"bolt", "suppressor", "scope": return "res://art/30_props/PRP_MineNo3_EvidenceCase_Open.png"
+		"blade": return "res://art/30_props/PRP_Canteen_CleaverBoard.png"
+		"vodka", "glass": return "res://art/30_props/PRP_Lana_IodineBottle.png"
+		"watch", "tape": return "res://art/30_props/PRP_EagleBeakCliff_SignalLamp.png"
+		"ration_ticket": return "res://art/30_props/PRP_RationCoupon_Sooted.png"
+	return "res://art/30_props/PRP_Aleksei_FieldBackpack.png"
+
+
+func _room_storage_mount(parent: Control, item_id: String, rect: Rect2) -> void:
+	var art_path := _displayed_item_art(item_id)
+	if art_path == "" or not ResourceLoader.exists(art_path):
+		return
+	var mount := Control.new()
+	mount.name = "StorageDisplay_" + item_id
+	mount.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mount.anchor_left = rect.position.x
+	mount.anchor_top = rect.position.y
+	mount.anchor_right = rect.position.x + rect.size.x
+	mount.anchor_bottom = rect.position.y + rect.size.y
+	mount.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(mount)
+	var shadow := ColorRect.new()
+	shadow.color = Color(0.02, 0.025, 0.03, 0.42)
+	shadow.anchor_left = 0.14
+	shadow.anchor_right = 0.86
+	shadow.anchor_top = 0.72
+	shadow.anchor_bottom = 0.86
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mount.add_child(shadow)
+	var item_tex := TextureRect.new()
+	item_tex.texture = load(art_path) as Texture2D
+	item_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	item_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	item_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	item_tex.modulate = Color(0.92, 0.87, 0.78, 1.0)
+	item_tex.anchor_left = 0.06
+	item_tex.anchor_right = 0.94
+	item_tex.anchor_top = 0.02
+	item_tex.anchor_bottom = 0.80
+	item_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	item_tex.z_index = 1
+	mount.add_child(item_tex)
+	var tag_box := PanelContainer.new()
+	tag_box.add_theme_stylebox_override("panel", SovietUI.plate(Color(0.05, 0.06, 0.07, 0.86), SovietUI.OCHRE_DIM, 1, 2))
+	tag_box.anchor_left = 0.02
+	tag_box.anchor_right = 0.98
+	tag_box.anchor_top = 0.78
+	tag_box.anchor_bottom = 1.0
+	tag_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag_box.z_index = 2
+	mount.add_child(tag_box)
+	var tag := _label(sim.item_name(item_id), 10, SovietUI.BONE)
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tag.autowrap_mode = TextServer.AUTOWRAP_OFF
+	tag.clip_text = true
+	tag_box.add_child(tag)
+
+
+func _add_displayed_storage_props(parent: Control) -> void:
+	# 602 室储物区：右侧三层嵌墙隔板 + 左侧嵌墙下壁龛，共 4 个陈列位
+	var slots := [
+		Rect2(0.79, 0.115, 0.145, 0.165),
+		Rect2(0.79, 0.275, 0.145, 0.165),
+		Rect2(0.79, 0.435, 0.145, 0.165),
+		Rect2(0.168, 0.365, 0.095, 0.205),
+	]
+	var slot_index := 0
+	for ref in sim.base_display:
+		var parts := String(ref).split(":", false, 1)
+		if parts.size() != 2 or parts[0] != "item":
+			continue
+		if slot_index >= slots.size():
+			break
+		_room_storage_mount(parent, parts[1], slots[slot_index])
+		slot_index += 1
+
+
 func _add_room_art(content: HBoxContainer) -> void:
 	var panel := _panel()
 	panel.add_theme_stylebox_override("panel", SovietUI.plate(Color("#0c0f12"), SovietUI.OCHRE_DIM, 2, 12))
@@ -2104,6 +2239,7 @@ func _add_room_art(content: HBoxContainer) -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	scene.add_child(bg)
 	match _room_zone_view:
+		"storage": _add_displayed_storage_props(scene)
 		"weapons": _add_displayed_weapon_props(scene)
 		"refuge": _room_prop(scene, "res://art/30_props/PRP_Market_ShortwaveRadio.png", Rect2(0.34, 0.44, 0.26, 0.38))
 
@@ -2571,16 +2707,19 @@ func _build_help_modal() -> void:
 	v.add_child(_label(_tr("操作 · 规则", "CONTROLS · RULES"), 30, SovietUI.TITLE))
 	v.add_child(_sep())
 	var rows := [
-		[_tr("移动 / 瞄准", "Move / aim"), "WASD · 鼠标"],
+		[_tr("移动 / 瞄准", "Move / aim"), _tr("WASD · 鼠标", "WASD · Mouse")],
 		[_tr("潜行 / 冲刺", "Sneak / sprint"), _tr("Ctrl · Shift（耗体力）", "Ctrl · Shift (stamina)")],
-		[_tr("攻击", "Attack"), _tr("空格 / 左键（砍骨刀正向命中会卡刀，1.5s 内连按 6 次）",
-			"Space / LMB (cleaver front hit jams: 6 presses in 1.5s)")],
-		[_tr("交互", "Interact"), _tr("按住 E：搜刮 1.7s · 卡门 1.2s（锁 15s）· 破门 0.8s · 撤离 1.5s",
-			"Hold E: search 1.7s · wedge 1.2s (15s lock) · pry 0.8s · extract 1.5s")],
-		[_tr("热水 / 绷带", "Water / bandage"), _tr("Q（体温 +22）· H（生命 +26）", "Q (+22 warmth) · H (+26 HP)")],
-		[_tr("扔罐 / 装弹", "Throw tin / reload"), "G · R"],
-		[_tr("日志 / 帮助 / 语言", "Logbook / help / lang"), "Tab · ? · L"],
-		[_tr("放弃夜潜", "Abort raid"), "Esc"],
+		[_tr("攻击 / 处决", "Attack / execute"), _tr("空格 / 左键 攻击 · Q 背后处决",
+			"Space / LMB attack · Q backstab execute")],
+		[_tr("交互", "Interact"), _tr("按住 E：搜刮 · 撤离 · 交互 / 对话",
+			"Hold E: search · extract · interact / talk")],
+		[_tr("手电 / 补给", "Light / supplies"), _tr("F 开关手电 · Z 热水（体温 +22）· H 绷带（生命 +26）",
+			"F flashlight · Z hot water (+22 warmth) · H bandage (+26 HP)")],
+		[_tr("武器 / 诱饵", "Weapons / lure"), _tr("1–4 切武器 · G 扔空罐 · R 装弹 · T 武器改造",
+			"1–4 weapons · G throw tin · R reload · T weapon mod")],
+		[_tr("伙伴 / 菜单", "Companion / menus"), _tr("C / V 伙伴技能 · Tab 日志 · ? 帮助 · L 语言 · M 静音",
+			"C / V companion · Tab logbook · ? help · L lang · M mute")],
+		[_tr("暂停 / 返回", "Pause / cancel"), "Esc"],
 	]
 	for r in rows:
 		var h := _hbox(12)

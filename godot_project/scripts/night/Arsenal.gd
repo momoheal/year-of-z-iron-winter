@@ -81,11 +81,21 @@ static func short_zh(id: String) -> String:
 	return String(spec(id).get("short", id))
 
 
-static func label(id: String, mag: int, reserve: int) -> String:
+const _NAME_EN := {
+	"crowbar": "Rail Crowbar",
+	"pistol": "TT-33 Pistol",
+	"rifle": "Mosin-Nagant",
+	"shotgun": "Sawn-off Shotgun",
+	"cleaver": "Butcher Cleaver",
+}
+
+
+static func label(id: String, mag: int, reserve: int, lang := "zh") -> String:
 	var w := spec(id)
+	var disp := String(_NAME_EN.get(id, w.get("zh", id))) if lang == "en" else String(w.get("zh", id))
 	if String(w.get("kind", "melee")) != "gun":
-		return "%s · 近战" % String(w.get("zh", id))
-	return "%s · %d / %d" % [String(w.get("zh", id)), mag, reserve]
+		return "%s · %s" % [disp, "Melee" if lang == "en" else "近战"]
+	return "%s · %d / %d" % [disp, mag, reserve]
 
 
 ## 弹匣 / 备弹的初始值（战役里带进来的枪只看有没有，不看余弹）

@@ -1705,9 +1705,50 @@ func _award_loot_items(got: Array[String], pos: Vector2, source: String) -> void
 	var note := "%s · +%s" % [source, "、".join(names)] if not names.is_empty() else "背包满了 · Bag full"
 	spawn_float(pos + Vector2(0, -104), note, SovietUI.OCHRE)
 
+func _is_en() -> bool:
+	return in_campaign and RaidBridge.sim != null and RaidBridge.sim.lang == "en"
+
+
+func _tr(zh: String, en: String) -> String:
+	return en if _is_en() else zh
+
+
+func _bearing(delta_m: Vector2) -> String:
+	return SovietUI.bearing_line_en(delta_m) if _is_en() else SovietUI.bearing_line(delta_m)
+
+
+func _bearing_dir(delta_m: Vector2) -> String:
+	return SovietUI.bearing_en(delta_m) if _is_en() else SovietUI.bearing_zh(delta_m)
+
+
+func _level_display_name() -> String:
+	if not _is_en():
+		return level_zh
+	for loc in Data.LOCS:
+		if String(loc.get("id", "")) == level_id:
+			return String(loc.get("en", level_zh))
+	match level_id:
+		"station_buran_yard": return "West Yard · Buran Sidings"
+		"eagle_beak_cliff": return "Eagle's Crag"
+		"broadcast_tower_302": return "Broadcast Tower 302"
+	return level_zh
+
+
+func _objective_display() -> String:
+	if not _is_en():
+		return objective_zh
+	return "Locate %s and return to extraction." % item_name(prize)
+
+
+func _extract_display() -> String:
+	if not _is_en():
+		return extract_zh
+	return "Return to extraction point"
+
+
 func item_name(id: String) -> String:
 	var it: Dictionary = Data.ITEMS.get(id, {})
-	return String(it.get("zh", id))
+	return String(it.get("en" if _is_en() else "zh", id))
 
 func _update_warmth(delta: float) -> void:
 	var near_fire := false
@@ -2344,15 +2385,16 @@ func open_pause() -> void:
 	if _pause == null:
 		_pause = PauseMenuScript.new()
 		_pause.name = "PauseMenu"
-		if in_campaign:
-			_pause.abort_label = "放弃这次夜潜"
-			_pause.abort_hint = "背包清空，活着回 602 室"
-		else:
-			_pause.abort_label = "返回战役"
-			_pause.abort_hint = "F2 独立跑：回到战役标题页"
 		_pause.abort_requested.connect(_on_pause_abort)
 		_pause.quit_requested.connect(_on_pause_quit)
 		add_child(_pause)
+	if in_campaign:
+		_pause.abort_label = _tr("放弃这次夜潜", "Abort Night Raid")
+		_pause.abort_hint = _tr("背包清空，活着回 602 室", "Pack emptied; return alive to Room 602")
+	else:
+		_pause.abort_label = _tr("返回战役", "Return to Campaign")
+		_pause.abort_hint = _tr("F2 独立跑：回到战役标题页", "Standalone run: return to title screen")
+	_pause.set_lang("en" if _is_en() else "zh")
 	search_target = null
 	search_prog = 0.0
 	extract_prog = 0.0
@@ -2439,6 +2481,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_G:
 				if state == "play":
 					_throw_can(get_global_mouse_position())
+			KEY_Z:
+				if state == "play":
+					use_hot_water()
+			KEY_H:
+				if state == "play":
+					use_bandage()
 			KEY_M:
 				muted = not muted
 				sfx.set_muted(muted)
@@ -2503,6 +2551,36 @@ func _command_yelena_stop() -> void:
 	_yelena_stop_cooldown = YELENA_STOP_COOLDOWN
 	spawn_float(best.global_position + Vector2(0, -122), "叶莲娜喝令：停步！", SovietUI.FROST)
 	sfx.play("radio", -10.0)
+
+
+func use_hot_water() -> bool:
+	var slot := pack.find("water")
+	if slot < 0:
+		spawn_float(player.global_position + Vector2(0, -122), _tr("热水壶已经空了", "Your water flask is empty"), SovietUI.SLATE)
+		return false
+	if warmth >= 99.5:
+		spawn_float(player.global_position + Vector2(0, -122), _tr("体温尚暖，先把热水留给更冷的时候", "Still warm enough — save the flask for later"), SovietUI.SLATE)
+		return false
+	_remove_pack_item(slot)
+	warmth = minf(100.0, warmth + 22.0)
+	spawn_float(player.global_position + Vector2(0, -126), _tr("喝口热水 · 体温 +22", "Drank hot water · Warmth +22"), SovietUI.SIGNAL)
+	sfx.play("rummage", -6.0)
+	return true
+
+
+func use_bandage() -> bool:
+	var slot := pack.find("band")
+	if slot < 0:
+		spawn_float(player.global_position + Vector2(0, -122), _tr("背包里没有绷带", "No bandages in pack"), SovietUI.SLATE)
+		return false
+	if hp >= 99.5:
+		spawn_float(player.global_position + Vector2(0, -122), _tr("伤势已稳，无需再用绷带", "Health is full — no bandage needed"), SovietUI.SLATE)
+		return false
+	_remove_pack_item(slot)
+	hp = minf(100.0, hp + 26.0)
+	spawn_float(player.global_position + Vector2(0, -126), _tr("缠上绷带 · 生命 +26", "Applied bandage · Health +26"), SovietUI.FROST)
+	sfx.play("rummage", -6.0)
+	return true
 
 
 func _rob_nearest_target() -> void:
@@ -3758,13 +3836,13 @@ func _build_hud() -> void:
 	var sh := HBoxContainer.new()
 	sh.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stamp_row.add_child(sh)
-	var code_lbl := _mono_label("第 %s 夜" % SovietUI.night_zh(day_n), 14, SovietUI.BONE)
+	var code_lbl := _mono_label(_tr("第 %s 夜" % SovietUI.night_zh(day_n), "DAY %d · NIGHT" % day_n), 14, SovietUI.BONE)
 	code_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sh.add_child(code_lbl)
 	_lbl_clock = _mono_label("", 14, SovietUI.BONE)
 	sh.add_child(_lbl_clock)
 
-	var title := _label(level_zh, 23, SovietUI.BONE)
+	var title := _label(_level_display_name(), 23, SovietUI.BONE)
 	title.add_theme_font_override("font", SovietUI.display_font())
 	lv.add_child(title)
 	lv.add_child(SovietUI.rule(SovietUI.STEEL, 1))
@@ -3819,7 +3897,7 @@ func _build_hud() -> void:
 	head.add_theme_stylebox_override("panel", SovietUI.stamp(6))
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rv.add_child(head)
-	var head_lbl := _mono_label("今夜任务", 14, SovietUI.BONE)
+	var head_lbl := _mono_label(_tr("今夜任务", "TONIGHT'S MISSION"), 14, SovietUI.BONE)
 	head.add_child(head_lbl)
 	_lbl_target = _label(objective_zh, 16, SovietUI.BONE)
 	rv.add_child(_lbl_target)
@@ -4052,11 +4130,12 @@ func _build_minimap(parent: Control) -> void:
 	legend.add_theme_constant_override("separation", 14)
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(legend)
-	legend.add_child(_label("小地图", 14, SovietUI.BONE))
-	legend.add_child(_label("● 你", 13, NightMiniMapScript.PLAYER_COLOR))
-	legend.add_child(_label("◆ 目标 / ◇ 线索" if first_coldstore_visit else "◆ 目标",
+	legend.add_child(_label(_tr("小地图", "Map"), 14, SovietUI.BONE))
+	legend.add_child(_label(_tr("● 你", "● You"), 13, NightMiniMapScript.PLAYER_COLOR))
+	legend.add_child(_label(_tr("◆ 目标 / ◇ 线索" if first_coldstore_visit else "◆ 目标",
+		"◆ Goal / ◇ Clue" if first_coldstore_visit else "◆ Goal"),
 		13, NightMiniMapScript.TARGET_COLOR))
-	legend.add_child(_label("■ 撤离", 13, NightMiniMapScript.EXIT_COLOR))
+	legend.add_child(_label(_tr("■ 撤离", "■ Exit"), 13, NightMiniMapScript.EXIT_COLOR))
 	for entry: Label in legend.get_children():
 		entry.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_minimap = NightMiniMapScript.new()
@@ -4076,15 +4155,16 @@ func _show_choice() -> void:
 		return
 	var med := has_medicine()
 	var lines: Array[String] = [
-		"抉择 · 他在发烧（半人 %s）" % h.tag,
+		_tr("抉择 · 他在发烧（半人 %s）", "CHOICE · Feverish (Half-human %s)") % h.tag,
 		"",
-		"一个半人缩在雪里发抖。瞳孔还在，但烫得吓人。",
-		"清杀队分不清他和狂暴者 —— 手电扫到就开枪。",
+		_tr("一个半人缩在雪里发抖。瞳孔还在，但烫得吓人。", "A half-human shivers in the snow. His pupils still focus, but he burns with fever."),
+		_tr("清杀队分不清他和狂暴者 —— 手电扫到就开枪。", "The purge squad cannot tell him from a rabid — if their beam finds him, they shoot."),
 		"",
-		"[1]  喂阿司匹林 + 热水（各 1）　良知 +7" + ("" if med else "　—— 缺药"),
-		"[2]  绕开，别惹麻烦　良知 −2",
-		"[3]  撬棍灭口，划一道卌　良知 −10",
-		"[Esc]  先不决定（他会继续烧）",
+		_tr("[1]  喂阿司匹林 + 热水（各 1）　良知 +7", "[1]  Give Aspirin + Hot Water (1 each)  Conscience +7")
+			+ ("" if med else _tr("　—— 缺药", "  — missing supplies")),
+		_tr("[2]  绕开，别惹麻烦　良知 −2", "[2]  Slip past, avoid trouble  Conscience −2"),
+		_tr("[3]  撬棍灭口，划一道卌　良知 −10", "[3]  Silence with crowbar, carve a mark  Conscience −10"),
+		_tr("[Esc]  先不决定（他会继续烧）", "[Esc]  Decide later (the fever keeps rising)"),
 	]
 	if choice_msg != "":
 		lines.append("")
@@ -4121,7 +4201,8 @@ func _meter_row(parent: Node, zh: String, col: Color) -> Array:
 	var head := HBoxContainer.new()
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(head)
-	var nm := _label(zh, 15, SovietUI.BONE_DIM)
+	var disp_name := _tr(zh, "Warmth" if zh == "体温" else ("Health" if zh == "生命" else zh))
+	var nm := _label(disp_name, 15, SovietUI.BONE_DIM)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(nm)
 	var val := _mono_label("100%", 14, col)
@@ -4252,18 +4333,19 @@ func _refresh_hud() -> void:
 
 	# --- 时钟（战役里是离天亮还有多久；F2 独立跑是自由行动） ---
 	if in_campaign:
-		_lbl_clock.text = ("天亮 %s" if dawn_t <= 0.0 else "发白 %s") % SovietUI.clock(night_left)
+		_lbl_clock.text = (_tr("天亮 %s", "DAWN %s") if dawn_t <= 0.0 else _tr("发白 %s", "FADING %s")) % SovietUI.clock(night_left)
 		_hud_color(_lbl_clock, SovietUI.SIGNAL if dawn_t > 0.0 else SovietUI.BONE)
 	else:
 		_lbl_clock.text = "СВОБОДНЫЙ РЕЙД"
 		_hud_color(_lbl_clock, SovietUI.BONE_DIM)
 
 	# --- 姿态 / 读数一行 ---
-	var stance := "蹲伏" if player.crouching else ("冲刺" if player.sprinting else "步行")
-	var light := "手电开" if player.flashlight_on else "手电关"
+	var stance := _tr("蹲伏", "Crouch") if player.crouching else (_tr("冲刺", "Sprint") if player.sprinting else _tr("步行", "Walk"))
+	var light := _tr("手电开", "Light On") if player.flashlight_on else _tr("手电关", "Light Off")
 	exposure_label = "手电亮" if player.flashlight_on else ("灯下" if is_lit(player.global_position) else "暗处")
-	var lit := "暴露" if exposure_label != "暗处" else "暗处"
-	_lbl_status.text = "%s  ·  %s  ·  %s  ·  罐头 %d\n借刀 %d  ·  良知 %+d  ·  卌 %s" % [
+	var lit := _tr("暴露", "Exposed") if exposure_label != "暗处" else _tr("暗处", "Dark")
+	_lbl_status.text = _tr("%s  ·  %s  ·  %s  ·  罐头 %d\n借刀 %d  ·  良知 %+d  ·  卌 %s",
+		"%s  ·  %s  ·  %s  ·  Cans %d\nLured %d  ·  Conscience %+d  ·  Marks %s") % [
 		stance, light, lit, cans, borrowed, int(conscience), SovietUI.tally_glyphs(tally)]
 
 	# --- 当前所在区（白 / 红 / 黑）---
@@ -4273,43 +4355,49 @@ func _refresh_hud() -> void:
 		else:
 			var inf := Zones.info(zone_id)
 			var line := String(inf.get("zh", zone_id))
+			if _is_en():
+				line = {"white": "White Zone · Safe", "red": "Red Zone · Restricted", "black": "Black Zone · Dead Zone"}.get(zone_id, line)
 			if zone_id == "red":
-				line += "  ·  禁止进入（白区户口）"
+				line += _tr("  ·  禁止进入（白区户口）", "  ·  Trespass (White-zone pass)")
 			elif zone_id == "black":
-				line += "  ·  尸群无上限"
-			_lbl_zone.text = "所在区  " + line
+				line += _tr("  ·  尸群无上限", "  ·  Unbounded swarm")
+			_lbl_zone.text = _tr("所在区  ", "Zone  ") + line
 			_hud_color(_lbl_zone, inf.get("hud_col", SovietUI.BONE_DIM))
 
 	# --- 手里的家伙 ---
 	var slots: Array[String] = []
 	for sl in weapon_slots():
 		if bool(sl["owned"]):
-			var tag := "%d·%s" % [int(sl["slot"]), String(sl["label"])]
+			var slot_lbl := String(sl["label"])
+			if _is_en():
+				slot_lbl = {"crowbar": "Crowbar", "pistol": "TT-33", "rifle": "Mosin", "shotgun": "Shotgun", "cleaver": "Cleaver"}.get(String(sl["id"]), slot_lbl)
+			var tag := "%d·%s" % [int(sl["slot"]), slot_lbl]
 			slots.append("[%s]" % tag if String(sl["id"]) == weapon else tag)
-	var wline := Arsenal.label(weapon, int(mag.get(weapon, 0)), int(reserve.get(weapon, 0)))
+	var wline := Arsenal.label(weapon, int(mag.get(weapon, 0)), int(reserve.get(weapon, 0)), "en" if _is_en() else "zh")
 	var installed_names: Array[String] = []
 	for mod_id in weapon_mods.get(weapon, []):
 		installed_names.append(item_name(String(mod_id)))
 	if not installed_names.is_empty():
 		wline += "  · " + " / ".join(installed_names)
 	if reload_left > 0.0:
-		wline += "  装填中…"
+		wline += _tr("  装填中…", "  Reloading…")
 	elif cur_is_gun() and int(mag.get(weapon, 0)) == 0:
-		wline += "  空仓 · R 装填"
+		wline += _tr("  空仓 · R 装填", "  Empty · R Reload")
 	_lbl_weapon.text = "%s\n%s" % [wline, "　".join(slots)]
 	_hud_color(_lbl_weapon, SovietUI.SIGNAL if cur_is_gun() and int(mag.get(weapon, 0)) == 0 else SovietUI.BONE)
 
 	var names: Array[String] = []
 	for id in pack:
 		names.append(item_name(id))
-	var bag_line := "背包 %d/%d：%s" % [pack.size(), bag_max,
-		"、".join(names) if not names.is_empty() else "—"]
+	var sep_items := ", " if _is_en() else "、"
+	var bag_line := _tr("背包 %d/%d：%s", "Pack %d/%d: %s") % [pack.size(), bag_max,
+		sep_items.join(names) if not names.is_empty() else "—"]
 	# 天色发白后预告天亮的损失：按背包顺序隔项保留（与结算规则同口径）
 	if in_campaign and dawn_t > 0.0 and pack.size() > 1:
 		var keep: Array[String] = []
 		for i in range(0, names.size(), 2):
 			keep.append(names[i])
-		bag_line += "\n天亮被抓只保得住：" + "、".join(keep)
+		bag_line += _tr("\n天亮被抓只保得住：", "\nDawn keeps only: ") + sep_items.join(keep)
 	_lbl_bag.text = bag_line
 
 	# --- 地图、任务与世界标记使用相同的任务状态 ---
@@ -4393,18 +4481,18 @@ func _refresh_hud() -> void:
 					break
 		_hud_color(_lbl_bearing, SovietUI.OCHRE)
 	elif has_prize:
-		_lbl_target.text = "%s 已经在背包里 —— 回撤离点。" % item_name(prize)
-		_lbl_bearing.text = "目标方位  已完成"
+		_lbl_target.text = _tr("%s 已经在背包里 —— 回撤离点。", "%s is in your pack — head to extraction.") % item_name(prize)
+		_lbl_bearing.text = _tr("目标方位  已完成", "Objective  Complete")
 		_hud_color(_lbl_bearing, SovietUI.ASH)
 	else:
-		_lbl_target.text = objective_zh
-		_lbl_bearing.text = "目标方位  " + SovietUI.bearing_line(to_m(objective_px - player.global_position))
+		_lbl_target.text = _objective_display()
+		_lbl_bearing.text = _tr("目标方位  ", "Bearing  ") + _bearing(to_m(objective_px - player.global_position))
 		_hud_color(_lbl_bearing, SovietUI.OCHRE)
 	_lbl_bearing.visible = not _lbl_bearing.text.is_empty()
 	var exit_delta: Vector2 = exit_px - player.global_position
 	var near_exit := dist_m(player.global_position, exit_px) <= REACH
-	_lbl_exit.text = "■ 撤离点  %s\n%s" % [
-		"已抵达" if near_exit else SovietUI.bearing_line(to_m(exit_delta)), extract_zh]
+	_lbl_exit.text = _tr("■ 撤离点  %s\n%s", "■ Extraction  %s\n%s") % [
+		_tr("已抵达", "Reached") if near_exit else _bearing(to_m(exit_delta)), _extract_display()]
 
 	var chasing := 0
 	for r in rabids:
@@ -4412,7 +4500,7 @@ func _refresh_hud() -> void:
 			chasing += 1
 	var threats: Array[String] = []
 	if chasing > 0:
-		threats.append("被 %d 只狂暴者盯上" % chasing)
+		threats.append(_tr("被 %d 只狂暴者盯上", "Pursued by %d rabid(s)") % chasing)
 	var near_s = null
 	var near_d := 1e9
 	for s in soldiers:
@@ -4423,28 +4511,28 @@ func _refresh_hud() -> void:
 			near_d = d
 			near_s = s
 	if near_s != null and near_d <= 26.0:
-		var head := "最近清杀兵 %dm %s" % [int(round(near_d)),
-			SovietUI.bearing_zh(to_m(near_s.global_position - player.global_position))]
+		var head := _tr("最近清杀兵 %dm %s", "Nearest OSK %dm %s") % [int(round(near_d)),
+			_bearing_dir(to_m(near_s.global_position - player.global_position))]
 		if near_s.state == "alert":
-			head = "清杀兵锁定！ " + head
+			head = _tr("清杀兵锁定！ ", "OSK LOCKED ON! ") + head
 		threats.append(head)
 	if player.on_slush:
-		threats.append("脚下冻雪泥（噪声 ×2）")
+		threats.append(_tr("脚下冻雪泥（噪声 ×2）", "Frozen slush underfoot (Noise ×2)"))
 	if beat_phase == "warn":
-		threats.append("环境警报：" + ("溜放车皮" if String(beat_events[beat_idx % beat_events.size()].get("kind", "")) == "hump" else "炉口爆燃"))
+		threats.append(_tr("环境警报：", "Hazard warning: ") + (_tr("溜放车皮", "Loose boxcar") if String(beat_events[beat_idx % beat_events.size()].get("kind", "")) == "hump" else _tr("炉口爆燃", "Furnace flare")))
 	elif beat_phase == "live":
-		threats.append("环境警报：正在进行")
+		threats.append(_tr("环境警报：正在进行", "Hazard active"))
 	_lbl_threat.text = "\n".join(threats)
 	_lbl_threat.visible = not threats.is_empty()
 	_hud_color(_lbl_threat, SovietUI.BLOOD_LIT if (chasing > 0 or (near_s != null and near_s.state == "alert")) else SovietUI.SIGNAL)
 
-	var lmk := "勘踏 %d/%d" % [landmark_seen.size(), landmarks.size()]
+	var lmk := _tr("勘踏 %d/%d", "Landmarks %d/%d") % [landmark_seen.size(), landmarks.size()]
 	var nxt := _nearest_unvisited_landmark()
 	if not nxt.is_empty():
-		lmk += "　·　未勘：%s %s" % [String(nxt.get("name", "")),
-			SovietUI.bearing_line(to_m(_m_px(nxt.get("pos", [0.0, 0.0])) - player.global_position))]
+		lmk += _tr("　·　未勘：%s %s", "  ·  Next: %s %s") % [String(nxt.get("name", "")),
+			_bearing(to_m(_m_px(nxt.get("pos", [0.0, 0.0])) - player.global_position))]
 	if not beat_events.is_empty() and beat_phase == "":
-		lmk += "　·　下次节拍 %ds" % int(ceil(maxf(0.0, beat_timer)))
+		lmk += _tr("　·　下次节拍 %ds", "  ·  Next hazard %ds") % int(ceil(maxf(0.0, beat_timer)))
 	_lbl_landmarks.text = lmk
 
 	# --- 底栏：交互键与当前进度 ---
@@ -4452,54 +4540,62 @@ func _refresh_hud() -> void:
 	var near_half = nearest_half()
 	var near_drop := nearest_loot_pickup()
 	if state == "interaction" and interaction_kind == "sealed_meds":
-		_lbl_hint.text = ("Enter: open list    ↑↓ then Enter: select    1: exchange    Esc: close"
-			if in_campaign and RaidBridge.sim != null and RaidBridge.sim.lang == "en"
-			else "Enter 展开清单    ↑↓ 挑选后按 Enter 确定    1 换取    Esc 合盖")
+		_lbl_hint.text = _tr("Enter 展开清单    ↑↓ 挑选后按 Enter 确定    1 换取    Esc 合盖",
+			"Enter: open list    ↑↓ then Enter: select    1: exchange    Esc: close")
 	elif extract_prog > 0.0 and state == "play":
-		_lbl_hint.text = "持续按住 E · 撤离中 %d%%" % mini(99, roundi(extract_prog * 100.0))
+		_lbl_hint.text = _tr("持续按住 E · 撤离中 %d%%", "Hold E · Extracting %d%%") % mini(99, roundi(extract_prog * 100.0))
 	elif search_prog > 0.0 and state == "play":
-		_lbl_hint.text = "持续按住 E · %s %d%%" % [
-			"传输中" if level_id == "broadcast_tower_302" and search_target != null and search_target.name == &"RadioDesk" else "搜刮中",
+		_lbl_hint.text = _tr("持续按住 E · %s %d%%", "Hold E · %s %d%%") % [
+			_tr("传输中", "Transmitting") if level_id == "broadcast_tower_302" and search_target != null and search_target.name == &"RadioDesk" else _tr("搜刮中", "Searching"),
 			floori(search_prog * 100.0)]
 	elif prioritizes_extraction():
-		_lbl_hint.text = "长按 E 撤离"
+		_lbl_hint.text = _tr("长按 E 撤离", "Hold E to extract")
 	elif near_half != null:
-		_lbl_hint.text = "E · 半人 %s 在发烧 —— 喂药 / 绕开 / 灭口" % near_half.tag
+		_lbl_hint.text = _tr("E · 半人 %s 在发烧 —— 喂药 / 绕开 / 灭口", "E · Half-human %s has fever — treat / bypass / silence") % near_half.tag
 	elif not mech.is_empty():
 		_lbl_hint.text = "E · " + String(mech.get("prompt", ""))
 	elif near_drop != null:
-		_lbl_hint.text = "E · 拾取掉落：%s" % String(near_drop.get_meta("label_zh", "物资"))
+		var drop_id := String(near_drop.get_meta("loot_id", ""))
+		var drop_name := item_name(drop_id) if (_is_en() and String(near_drop.get_meta("loot_kind", "")) == "item" and drop_id != "") \
+			else String(near_drop.get_meta("label_zh", _tr("物资", "Supplies")))
+		_lbl_hint.text = _tr("E · 拾取掉落：%s", "E · Pick up: %s") % drop_name
 	elif nearest_market() != null:
-		_lbl_hint.text = "E · 与黑市商人交谈 / 交易"
+		_lbl_hint.text = _tr("E · 与黑市商人交谈 / 交易", "E · Talk / trade with market broker")
 	elif nearest_survivor() != null:
-		_lbl_hint.text = "E · 与幸存者交谈"
+		_lbl_hint.text = _tr("E · 与幸存者交谈", "E · Talk to survivor")
 	elif nearest_container() != null or nearest_corpse() != null:
-		_lbl_hint.text = "长按 E 搜刮"
+		_lbl_hint.text = _tr("长按 E 搜刮", "Hold E to search")
 	elif near_exit:
-		_lbl_hint.text = "长按 E 撤离"
+		_lbl_hint.text = _tr("长按 E 撤离", "Hold E to extract")
 	elif dawn_t > 0.0:
-		_lbl_hint.text = "天快亮了 · 沿右上的蓝色方位前往撤离点"
+		_lbl_hint.text = _tr("天快亮了 · 沿右上的蓝色方位前往撤离点", "Dawn approaching · Follow the blue bearing to extraction")
 	else:
-		_lbl_hint.text = "WASD 移动   Ctrl 蹲行   F 手电   E 互动   Esc 暂停"
+		_lbl_hint.text = _tr("WASD 移动   Ctrl 蹲行   F 手电   Q 处决   E 互动   Esc 暂停",
+			"WASD Move   Ctrl Crouch   F Light   Q Execute   E Interact   Esc Pause")
 		if cur_is_gun():
-			_lbl_hint.text += "   R 装填"
+			_lbl_hint.text += _tr("   R 装填", "   R Reload")
+		if pack.has("water"):
+			_lbl_hint.text += _tr("   Z 热水", "   Z Water")
+		if pack.has("band"):
+			_lbl_hint.text += _tr("   H 绷带", "   H Bandage")
 	var hold_progress := maxf(extract_prog, search_prog)
 	var show_side_action := state == "play" and hold_progress <= 0.0 and not near_exit
 	if show_side_action and mate_id == "yelena":
-		_lbl_hint.text += "\nC 命令清杀兵停步" if _yelena_stop_cooldown <= 0.0 else "　·　C 冷却 %.0fs" % ceilf(_yelena_stop_cooldown)
+		_lbl_hint.text += _tr("\nC 命令清杀兵停步", "\nC Order OSK patrol to halt") if _yelena_stop_cooldown <= 0.0 \
+			else _tr("　·　C 冷却 %.0fs", "  ·  C cooldown %.0fs") % ceilf(_yelena_stop_cooldown)
 	elif show_side_action and mate_id == "zakhar":
 		var near_trader := nearest_market()
 		var near_body := nearest_corpse()
-		var zakhar_hint := "V 抢劫商人/半人"
+		var zakhar_hint := _tr("V 抢劫商人/半人", "V Rob trader/half-human")
 		if near_half != null and not bool(near_half.get_meta("zakhar_robbed", false)):
-			zakhar_hint = "V 抢半人物资"
+			zakhar_hint = _tr("V 抢半人物资", "V Rob half-human")
 		elif near_trader != null:
-			zakhar_hint = "V 抢商人物资"
+			zakhar_hint = _tr("V 抢商人物资", "V Rob trader")
 		elif near_half != null:
-			zakhar_hint = "E 半人抉择"
+			zakhar_hint = _tr("E 半人抉择", "E Half-human choice")
 		elif near_body != null:
-			zakhar_hint = "尸体搜刮额外 +1"
-		_lbl_hint.text += "　·　" + zakhar_hint
+			zakhar_hint = _tr("尸体搜刮额外 +1", "Extra +1 corpse loot")
+		_lbl_hint.text += _tr("　·　", "  ·  ") + zakhar_hint
 	_action_panel.visible = state == "play" or (state == "interaction" and interaction_kind == "sealed_meds")
 	_action_progress.visible = state == "play" and hold_progress > 0.0
 	_action_progress.value = clampf(hold_progress, 0.0, 1.0)
@@ -4514,23 +4610,25 @@ func _refresh_hud() -> void:
 		_chrome.set_danger(d)
 
 	# --- 中央读数 ---
-	var again_hint := "F5 / Enter / Esc 重来" if not in_campaign else "Enter 回 602 室"
+	var again_hint := _tr("F5 / Enter / Esc 重来", "F5 / Enter / Esc Retry") if not in_campaign else _tr("Enter 回 602 室", "Enter: Return to Room 602")
 	match state:
 		"play", "choice", "interaction":
 			_lbl_center.text = ""
 		"downed":
-			var downed_text := "被狂暴者扑倒了\n高烧的身体烫得像炉子。" \
-				if not downed_by_osk else "被清杀队枪击倒下\n枪声在雪地里远远传开。"
+			var downed_text := _tr("被狂暴者扑倒了\n高烧的身体烫得像炉子。", "Tackled by a rabid\nIts fevered body burns like a furnace.") \
+				if not downed_by_osk else _tr("被清杀队枪击倒下\n枪声在雪地里远远传开。", "Gunned down by the purge squad\nThe shot echoes across the snow.")
 			_lbl_center.text = "%s\n\n%s" % [downed_text, again_hint]
 			_hud_color(_lbl_center, SovietUI.BLOOD_HI)
 		"frozen":
-			_lbl_center.text = "体温耗尽，倒在了雪里\n\n%s" % again_hint
+			_lbl_center.text = _tr("体温耗尽，倒在了雪里\n\n%s", "Core warmth depleted — collapsed in the snow\n\n%s") % again_hint
 			_hud_color(_lbl_center, SovietUI.FROST)
 		"dawn":
-			_lbl_center.text = "天亮了\n你连滚带爬回到撤离点——只带得回一半。\n\n%s" % again_hint
+			_lbl_center.text = _tr("天亮了\n你连滚带爬回到撤离点——只带得回一半。\n\n%s",
+				"Dawn broke\nYou scrambled back to extraction — keeping only half your haul.\n\n%s") % again_hint
 			_hud_color(_lbl_center, SovietUI.FROST)
 		"abort":
-			_lbl_center.text = "你放弃了这次夜潜\n背包里的东西全留在了雪里。\n\n%s" % again_hint
+			_lbl_center.text = _tr("你放弃了这次夜潜\n背包里的东西全留在了雪里。\n\n%s",
+				"Raid aborted\nEverything in your pack was left in the snow.\n\n%s") % again_hint
 			_hud_color(_lbl_center, SovietUI.SIGNAL)
 		"extracted":
 			var names2: Array[String] = []
@@ -4538,20 +4636,23 @@ func _refresh_hud() -> void:
 				names2.append(item_name(id))
 			var line := ""
 			if prize == "dial":
-				line = "妈妈今晚有透析液了。" if has_prize else "空着手回去，妈妈还在等透析液。"
+				line = _tr("妈妈今晚有透析液了。", "Mother has dialysis fluid tonight.") if has_prize \
+					else _tr("空着手回去，妈妈还在等透析液。", "Empty-handed — Mother is still waiting for dialysis fluid.")
 			else:
-				line = "带回来的东西能换明天的口粮和药。" if not pack.is_empty() \
-					else "空着手回去，602 室还是冷的。"
-			var moral := "良知 %+d · 救下半人 %d · 误杀 %d · 卌 %s" % [int(conscience), half_saved, half_lost,
+				line = _tr("带回来的东西能换明天的口粮和药。", "What you brought back can buy tomorrow's rations and medicine.") if not pack.is_empty() \
+					else _tr("空着手回去，602 室还是冷的。", "Empty-handed — Room 602 stays cold.")
+			var moral := _tr("良知 %+d · 救下半人 %d · 误杀 %d · 卌 %s",
+				"Conscience %+d · Saved %d · Lost %d · Marks %s") % [int(conscience), half_saved, half_lost,
 				SovietUI.tally_glyphs(tally)]
-			var lmk_line := "勘踏 %d/%d · 借刀 ×%d" % [landmark_seen.size(), landmarks.size(), borrowed]
-			_lbl_center.text = "撤离成功 · %d 件物资\n%s\n%s\n%s\n%s\n\n%s" % [
-				pack.size(), "、".join(names2), line, moral, lmk_line,
-				"F5 / Enter / Esc 再来一夜" if not in_campaign else "Enter 回 602 室 · 结算"]
+			var lmk_line := _tr("勘踏 %d/%d · 借刀 ×%d", "Landmarks %d/%d · Lured ×%d") % [landmark_seen.size(), landmarks.size(), borrowed]
+			_lbl_center.text = _tr("撤离成功 · %d 件物资\n%s\n%s\n%s\n%s\n\n%s",
+				"EXTRACTED · %d ITEM(S)\n%s\n%s\n%s\n%s\n\n%s") % [
+				pack.size(), (", " if _is_en() else "、").join(names2), line, moral, lmk_line,
+				_tr("F5 / Enter / Esc 再来一夜", "F5 / Enter / Esc Play again") if not in_campaign else _tr("Enter 回 602 室 · 结算", "Enter: Return to Room 602 · Debrief")]
 			_hud_color(_lbl_center, SovietUI.FROST)
 	if _btn_end_return != null:
 		_btn_end_return.visible = in_campaign and END_STATES.has(state)
-		_btn_end_return.text = "回到 602 室" if in_campaign else ""
+		_btn_end_return.text = _tr("回到 602 室", "Return to Room 602") if in_campaign else ""
 
 
 func _on_end_return_pressed() -> void:

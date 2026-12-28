@@ -31,25 +31,45 @@ var _timer := 0.0
 var _moan := 0.0
 var _rng := RandomNumberGenerator.new()
 var anim = null                 # 程序化动画层（CharAnim.gd）
+var _prev_pos := Vector2.ZERO
+var _cur_pos := Vector2.ZERO
+var _sprite_base := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite
 
 func _ready() -> void:
 	_rng.randomize()
 	_moan = 1.5 + _rng.randf() * 3.0
+	_sprite_base = sprite.position
 	anim = CharAnim.new(sprite, _rng.randf())
 	anim.flash_gain = 0.45        # NightExplore 已经给过一层命中闪白
+	snap_visual()
+
+
+func snap_visual() -> void:
+	_prev_pos = global_position
+	_cur_pos = global_position
+
+
+func visual_position() -> Vector2:
+	if global_position != _cur_pos:
+		return global_position
+	return _prev_pos.lerp(_cur_pos, clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0))
 
 
 func _process(delta: float) -> void:
 	if anim != null:
+		anim.base_pos = _sprite_base + (visual_position() - global_position)
 		anim.update(delta)
 
 func _physics_process(delta: float) -> void:
+	_prev_pos = global_position
 	if state == "dead":
+		_cur_pos = global_position
 		return
 	if ctl == null or ctl.state != "play":
 		velocity = Vector2.ZERO
+		_cur_pos = global_position
 		_animate(delta, false)
 		return
 	match state:
@@ -73,6 +93,7 @@ func _physics_process(delta: float) -> void:
 		if _moan <= 0.0:
 			_moan = 3.5 + _rng.randf() * 2.5
 			ctl.emit_noise(global_position, 2.2, "half")
+	_cur_pos = global_position
 	_animate(delta, velocity.length() > 4.0)
 	if ctl != null and ctl.has_method("ai_step"):
 		ctl.ai_step(self, delta)
@@ -155,7 +176,8 @@ func _move_to(p: Vector2, spd_m: float, arrive_px: float = 6.0) -> bool:
 	var dm := _px2m(wp - global_position).normalized()
 	velocity = Vector2(dm.x * PPM, dm.y * PPM * SQ) * spd_m
 	move_and_slide()
-	facing = lerp_angle(facing, atan2(dm.y, dm.x), 0.15)
+	var turn_k := clampf(1.0 - exp(-9.0 * get_physics_process_delta_time()), 0.0, 1.0)
+	facing = lerp_angle(facing, atan2(dm.y, dm.x), turn_k)
 	return false
 
 static func _px2m(v: Vector2) -> Vector2:

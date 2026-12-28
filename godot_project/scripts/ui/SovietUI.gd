@@ -258,8 +258,15 @@ static func bearing_index(delta_m: Vector2) -> int:
 	return posmod(int(round(delta_m.angle() / (PI / 4.0))), 8)
 
 
+const _BEAR_EN := ["E", "SE", "S", "SW", "W", "NW", "N", "NE"]
+
+
 static func bearing_zh(delta_m: Vector2) -> String:
 	return _BEAR_ZH[bearing_index(delta_m)]
+
+
+static func bearing_en(delta_m: Vector2) -> String:
+	return _BEAR_EN[bearing_index(delta_m)]
 
 
 static func bearing_arrow(delta_m: Vector2) -> String:
@@ -272,6 +279,13 @@ static func bearing_line(delta_m: Vector2) -> String:
 	if d < 1.0:
 		return "就在脚下"
 	return "%s %s %dm" % [_BEAR_ARROW[bearing_index(delta_m)], _BEAR_ZH[bearing_index(delta_m)], int(round(d))]
+
+
+static func bearing_line_en(delta_m: Vector2) -> String:
+	var d := delta_m.length()
+	if d < 1.0:
+		return "Here"
+	return "%s %s %dm" % [_BEAR_ARROW[bearing_index(delta_m)], _BEAR_EN[bearing_index(delta_m)], int(round(d))]
 
 
 ## 秒 → mm:ss（电传钟）

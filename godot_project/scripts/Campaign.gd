@@ -315,7 +315,7 @@ func _raid_key(k: int) -> void:
 	if sim.greybox_raid().over:
 		return
 	match k:
-		KEY_Q:
+		KEY_Q, KEY_Z:
 			sim.greybox_raid().drink()
 		KEY_H:
 			sim.greybox_raid().use_bandage()

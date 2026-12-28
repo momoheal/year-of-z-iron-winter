@@ -80,6 +80,9 @@ var _paw_m := 0.0                   # 距上一个爪印走了多少米
 var _marked := {}                   # Node2D -> Label（持续标记）
 var _barked := {}                   # 已叫声提示过的目标
 var _exit_beacon := false           # 伊万：撤离点光圈是否已放
+var _prev_pos := Vector2.ZERO
+var _cur_pos := Vector2.ZERO
+var _last_interp_off := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -121,6 +124,29 @@ func _ready() -> void:
 	var breath = load("res://scripts/night/Breath.gd").new()
 	add_child(breath)
 	breath.position = Vector2(26, -58) if mate_id == "ash" else Vector2(8, -84)
+	snap_visual()
+
+
+func snap_visual() -> void:
+	_prev_pos = global_position
+	_cur_pos = global_position
+
+
+func visual_position() -> Vector2:
+	if global_position != _cur_pos:
+		return global_position
+	return _prev_pos.lerp(_cur_pos, clampf(Engine.get_physics_interpolation_fraction(), 0.0, 1.0))
+
+
+func _process(_delta: float) -> void:
+	var off := visual_position() - global_position
+	var diff := off - _last_interp_off
+	if not diff.is_zero_approx():
+		if is_instance_valid(_sprite):
+			_sprite.position += diff
+		if is_instance_valid(_weapon_sprite):
+			_weapon_sprite.position += diff
+		_last_interp_off = off
 
 
 func _setup_attack_weapon() -> void:
@@ -159,11 +185,13 @@ func _dist_m(a: Vector2, b: Vector2) -> float:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player_target):
 		return
+	_prev_pos = global_position
 	var to_player: Vector2 = player_target.global_position - global_position
 	var dist := to_player.length()
 	if dist > teleport_dist:
 		global_position = player_target.global_position - to_player.normalized() * (follow_dist * 0.6)
 		velocity = Vector2.ZERO
+		snap_visual()
 		return
 	var support_target := _find_support_target()
 	var chase_target := support_target if mate_id == "ash" else null
@@ -187,9 +215,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, move_speed * delta * 6.0)
 	move_and_slide()
+	_cur_pos = global_position
 	_drop_track(delta)
 	_update_combat_support(support_target, delta)
 	_update_walk_anim(delta)
+	_last_interp_off = Vector2.ZERO
 	_update_perks(delta)
 	if ctl != null and ctl.has_method("ai_step"):
 		ctl.ai_step(self, delta)

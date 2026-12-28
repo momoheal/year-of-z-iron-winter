@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "asset_count": 903,
+  "asset_count": 824,
   "generated_by": "tools/art_gen/verify_assets.py",
   "manifest_files": [
    "night_archive_manifest.json",
@@ -49,20 +49,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/CHR_01_Aleksei/CHR_01_Aleksei_Sheet_Expanded.png": {
-   "bytes": 928015,
-   "declared_size": null,
-   "family": "character_sheet",
-   "manifest": null,
-   "path": "res://art/10_characters/CHR_01_Aleksei/CHR_01_Aleksei_Sheet_Expanded.png",
-   "pivot": null,
-   "real_size": [
-    864,
-    1008
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/CHR_03_Rabid/CHR_03_Rabid_Sheet.png": {
    "bytes": 349145,
@@ -137,20 +123,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Aleksei.png": {
-   "bytes": 526435,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Aleksei.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Aleksei_Calm.png": {
    "bytes": 526435,
@@ -263,20 +235,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Anna.png": {
-   "bytes": 523977,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Anna.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Anna_Calm.png": {
    "bytes": 523977,
@@ -488,20 +446,6 @@
    "ref": "code",
    "ref_by": "完整路径"
   },
-  "10_characters/portraits/PRT_Chernov.png": {
-   "bytes": 528431,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Chernov.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "10_characters/portraits/PRT_Chernov_Calm.png": {
    "bytes": 528431,
    "declared_size": null,
@@ -613,20 +557,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Fyodor.png": {
-   "bytes": 562337,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Fyodor.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Fyodor_Calm.png": {
    "bytes": 562337,
@@ -823,20 +753,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Ivan.png": {
-   "bytes": 536133,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Ivan.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Ivan_Calm.png": {
    "bytes": 536133,
@@ -1243,20 +1159,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Lyudmila.png": {
-   "bytes": 557242,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Lyudmila.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Lyudmila_Calm.png": {
    "bytes": 557242,
@@ -1832,20 +1734,6 @@
    "ref": "code",
    "ref_by": "完整路径"
   },
-  "10_characters/portraits/PRT_Yelena.png": {
-   "bytes": 508908,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Yelena.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "10_characters/portraits/PRT_Yelena_Calm.png": {
    "bytes": 508908,
    "declared_size": null,
@@ -1943,20 +1831,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "10_characters/portraits/PRT_Zakhar.png": {
-   "bytes": 476665,
-   "declared_size": null,
-   "family": "portrait",
-   "manifest": null,
-   "path": "res://art/10_characters/portraits/PRT_Zakhar.png",
-   "pivot": null,
-   "real_size": [
-    512,
-    512
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "10_characters/portraits/PRT_Zakhar_Calm.png": {
    "bytes": 476665,
@@ -2605,8 +2479,8 @@
     1086,
     1448
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_602_StorageCrates.png": {
    "bytes": 2203987,
@@ -2723,8 +2597,8 @@
     419,
     319
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Anna_FieldMedicalSatchel_Open.png": {
    "bytes": 161838,
@@ -3209,8 +3083,8 @@
     542,
     419
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Archive_RecordCrates.png": {
    "bytes": 260116,
@@ -3283,8 +3157,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Ash_ColdstoreBlanket.png": {
    "bytes": 163326,
@@ -3951,8 +3825,8 @@
     424,
     345
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Boiler_SteamPipe.png": {
    "bytes": 537344,
@@ -4369,8 +4243,8 @@
     415,
     200
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Canteen_PantryDoor.png": {
    "bytes": 155773,
@@ -4403,8 +4277,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Canteen_RyeVat.png": {
    "bytes": 201476,
@@ -5397,8 +5271,8 @@
     349,
     335
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Greenhouse_SeedLocker.png": {
    "bytes": 480064,
@@ -6295,8 +6169,8 @@
     247,
     469
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Lana_ThinCottonShoes.png": {
    "bytes": 151184,
@@ -6419,8 +6293,8 @@
     1536,
     1024
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Manor_Forklift.png": {
    "bytes": 314471,
@@ -6513,8 +6387,8 @@
     419,
     319
    ],
-   "ref": "manifest",
-   "ref_by": "manifest 登记"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Manor_NegativeStrip.png": {
    "bytes": 133290,
@@ -7053,8 +6927,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_MineNo3_EvidenceCase_Sealed.png": {
    "bytes": 168634,
@@ -7067,8 +6941,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_MineNo3_Headframe.png": {
    "bytes": 419424,
@@ -7313,8 +7187,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Pavel_Stand.png": {
    "bytes": 9895,
@@ -7861,8 +7735,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_RedStar_Snowy.png": {
    "bytes": 75129,
@@ -7909,8 +7783,8 @@
     502,
     293
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_RyeVat.png": {
    "bytes": 14499,
@@ -9593,8 +9467,8 @@
     294,
     396
    ],
-   "ref": "runtime",
-   "ref_by": "res://art/30_props/PRP_%s_%s.png"
+   "ref": "code",
+   "ref_by": "完整路径"
   },
   "30_props/PRP_Zakhar_SalvageSack.png": {
    "bytes": 112616,
@@ -10016,20 +9890,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "40_interiors/BG_602_Arsenal.png": {
-   "bytes": 2760774,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/40_interiors/BG_602_Arsenal.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "40_interiors/BG_602_Arsenal_Empty.png": {
    "bytes": 2338249,
    "declared_size": null,
@@ -10043,20 +9903,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "40_interiors/BG_602_Mother.png": {
-   "bytes": 3093782,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/40_interiors/BG_602_Mother.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "40_interiors/BG_602_Mother_Alive_Integrated.png": {
    "bytes": 2393889,
@@ -10085,20 +9931,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "40_interiors/BG_602_Storage.png": {
-   "bytes": 2843591,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/40_interiors/BG_602_Storage.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "40_interiors/BG_602_Storage_Integrated.png": {
    "bytes": 2544314,
@@ -10935,20 +10767,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_apartment_exchange_scene_alt.jpg": {
-   "bytes": 455080,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_apartment_exchange_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_apartment_mother_reassurance_alt.jpg": {
    "bytes": 356249,
    "declared_size": null,
@@ -11005,48 +10823,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_birch_ash_tracking_scene_alt.jpg": {
-   "bytes": 474786,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_birch_ash_tracking_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_boiler_heat_returns_residents_alt.jpg": {
-   "bytes": 369214,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_boiler_heat_returns_residents_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_boiler_steamline_discovery_alt.jpg": {
-   "bytes": 353104,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_boiler_steamline_discovery_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_boxcar03_survivors_reveal_v1.png": {
    "bytes": 2401309,
    "declared_size": null,
@@ -11089,34 +10865,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_broadcast_lana_anna_testimony_close_alt.jpg": {
-   "bytes": 366115,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_broadcast_lana_anna_testimony_close_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_broadcast_pavel_switch_repair_alt.jpg": {
-   "bytes": 378608,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_broadcast_pavel_switch_repair_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_broadcast_scene.jpg": {
    "bytes": 363130,
    "declared_size": null,
@@ -11145,20 +10893,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_broadcast_siege_exterior_alt2.jpg": {
-   "bytes": 329397,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_broadcast_siege_exterior_alt2.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_broadcast_siege_scene.jpg": {
    "bytes": 526891,
    "declared_size": null,
@@ -11173,20 +10907,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_broadcast_siege_scene_alt.jpg": {
-   "bytes": 366581,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_broadcast_siege_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_broadcast_testimony_scene.jpg": {
    "bytes": 519011,
    "declared_size": null,
@@ -11200,20 +10920,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_broadcast_testimony_scene_alt.jpg": {
-   "bytes": 411614,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_broadcast_testimony_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_broadcast_yelena_goldbraid_alt2.jpg": {
    "bytes": 357539,
@@ -11271,34 +10977,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_canteen_c0c.jpg": {
-   "bytes": 290214,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_canteen_c0c.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_canteen_last_ration_scene_alt.jpg": {
-   "bytes": 371507,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_canteen_last_ration_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_canteen_pavel_toolbag_v2.jpg": {
    "bytes": 482226,
    "declared_size": null,
@@ -11327,20 +11005,6 @@
    "ref": "runtime",
    "ref_by": "cg_%s_scene.jpg"
   },
-  "60_ui/cg/cg_canteen_vasily_qte_fyodor_v1.png": {
-   "bytes": 2231218,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_canteen_vasily_qte_fyodor_v1.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_canteen_vasily_qte_fyodor_v2.png": {
    "bytes": 2379810,
    "declared_size": null,
@@ -11354,20 +11018,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_coldstore_ash_recruitment_alt.jpg": {
-   "bytes": 363187,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_coldstore_ash_recruitment_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_coldstore_c0.jpg": {
    "bytes": 227370,
@@ -11439,90 +11089,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_companion_estrangement_harsh_route_alt.jpg": {
-   "bytes": 327245,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_companion_estrangement_harsh_route_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_companions_trust_compassionate_route_alt.jpg": {
-   "bytes": 387169,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_companions_trust_compassionate_route_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_crag_lana_hand_v2.jpg": {
-   "bytes": 425659,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_crag_lana_hand_v2.jpg",
-   "pivot": null,
-   "real_size": [
-    1664,
-    936
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_crag_lana_hand_v3.jpg": {
-   "bytes": 393544,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_crag_lana_hand_v3.jpg",
-   "pivot": null,
-   "real_size": [
-    1664,
-    936
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_crag_lana_hand_v4.png": {
-   "bytes": 2739148,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_crag_lana_hand_v4.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_crag_lana_hand_v5.png": {
-   "bytes": 2562580,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_crag_lana_hand_v5.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_crag_lana_hand_v6.png": {
    "bytes": 2472321,
    "declared_size": null,
@@ -11579,20 +11145,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_eaglecliff_derailment_alt.jpg": {
-   "bytes": 455372,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_eaglecliff_derailment_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_eaglecliff_derailment_scene.jpg": {
    "bytes": 549020,
    "declared_size": null,
@@ -11606,20 +11158,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_eaglecliff_lana_004_rescue_alt2.jpg": {
-   "bytes": 376814,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_eaglecliff_lana_004_rescue_alt2.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_ending_broadcast_breach_302_alt.jpg": {
    "bytes": 419754,
@@ -11635,20 +11173,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_ending_closed_car_firelight_alt.jpg": {
-   "bytes": 348557,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_ending_closed_car_firelight_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_ending_crawl_back_cellar_alt.jpg": {
    "bytes": 305063,
    "declared_size": null,
@@ -11662,20 +11186,6 @@
    ],
    "ref": "code",
    "ref_by": "完整路径"
-  },
-  "60_ui/cg/cg_ending_sealed_004_car_alt.jpg": {
-   "bytes": 365985,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_ending_sealed_004_car_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_ending_true_alpha_hello_lana.jpg": {
    "bytes": 473254,
@@ -11789,20 +11299,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_greenhouse_seed_cache_discovery_alt.jpg": {
-   "bytes": 452024,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_greenhouse_seed_cache_discovery_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_intro_city.jpg": {
    "bytes": 279871,
    "declared_size": null,
@@ -11816,48 +11312,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_intro_city_winter_dusk_alt.jpg": {
-   "bytes": 401469,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_intro_city_winter_dusk_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_intro_lana.jpg": {
-   "bytes": 240729,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_intro_lana.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_intro_lana_receipt_v2.jpg": {
-   "bytes": 440147,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_intro_lana_receipt_v2.jpg",
-   "pivot": null,
-   "real_size": [
-    1664,
-    936
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_intro_lana_receipt_v3.jpg": {
    "bytes": 388997,
@@ -11900,20 +11354,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_lana_external_medical_support_memory_alt.jpg": {
-   "bytes": 401230,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_lana_external_medical_support_memory_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_manor_c0.jpg": {
    "bytes": 200610,
@@ -12040,20 +11480,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_manor_yelena_arrival_alt.jpg": {
-   "bytes": 423302,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_manor_yelena_arrival_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_manor_yelena_zhukov_confront_v1.png": {
    "bytes": 2402616,
@@ -12195,34 +11621,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_market_distant_trade_point_alt.jpg": {
-   "bytes": 347126,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_market_distant_trade_point_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_market_halfwolf_trader_alt.jpg": {
-   "bytes": 388617,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_market_halfwolf_trader_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_market_scene.jpg": {
    "bytes": 220064,
    "declared_size": null,
@@ -12236,34 +11634,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_market_zakhar_ledger_alt.jpg": {
-   "bytes": 391401,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_market_zakhar_ledger_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_market_zakhar_osk_visual_contrast_alt.jpg": {
-   "bytes": 393710,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_market_zakhar_osk_visual_contrast_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_marshalling_c0.jpg": {
    "bytes": 535190,
@@ -12293,34 +11663,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_marshalling_c0c.jpg": {
-   "bytes": 445940,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_marshalling_c0c.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_marshalling_ivan_dispatch_alt.jpg": {
-   "bytes": 400471,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_marshalling_ivan_dispatch_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_marshalling_last_train_departure_alt.jpg": {
    "bytes": 405161,
    "declared_size": null,
@@ -12349,34 +11691,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_marshalling_yelena_patrol_pause_alt.jpg": {
-   "bytes": 404162,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_marshalling_yelena_patrol_pause_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_mine_boiko_rescue_alt.jpg": {
-   "bytes": 348341,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_mine_boiko_rescue_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_mine_detonator_scene.jpg": {
    "bytes": 456086,
    "declared_size": null,
@@ -12390,34 +11704,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_mine_detonator_scene_alt.jpg": {
-   "bytes": 354381,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_mine_detonator_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_mine_no3_evacuation_alt.jpg": {
-   "bytes": 378958,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_mine_no3_evacuation_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_mine_no3_tape_recording_v1.png": {
    "bytes": 3258196,
@@ -12488,34 +11774,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_pasha_watchtower_scene_alt.jpg": {
-   "bytes": 434302,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_pasha_watchtower_scene_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_pasha_watchtower_scene_v2.jpg": {
-   "bytes": 394041,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_pasha_watchtower_scene_v2.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_redzone_mother_aftermath_v1.png": {
    "bytes": 2684642,
@@ -12615,20 +11873,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_sanitarium_anna_calm_patients_alt.jpg": {
-   "bytes": 309836,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_sanitarium_anna_calm_patients_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_sanitarium_c0.jpg": {
    "bytes": 229584,
    "declared_size": null,
@@ -12670,20 +11914,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_sanitarium_escape_corridor_alt.jpg": {
-   "bytes": 388099,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_sanitarium_escape_corridor_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_sanitarium_scene.jpg": {
    "bytes": 253006,
@@ -12825,62 +12055,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "60_ui/cg/cg_underpass_dawn_evacuation_alt.jpg": {
-   "bytes": 400051,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_underpass_dawn_evacuation_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_underpass_shelter_meeting_alt.jpg": {
-   "bytes": 334671,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_underpass_shelter_meeting_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_workshop_lights_return_alt.jpg": {
-   "bytes": 402927,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_workshop_lights_return_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_workshop_mechanic_repair_alt.jpg": {
-   "bytes": 389176,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_workshop_mechanic_repair_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "60_ui/cg/cg_yard_c0.jpg": {
    "bytes": 222248,
    "declared_size": null,
@@ -12894,34 +12068,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_yard_c0b.jpg": {
-   "bytes": 398023,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_yard_c0b.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "60_ui/cg/cg_yard_chernov_father_son_intro_alt.jpg": {
-   "bytes": 387666,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_yard_chernov_father_son_intro_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/cg/cg_yard_scene.jpg": {
    "bytes": 256209,
@@ -12964,20 +12110,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "60_ui/cg/cg_zakhar_salvage_spotted_alt.jpg": {
-   "bytes": 329404,
-   "declared_size": null,
-   "family": "cg",
-   "manifest": null,
-   "path": "res://art/60_ui/cg/cg_zakhar_salvage_spotted_alt.jpg",
-   "pivot": null,
-   "real_size": [
-    1376,
-    768
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "60_ui/opening_courtyard.png": {
    "bytes": 2849439,
@@ -13106,20 +12238,6 @@
    "ref": "code",
    "ref_by": "前缀常量+后缀字面量"
   },
-  "80_maps/Archive/cutout-source.png": {
-   "bytes": 1537654,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Archive/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1774,
-    887
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Archive/map.png": {
    "bytes": 3545157,
    "declared_size": [
@@ -13154,20 +12272,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/Birch/cutout-source.png": {
-   "bytes": 1179878,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Birch/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1752,
-    897
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Birch/map.png": {
    "bytes": 4100844,
    "declared_size": [
@@ -13201,20 +12305,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Boiler/cutout-source.png": {
-   "bytes": 1633923,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Boiler/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1774,
-    887
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Boiler/map.png": {
    "bytes": 3459577,
@@ -13315,34 +12405,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/BroadcastTower302/qa/nav/nav-debug.png": {
-   "bytes": 2583730,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/BroadcastTower302/qa/nav/nav-debug.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "80_maps/Canteen/cutout-source.png": {
-   "bytes": 1298633,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Canteen/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1774,
-    887
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Canteen/map.png": {
    "bytes": 3195008,
    "declared_size": [
@@ -13376,20 +12438,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Coldstore/cutout-source.png": {
-   "bytes": 2024234,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Coldstore/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Coldstore/map.png": {
    "bytes": 3414384,
@@ -13490,34 +12538,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/EagleBeakCliff/qa/nav/nav-debug.png": {
-   "bytes": 2376661,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/EagleBeakCliff/qa/nav/nav-debug.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "80_maps/Greenhouse/cutout-source.png": {
-   "bytes": 2089586,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Greenhouse/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1903,
-    826
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Greenhouse/map.png": {
    "bytes": 3690609,
    "declared_size": [
@@ -13551,20 +12571,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Manor/cutout-source.png": {
-   "bytes": 2474334,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Manor/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Manor/map.png": {
    "bytes": 3638894,
@@ -13600,20 +12606,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/Market/cutout-source.png": {
-   "bytes": 2295947,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Market/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Market/map.png": {
    "bytes": 3482294,
    "declared_size": [
@@ -13647,20 +12639,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Marshalling/cutout-source.png": {
-   "bytes": 2188574,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Marshalling/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Marshalling/map.png": {
    "bytes": 3606217,
@@ -13696,20 +12674,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/MineNo3/cutout-source.png": {
-   "bytes": 2211253,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/MineNo3/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/MineNo3/map.png": {
    "bytes": 3899410,
    "declared_size": [
@@ -13743,20 +12707,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Sanitarium/cutout-source.png": {
-   "bytes": 1269162,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Sanitarium/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1752,
-    897
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Sanitarium/map.png": {
    "bytes": 3241727,
@@ -13857,34 +12807,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/StationBuranYard/qa/nav/nav-debug.png": {
-   "bytes": 2627914,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/StationBuranYard/qa/nav/nav-debug.png",
-   "pivot": null,
-   "real_size": [
-    1672,
-    941
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
-  "80_maps/Underpass/cutout-source.png": {
-   "bytes": 1182371,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Underpass/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1774,
-    887
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Underpass/map.png": {
    "bytes": 3578057,
    "declared_size": [
@@ -13919,20 +12841,6 @@
    "ref": "code",
    "ref_by": "完整文件名"
   },
-  "80_maps/Workshop/cutout-source.png": {
-   "bytes": 2672752,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Workshop/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
-  },
   "80_maps/Workshop/map.png": {
    "bytes": 3432182,
    "declared_size": [
@@ -13966,20 +12874,6 @@
    ],
    "ref": "code",
    "ref_by": "完整文件名"
-  },
-  "80_maps/Yard/cutout-source.png": {
-   "bytes": 2334532,
-   "declared_size": null,
-   "family": "other",
-   "manifest": null,
-   "path": "res://art/80_maps/Yard/cutout-source.png",
-   "pivot": null,
-   "real_size": [
-    1536,
-    1024
-   ],
-   "ref": "none",
-   "ref_by": null
   },
   "80_maps/Yard/map.png": {
    "bytes": 3596734,
