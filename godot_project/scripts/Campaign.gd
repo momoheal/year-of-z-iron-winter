@@ -463,7 +463,7 @@ func _draw_city_map() -> void:
 		var text_col := Color("#f5ebd6") if sel else (Color(0.84, 0.88, 0.92, 0.96) if ok2 else Color(0.62, 0.68, 0.74, 0.68))
 		draw_string(font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, text_col)
 	# 左上角图幅标头牌
-	var header_txt := "НОВОРСК-17 · 第 %d 夜" % sim.day if sim.lang == "zh" else "NOVORSK-17 · NIGHT %d" % sim.day
+	var header_txt := "НОВОРСК · 第 %d 夜" % sim.day if sim.lang == "zh" else "NOVORSK-17 · NIGHT %d" % sim.day
 	var htw := font.get_string_size(header_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var hbox := Rect2(MAP_RECT.position + Vector2(10, 10), Vector2(htw + 22.0, 26.0))
 	draw_rect(hbox, Color(0.04, 0.055, 0.065, 0.90), true)

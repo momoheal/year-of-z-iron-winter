@@ -41,7 +41,8 @@
     "帕维尔老爹": "pavel",
     "帕维尔": "pavel",
     "督察专员": "osk",
-    "清杀队": "osk"
+    "清杀队": "osk",
+    "车工格里沙": ""
   },
   "scenes": {
     "0-1": {
@@ -68,9 +69,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "调度长用指甲剔了剔牙缝，把一张三联复写单推到阿列克谢面前。单子旁边压着区管委后勤科的一页便签，上面盖着褪色的椭圆章：瑞士 409 批腹膜透析液，超额留用，配额一箱（6袋）。",
+          "zh": "调度长用指甲剔了剔牙缝，把一张三联复写单推到阿列克谢面前。单子旁边压着区管委后勤科的一页便签，上面盖着褪色的椭圆章：瑞士 409 批腹膜透析浓缩配液，超额留用，一箱。按省着用的法子，这一箱够撑十来天。",
           "stage": "",
-          "en": "The dispatcher picked at his teeth with a fingernail and slid a triplicate carbon form across to Aleksei. Beside it lay a memo from the logistics section of the District Rationing Committee, stamped with a faded oval seal: Swiss Batch 409 peritoneal dialysis fluid, retained beyond quota, one case allocated (6 bags)."
+          "en": "The chief dispatcher picked his teeth with a fingernail and slid a triplicate carbon form across to Aleksei. Beside it lay a District Committee logistics slip stamped with a faded oval seal: Swiss Batch-409 peritoneal dialysis concentrate, excess allocation, one crate. Rationed carefully, it would last about ten days."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -84,9 +85,9 @@
           "w": "调度长",
           "role": "dispatcher",
           "mood": "calm",
-          "zh": "内务部要把 004 号闷罐编进铁壳号，走固定循环。送完一批，空车拉回来接下一批。底单在电传机里。你签个字，本周指标算咱们超额。你妈那一箱药，明早头一班吉斯卡车送进你们楼。",
+          "zh": "内务部要把 004 号闷罐编进铁壳号，走固定循环。送完一批，空车拉回来接下一批。底单在电传机里。你签个字，本周指标算咱们超额。你妈那一箱药，明早头一班吉斯卡车，让杜布罗夫顺道送进你们楼。",
           "stage": "（把印泥盒推过来，铁盒盖在桌面上蹭出一道白印）",
-          "en": "Interior wants Car 004 on the Buran roster. It'll run the same route, come back empty, and load the next group. The office copy is in the teletype. Sign here and we beat this week's quota. The first ZiS truck tomorrow will bring that case of medicine to your building."
+          "en": "The Interior Ministry is putting Boxcar 004 onto the Buran in fixed rotation — haul a load out, bring the empty car back for the next. The master slip is in the teletype. Sign it and our weekly quota is over target. Your mother's crate of medicine goes into your building on Dubrov's first ZiS truck tomorrow morning."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -137,7 +138,7 @@
           "en": "Ivan lifted the curtain and went out; the draught turned up one corner of the carbon paper on the desk."
         }
       ],
-      "choices_markdown": "**【抉择 E0 · 签字时刻】**\n- **E0-1（低头签字）**：阿列克谢闭了闭眼，钢笔在第三联末尾划下“阿·莫罗佐夫”。复写纸背面洇出紫黑色的笔迹。电传终端绿灯亮起，打印针咔嗒作响：`【004 号车皮入编调拨单已受理 · 随车联留存】`。\n- **E0-2（迟疑核对）**：阿列克谢把入编单从头看了一遍，直到调度长伸手去抽那张透析液批条。他一把按住批条，在签发栏签下名字。\n- **E0-3（试图划掉陪护栏）**：调度长夺过钢笔，直接在上面盖上公章：“别犯蠢。少了这一栏，就得退回去重开单子。”阿列克谢看着公章落下，在签发栏补上了自己的名字。\n\n工人提着铆钉枪走过站台。随车联被锁进一块厚黄铜夹板，四枚铆钉结结实实打进 004 号闷罐车厢的铁门框上，随后刷上了一层防冻清漆。在风雪里，黄铜铭牌上阿列克谢的签名透着冰冷的反光。\n\n汽笛拉响，铁轨在脚底下震颤。阿列克谢把那张透析液批条塞进大衣内袋，贴着胸口。隔着粗呢子布，纸片像冰块一样硌着肋骨。\n\n签字次日清晨，那箱 409 批透析液送到了 602 室。此后 004 号车皮随铁壳号跑了六趟，送完一批，空车就回场。签字十天后，妹妹拉娜在红区外围筛查时被带走。隔天，602 室收到她的红码转运回执：档案编号 0420，去向栏被黑章整个盖住了。",
+      "choices_markdown": "**【抉择 E0 · 签字时刻】**\n- **E0-1（低头签字）**：阿列克谢闭了闭眼，钢笔在第三联末尾划下“阿·莫罗佐夫”。复写纸背面洇出紫黑色的笔迹。电传终端绿灯亮起，打印针咔嗒作响：`【004 号车皮入编调拨单已受理 · 随车联留存】`。\n- **E0-2（迟疑核对）**：阿列克谢把入编单从头看了一遍，直到调度长伸手去抽那张透析液批条。他一把按住批条，在签发栏签下名字。\n- **E0-3（试图划掉陪护栏）**：调度长夺过钢笔，直接在上面盖上公章：“别犯蠢。少了这一栏，就得退回去重开单子。”阿列克谢看着公章落下，在签发栏补上了自己的名字。\n\n工人提着铆钉枪走过站台。随车联被锁进一块厚黄铜夹板，四枚铆钉结结实实打进 004 号闷罐车厢的铁门框上，随后刷上了一层防冻清漆。在风雪里，黄铜铭牌上阿列克谢的签名透着冰冷的反光。\n\n汽笛拉响，铁轨在脚底下震颤。阿列克谢把那张透析液批条塞进大衣内袋，贴着胸口。隔着粗呢子布，纸片像冰块一样硌着肋骨。\n\n签字次日清晨，杜布罗夫把那箱配液送到了 602 室。此后 004 号车皮随铁壳号跑了六趟，送完一批，空车就回场。签字十天后，妹妹拉娜在红区外围筛查时被带走。隔天，602 室收到她的红码转运回执：档案编号 0420，去向栏被黑章整个盖住了。",
       "title_en": "Green Lights, Boxcars, and a Signature"
     },
     "1-1": {
@@ -228,17 +229,17 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "墙角那个用铁皮外壳包着的寻呼终端突然剧烈蜂鸣起来。午夜 24:00 整，终端上那颗绿色的信号灯骤然亮起，伴随着打字机般干涩的走纸声：\n【第3工人居住区：今日生活必需品及药品配额已全部签收 · 签发人：核算主任 杜布罗夫】",
+          "zh": "墙角那个用铁皮外壳包着的寻呼终端突然剧烈蜂鸣起来。午夜 24:00 整，终端上那颗绿色的信号灯骤然亮起，伴随着打字机般干涩的走纸声：\n【第3工人居住区：今日生活必需品及药品配额已全部签收 · 签发人：核算主任 瓦莲京娜】",
           "stage": "",
-          "en": "In the corner, the pager terminal sheathed in sheet metal burst into a shrill buzz. At precisely midnight 24:00 its green lamp snapped on, accompanied by the dry, typewriter-like feeding of paper: [Workers' Residential Block 3: today's quotas of necessities and medicine all signed for · Issuing officer: Chief Accountant Dubrov]."
+          "en": "In the corner, the tin-cased paging terminal buzzed sharply. At midnight sharp, its green light snapped on as the paper tape clicked out:\n[Workers' Block 3: Today's necessities and medicine quota signed in full · Authorized by Chief Accountant Valentina]"
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "整栋楼的管道里，原本微弱的蒸汽哨声噗地断了。为了在系统里换取“全楼保暖评级达标”，核算站强行把所有未送达的配额勾选为“已签收”。",
+          "zh": "整栋楼的管道里，原本微弱的蒸汽哨声噗地断了。为了保住整栋楼的医疗备电和半截暖气，核算主任瓦莲京娜不得不在午夜前把所有未送达的配额强行勾选为“已签收”。",
           "stage": "",
-          "en": "In the pipes throughout the building the faint steam whistle gave a puff and stopped. To earn the system's “whole-building heating rating: compliant,” the accounting office had ticked every undelivered quota as “signed for.”"
+          "en": "In the pipes throughout the building the faint steam whistle gave a puff and stopped. To keep the building's medical backup power and half-heat alive, Chief Accountant Valentina had to tick every undelivered quota as “signed for” before midnight."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -652,9 +653,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "货场换岗时，阿列克谢从煤水塔后绕过一排待报废的配给箱。调度箱背面贴着一张受潮的编组单：「铁壳号 · 第 7 次特别运输 · 第三节闷罐 · 档案 0401—0576」。这一趟押了一百七十六人。阿列克谢从 0401 数到 0420，手指停住了。终到栏只印了「乌拉尔山线 · 销账点」。一个戴蓝袖章的核算员正把没收来的手套、滤芯和烟草重新分堆，手里那本账簿没有一页写着失主的名字。",
+          "zh": "货场换岗时，阿列克谢从煤水塔后绕过一排待报废的配给箱。调度箱背面贴着一张受潮的预编组配车计划单：「铁壳号 · 第 7 次特别运输预编组 · 拟编 004 号闷罐（第三节） · 留观批次 0401—0576，拟核载一百七十六人」。车还没装满发车；阿列克谢从 0401 数到 0420，手指停住了。终到栏只印了「乌拉尔山线 · 销账点」。一个戴蓝袖章的核算员正把没收来的手套、滤芯和烟草重新分堆，手里那本账簿没有一页写着失主的名字。",
           "stage": "",
-          "en": "At shift change, Aleksei skirts a row of old ration crates behind the coaling tower. A damp consist sheet is stuck to the back of the dispatch box: Buran, Special Run 7, Boxcar Three, Files 0401–0576. One hundred and seventy-six people on this run. His finger follows the numbers from 0401 and stops at 0420. The destination field reads Urals Line · Closure Point. Nearby, an accountant with a blue armband sorts confiscated gloves, filters, and tobacco. His ledger carries none of their owners' names."
+          "en": "During the yard shift change, Aleksei skirted a row of condemned ration crates behind the water tower. Pasted to a dispatch box was a damp pre-consist sheet: “Buran · Special Transport No. 7 (Pre-Consist) · Planned Car 004 (Boxcar Three) · Quarantine Batch 0401–0576, planned load 176 persons.” The train had not filled or departed yet. Aleksei counted from 0401 to 0420 and his finger stopped. The destination line read only “Ural Mountain Line · Closure Point.” A blue-armband clerk was sorting confiscated gloves, filters, and tobacco; not a single page of his ledger bore an owner's name."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -700,9 +701,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "sad",
-          "zh": "白桦林公寓原本是一栋纺织女工宿舍，如今整栋楼被四米高的铁丝网和铁皮封板包裹得像一只铁皮棺材。一楼的所有门窗全被厚钢板封死，只在东侧留了一个半米见方的铁抽屉窗口，用于每日下午四点前进行物资交接。",
+          "zh": "白桦林公寓（4 号楼）原本是一栋纺织女工宿舍，与 601、602 室所在的 3 号楼隔着一条二十米宽的积雪内院正面对望。如今整栋楼被四米高的铁丝网和铁皮封板包裹得像一只铁皮棺材，一楼门窗全被厚钢板封死，只在朝东正对内院的墙上留了一个半米见方的铁抽屉窗口，用于每日下午四点前进行物资交接。",
           "stage": "",
-          "en": "Birch Grove Apartments was once a dormitory for female textile workers; now the whole building is wrapped in four-metre wire mesh and sheet-metal panels like a tin coffin. Every door and window on the ground floor is sealed shut with thick steel plate, save for a half-metre-square iron drawer-hatch on the east side, used for the daily handover of supplies before four o'clock each afternoon."
+          "en": "Birch Grove Apartments (Block 4) had once housed textile workers, facing Block 3—where Rooms 601 and 602 stood—across a twenty-meter snow courtyard. Now four-meter barbed wire and sheet iron sealed the building like a tin coffin; every ground-floor window was plated shut save a half-meter iron drawer on the east courtyard wall for four-o'clock handoffs."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -1196,9 +1197,9 @@
           "w": "帕维尔老爹",
           "role": "pavel",
           "mood": "sad",
-          "zh": "我叫帕维尔，在机务段修了一辈子车门。费奥多尔把儿子的坎肩给了你，我看见了。下回碰上焊死的门，叫上我。你那根撬棍，得留着接人。",
+          "zh": "我叫帕维尔，在机务段修了一辈子车门，平时也管你们第 3 居住区锅炉房那片的暖气管抢修。费奥多尔把儿子的坎肩给了你，我看见了。下回碰上焊死的门，叫上我。你那根撬棍，得留着接人。",
           "stage": "",
-          "en": "I'm Pavel. I spent my working life fixing car doors at the depot. I saw Fyodor give you his son's vest. Next time you come up against a welded door, call me. Save that crowbar of yours for getting people out."
+          "en": "My name is Pavel. I spent my life fixing railcar doors at the depot, and I patch the heating pipes around Block 3's boiler room too. I saw Fyodor give you his son's vest. Next time you hit a welded door, call me. Keep that crowbar free for pulling people out."
         }
       ],
       "choices_markdown": "",
@@ -1332,9 +1333,9 @@
           "w": "安娜",
           "role": "anna",
           "mood": "sad",
-          "zh": "我是安娜，档案号 0419。清杀队来留观站押人时，我烧到休克，被当成死人丢在站台上。梁医生和古丽娅发现我还有气，把我带回疗养院。高烧时我怕伤人，才用皮带把自己绑在床栏上。",
+          "zh": "我是安娜，档案号 0419。昨夜留观站暖气管冻裂提前清仓，清杀队把我们押去西站编组场装上待发闷罐。我在站台上烧到休克，被当成死人丢在雪里。梁医生和古丽娅发现我还有气，把我带回疗养院。高烧时我怕伤人，才用皮带把自己绑在床栏上。",
           "stage": "",
-          "en": "I'm Anna, file 0419. When the OSK came to take people from the observation ward, I went into shock from the fever and collapsed on the platform. They left me there for dead. Dr. Leonov and Gulya found I was still breathing and brought me back to the sanatorium. I was afraid I'd hurt someone in the fever, so I strapped myself to the bed rail."
+          "en": "I'm Anna, file 0419. Last night a heating pipe burst at the observation ward and they cleared everyone out early, marching us to West Yard to load the waiting boxcar. I went into shock from the fever on the platform and they left me in the snow for dead. Dr. Leonov and Gulya found I was still breathing and brought me back. I strapped myself to the rail because I was afraid of hurting someone in the fever."
         },
         {
           "w": "阿列克谢",
@@ -1387,10 +1388,10 @@
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
-          "mood": "calm",
-          "zh": "602 室的透析机由于电压骤降发出尖锐的报警蜂鸣。最后一袋瑞士 409 批腹膜透析液在昨夜用尽。",
+          "mood": "sad",
+          "zh": "602 室的透析机由于电压骤降发出尖锐的报警蜂鸣。最后一袋从冷库和配给站拼死凑来的透析液在昨夜用尽。",
           "stage": "",
-          "en": "In Room 602 the dialysis machine shrieked a sharp alarm as the voltage plunged. The last bag of Swiss Batch-409 peritoneal dialysis fluid had run out the night before."
+          "en": "The voltage drop set the dialysis machine in Room 602 wailing. The last bag of fluid scraped together from cold storage and the ration office ran dry last night."
         }
       ],
       "choices_markdown": "**【剧情分水岭判定：母亲的生死】**\n\n- **分支 α（卡佳妈妈存活线）**：\n  若玩家在前七章成功保住了至少三袋透析液并维持了室内临时煤炉供暖。阿列克谢在凌晨将换来的透析液接上管道。卡佳妈妈虽然极度虚弱，但呼吸逐渐平稳。她握住儿子的手：“去吧，阿廖沙……去把拉娜找回来……妈看着炉子，妈等你。”阿列克谢将家门钥匙贴身收好，转身踏入风雪。（进入**家园线**）。\n\n- **分支 β（卡佳妈妈去世 · 失母荒原线）**：\n  若透析液断供超过四十八小时。当阿列克谢推开门时，透析机已经显示长鸣的红字。床上的母亲蜷缩成一团，体重在尿毒症与极寒中消耗得只剩下七十二斤。卡佳妈妈在临终前拔掉了腹部的插管，把那床旧羊毛毯整整齐齐地叠在床头，留下一张被铅笔字擦花的硬纸片：*“阿廖沙，别换药了，换车票。带拉娜去南边。”*\n  阿列克谢在冻得如铁板一样的床前跪了整整两个小时。他没有哭，只是默默脱下大衣，将母亲抱下六楼，安放在废弃洗车库避风的雪坑里。他锁好 602，把钥匙放回大衣内袋。黑市废信号室里，他把它攥了一夜。\n\n**阿列克谢**\n我会回来。妈妈的围巾还在床边，拉娜的事也还没完。先活过今晚。",
@@ -1412,9 +1413,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "这里是诺沃斯克-17 最后的地下黑市。废弃机车库的铁轨间挤着帆布棚、补锅摊和换药的柜台；炉火把棚顶熏黑，几处灯还亮着，摊主敲打零件的声音一直没停。清杀队的巡逻车只在外围绕行——棚户巷窄，废车和岔道多，灯一照进去，反倒成了私兵的靶场。几名拿旧步枪和道钉枪的守卫看住出入口，狂暴者闯近时，他们就鸣枪把人赶回铁轨另一侧。",
+          "zh": "这里是诺沃斯克最后的地下黑市。废弃机车库的铁轨间挤着帆布棚、补锅摊和换药的柜台；炉火把棚顶熏黑，几处灯还亮着，摊主敲打零件的声音一直没停。清杀队的巡逻车只在外围绕行——棚户巷窄，废车和岔道多，灯一照进去，反倒成了私兵的靶场。几名拿旧步枪和道钉枪的守卫看住出入口，狂暴者闯近时，他们就鸣枪把人赶回铁轨另一侧。",
           "stage": "",
-          "en": "This is the last underground market in Novorsk-17. Canvas stalls, repair benches, and medicine counters crowd the tracks between abandoned locomotives. Stove smoke blackens the roofs; a few lamps still burn, and stallholders keep hammering at parts. OSK patrol trucks circle the perimeter but do not enter the narrow lanes and branching rows of derelict cars. Armed guards with old rifles and rail spikes watch the entrances, driving Rabid back across the tracks when they come near."
+          "en": "This is the last underground market in Novorsk. Canvas stalls, repair benches, and medicine counters crowd the tracks between abandoned locomotives. Stove smoke blackens the roofs; a few lamps still burn, and stallholders keep hammering at parts. OSK patrol trucks circle the perimeter but do not enter the narrow lanes and branching rows of derelict cars. Armed guards with old rifles and rail spikes watch the entrances, driving Rabid back across the tracks when they come near."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -1484,9 +1485,9 @@
           "w": "老轨伊万",
           "role": "ivan",
           "mood": "sad",
-          "zh": "小子，内务部特勤连押的是一百七十六个退了烧的人。疗养所是写给家属看的。铁壳号真要去鹰嘴崖 3 号废矿。列车一进矿区，他们就封死洞口，把人和账一道抹掉。发车时刻我不知道，只有西站调度室那道盖红章的令上有。",
+          "zh": "小子，内务部特勤连押的是一百七十六个退了烧的人。疗养所是写给家属看的。暴雪封了山线，车暂时还压在西站加煤，真要开进鹰嘴崖 3 号废矿。列车一进矿区，他们就封死洞口，把人和账一道抹掉。发车时刻我不知道，只有西站调度室那道盖红章的令上有。",
           "stage": "（把一张浸透机油的路线纸拍在仪表盘上）",
-          "en": "Kid, the OSK special unit is escorting a hundred and seventy-six people whose fevers have broken. The sanatorium is what they tell the families. The Buran is really headed to the abandoned Pit No. 3 at Eagle's Crag. Once the train enters the mine, they will seal the entrance and erase the people along with the records. I don't know the departure time; only the red-stamped order in the West Station dispatch room has it."
+          "en": "Kid, the OSK special unit is escorting a hundred and seventy-six people whose fevers have broken. The sanatorium is what they tell the families. Blizzards blocked the mountain line so the train is still coaling at West Station, but it's headed for abandoned Pit No. 3 at Eagle's Crag. Once inside, they seal the tunnel and erase the people with the ledger. I don't know the departure time; only the red-stamped order in the West Station dispatch room has it."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -1548,9 +1549,9 @@
           "w": "叶莲娜",
           "role": "yelena",
           "mood": "calm",
-          "zh": "我播了很多次。终于有人回话，我却先把发射机关了。我父亲把账本和第三节的记录锁在庄园里。排污管格栅松了，我带你进去。",
+          "zh": "我播了很多次。终于有人回话，我却先把发射机关了。我父亲把账本、第三节的记录，还有成库房压着不发的进口药和吃食都锁在庄园里。排污管格栅松了，我带你进去。",
           "stage": "（把频率表推到桌子中央）",
-          "en": "I've sent the message many times. When someone finally answered, I shut the transmitter off first. My father has the ledgers and Boxcar Three's records locked in the manor. The drainage grate is loose. I'll take you in."
+          "en": "I've sent the message many times. When someone finally answered, I shut the transmitter off first. My father has the ledgers, Boxcar Three's records, and whole storerooms of unissued imported medicine and food locked in the manor. The drainage grate is loose. I'll take you in."
         },
         {
           "w": "阿列克谢",
@@ -1596,9 +1597,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "阿列克谢穿过排污管潜入二号恒温特供库。刺眼的白炽灯下，码放着整齐划一的瑞士进口 409 批透析液、精制白面粉、整箱的新西兰黄油与带大理石花纹的冷冻牛排。",
+          "zh": "阿列克谢穿过排污管潜入二号恒温特供库。刺眼的白炽灯下，码放着整齐划一的精制白面粉、整箱的新西兰黄油、带大理石花纹的冷冻牛排，还有半墙印着「409」批次号的瑞士腹膜透析液——跟上个月阿列克谢签单换给母亲的那箱一模一样。",
           "stage": "",
-          "en": "Aleksei slipped through the sewage duct into the No. 2 climate-controlled store. Beneath the glare of incandescent lamps stood neat rows of Swiss-imported Batch-409 dialysis fluid, refined white flour, crated New Zealand butter, and frozen steaks marbled with fat."
+          "en": "Aleksei crawled through the drainage duct into Climate Depot Two. Under harsh white bulbs sat neat stacks of fine flour, crates of New Zealand butter, marbled frozen steaks, and half a wall of Swiss peritoneal dialysis crates stamped “409”—identical to the crate he had signed away his conscience for last month."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -1644,9 +1645,9 @@
           "w": "茹科夫专员",
           "role": "zhukov",
           "mood": "sad",
-          "zh": "诺沃斯克-17 的主管道早就烂透了。主脑算得很清楚：煤炭储备只够撑三十天，药品只够供应六百人，而城里焊死在筒子楼里的活人有整整四万。如果不把三万人打成‘已注销’，如果不把他们送进矿坑，全城的蒸汽三天之内就会彻底耗尽。到时候，所有人——包括你、你妈、我和我的女儿，全都会冻死在床板上。三十箱药分给三百人，你信不信今晚半夜他们就能拿菜刀互相把门砸烂？……我不是恶人，莫罗佐夫。恶人早冻死了，留下来的是算账的。把门焊死，牺牲一部分人，剩下的至少能活到开春。",
+          "zh": "诺沃斯克的主管道早就烂透了。主脑算得很清楚：煤炭储备只够撑三十天，药品只够供应六百人，而城里焊死在筒子楼里的活人有整整四万。如果不把三万人打成‘已注销’，如果不把他们送进矿坑，全城的蒸汽三天之内就会彻底耗尽。到时候，所有人——包括你、你妈、我和我的女儿，全都会冻死在床板上。三十箱药分给三百人，你信不信今晚半夜他们就能拿菜刀互相把门砸烂？……我不是恶人，莫罗佐夫。恶人早冻死了，留下来的是算账的。把门焊死，牺牲一部分人，剩下的至少能活到开春。",
           "stage": "",
-          "en": "Novorsk-17's main pipeline rotted through long ago. The central brain worked it out precisely: the coal reserves would last thirty days, the medicine could supply six hundred people - and there were forty thousand living people sealed into the Khrushchyovka blocks. Unless thirty thousand of them were written off as 'deregistered', unless they were sent into the mines, the city's steam would be utterly exhausted within three days. When that happened, everyone - you, your mother, me, my daughter - would freeze to death on their bedboards. Divide thirty crates of medicine among three hundred people, and I promise you, by midnight tonight they'd be battering down each other's doors with kitchen knives. ... I'm not a villain, Morozov. The villains froze to death long ago. What's left are the ones who keep the accounts. Weld the doors shut, sacrifice a portion, and the rest may live at least until spring."
+          "en": "Novorsk's main steam lines rotted through long ago. The central brain ran the numbers: coal for thirty days, medicine for six hundred, and forty thousand living bodies welded inside apartment blocks. Without writing thirty thousand off as closed files and sending them into the mine, the city's steam dies in three days—and everyone, you, your mother, me, and my daughter, freezes on their beds. Divide thirty crates among three hundred and they'll hack each other's doors down with cleavers by midnight. I'm no villain, Morozov. The villains froze first; only the bookkeepers are left. Sacrifice part, and the rest reach spring."
         },
         {
           "w": "阿列克谢",
@@ -1751,6 +1752,14 @@
           "zh": "报废守车的工具箱里躺着一支拆开的旧莫辛纳甘。枪托裂了一道，枪机和弹簧各自裹在油布里。阿列克谢把枪重新装好，拉栓试了两次，又把三发子弹收进口袋，背上肩。木枪托隔着大衣抵住肩胛，冷得透进布料。",
           "stage": "",
           "en": "In the toolbox of a derelict brake van lies an old Mosin–Nagant in pieces. The stock is cracked, the bolt and spring wrapped separately in oilcloth. Aleksei puts the rifle back together, works the bolt twice, pockets three rounds, and slings it over his shoulder. The cold comes through his coat where the wooden stock rests against his shoulder blade."
+        },
+        {
+          "w": "老轨伊万",
+          "role": "ivan",
+          "mood": "calm",
+          "zh": "我去鹰嘴崖上头的老道岔。你去 3 号矿坑拆你的线，我拦我的车。",
+          "stage": "（合上怀表，把防风信号灯扣在腰带上）",
+          "en": "I'll head for the old switch above Eagle's Crag. You cut their wires in Pit No. 3; I'll stop their train."
         }
       ],
       "choices_markdown": "",
@@ -1956,9 +1965,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "阿列克谢用湿毛巾捂住口鼻冲上楼梯，一把抓住了老人的胳膊。",
+          "zh": "阿列克谢用湿毛巾捂住口鼻——确认六楼的母亲已由外侧检修平台转交到背风门房照看后，他立刻折返冲进三楼浓烟，一把抓住了倒地老人的胳膊。",
           "stage": "",
-          "en": "Aleksei charged up the stairs with a wet cloth over his mouth and nose and caught the old woman by the arm."
+          "en": "Pressing a wet towel to his face—having already carried Mother down the exterior platform from the sixth floor into shelter at the gatehouse—Aleksei plunged back into the third-floor smoke and caught the fallen old woman by the arm."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -2012,9 +2021,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "sad",
-          "zh": "底楼大门前，七级老钳工帕维尔老爹正半跪在地上，手持剧烈喷射蓝白火舌的高压乙炔切割枪，顶着滚滚浓烟疯狂灼烧着焊死横梁的钢骨！",
+          "zh": "底楼大门前，正在锅炉房旁抢修爆裂暖气管的七级老钳工帕维尔老爹拉着便携乙炔气割车冲了过来，半跪在雪地里顶着浓烟疯狂灼烧着焊死横梁的钢骨！",
           "stage": "",
-          "en": "At the ground-floor door, Old Pavel, a Grade-7 fitter, was half-kneeling, a high-pressure oxy-acetylene torch spitting blue-white flame in his hands, burning furiously through the steel spine of the welded beam against the rolling smoke!"
+          "en": "Outside the ground-floor exit, Grade-7 fitter Pavel—who had been patching burst heating pipes by the boiler house—wheeled over his portable acetylene torch cart, knelt in the snow, and burned into the welded steel beam through the smoke."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -2028,25 +2037,25 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "火星四溅，最后一块焊点在铁锤的猛击下断裂。上百名满脸黑灰的居民终于撞开铁门，像潮水一样跌滚进室外的暴风雪中。若灰烬同行，它会在雪地里迎上去，咬住佳娜的棉袄后摆，把女孩带到避风处；随后住户们伸手接过孩子，护进人群。",
+          "zh": "火星四溅，最后一块焊点在铁锤的猛击下断裂。上百名满脸黑灰的居民终于撞开铁门，像潮水一样跌滚进室外的暴风雪中。若灰烬同行，它会在雪地里迎上去，咬住佳娜的棉袄后摆，把女孩带到避风处；随后住户们伸手接过孩子，护进人群。更多工人抄起铁锹铲雪压住了低层明火——一二楼窗框熏得乌黑，六楼主体总算保住了。",
           "stage": "",
-          "en": "Sparks flew; the last weld gave way under a hammer blow. More than a hundred soot-faced residents finally broke the iron door and poured out into the blizzard like a flood, stumbling and rolling into the snow. If Ash was with him, the dog bounded forward, caught the hem of Jana's padded coat, and led her out of the wind before the residents took the child into the shelter of the crowd."
+          "en": "Sparks showered as the final weld gave under a sledgehammer. Over a hundred soot-blackened residents broke through the iron door into the blizzard. If Ash was along, the dog caught Jana's coat hem and led her out of the wind into neighbors' arms. Workers shoveled snow onto the ground-floor flames; the lower windows charred black, but the sixth floor held."
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "没人欢呼。有人把伤者扶到背风处，有人一遍遍叫邻居的名字，确认没人留在楼里。其余人抬头看着赫鲁晓夫楼烧起来。那是他们住了多年的地方；火沿楼道一层层往上爬，熟悉的窗子先亮，接着黑下去。一个女人认出了自家的窗，往前走了半步，又停住。阿列克谢手里攥着那张熏黑的领粮券，纸边被汗和雪揉成了灰。没人说话，只有孩子的咳嗽和玻璃在火里炸裂的声音。",
+          "zh": "没人欢呼。有人把伤者扶到背风处，有人一遍遍叫邻居的名字，确认没人留在楼里。有人抬头望向熏黑的低层窗子，往前走了半步，又停住。阿列克谢手里攥着那张熏黑的领粮券，纸边被汗和雪揉成了灰。没人说话，只有孩子的咳嗽和残留木料在雪水里的滋滋声。",
           "stage": "",
-          "en": "Nobody cheered. Some carried the injured out of the wind; others called their neighbours' names over and over to make sure no one remained inside. The rest looked up at the apartment block where they had lived for years. Fire climbed the stairwell; familiar windows flared bright, then went dark. A woman recognized her own window and took half a step toward it before stopping. Aleksei still clutched the scorched ration slip, its edges rubbed to ash by sweat and snow. Nobody spoke; only a child coughed as glass burst in the fire."
+          "en": "Nobody cheered. They moved the injured out of the wind and called neighbors' names to make sure no one remained inside. Someone looked up at the blackened lower windows, took half a step, and stopped. Aleksei held the scorched ration slip until sweat and snow rubbed its edges to ash. Only a child's cough and wet embers hissing broke the quiet."
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "有人从门房抱出一台旧电台，旋钮刚转过内务部频段，喇叭里便炸出一串急促的呼叫：布拉风号在鹰嘴崖脱轨，押运目标未清点。附近肃清小队立即集合，封锁检修线；发现幸存者，就地清除。",
+          "zh": "有人从门房抱出一台旧电台，旋钮刚转过内务部频段，喇叭里便炸出一串急促的呼叫：布拉风号在鹰嘴崖弯道脱轨，疑似老道岔被人恶意扳动！押运目标未清点。附近肃清小队立即集合，封锁检修线；发现幸存者，就地清除。",
           "stage": "",
-          "en": "Someone brought an old radio out of the gatehouse. As the dial crossed the Interior Ministry band, the speaker burst into urgent calls: the Buran had derailed at Eagle's Crag, the prisoners were unaccounted for, and all nearby OSK units were to assemble, seal the service line, and eliminate any survivors on sight."
+          "en": "Someone carried an old radio out of the gatehouse. On the Interior Ministry band, urgent calls crackled: the Buran had derailed on the Eagle's Crag bend—old switch suspected tampered with! Transport unaccounted for; nearby OSK squads assemble, seal the service line, eliminate survivors on sight."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -2084,9 +2093,9 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "装甲列车“布拉风号”像一条被开膛破肚的钢铁巨蟒横卧在谷底。黑烟从破碎的车窗中翻滚而出，沉重的铸铁转向架断成数截，高压气刹管道发出嘶嘶的漏气绝鸣。",
+          "zh": "装甲列车“布拉风号”歪倒在谷底，黑烟从破碎的车窗中翻滚而出，沉重的铸铁转向架断成数截，高压气刹管道发出嘶嘶的漏气声。高处弯道信号灯旁，一道枯瘦的身影提着防风灯晃了两下，很快被风雪吞没。",
           "stage": "",
-          "en": "The armoured train Buran lay at the bottom like a steel python slit open from belly to tail. Black smoke billowed from its shattered windows; the heavy cast-iron bogies were broken into pieces, and the high-pressure air-brake lines hissed in a final, dying shriek."
+          "en": "The armored train Buran lay tilted across the valley floor, black smoke rolling from shattered windows, bogies snapped and air brakes hissing. High by the bend signal lamp, a spare figure swung a storm lantern twice before vanishing into the snow."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -2390,7 +2399,7 @@
     },
     "6-2": {
       "id": "6-2",
-      "title": "碎裂的自白与实名点名",
+      "title": "碎裂的自白与全城破门",
       "lines": [
         {
           "w": "旁白 / 阿列克谢",
@@ -2404,25 +2413,57 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "> 播出姓名　发射机先吐出一阵电流声，吞掉了拉娜姓氏的头一个音。她扶住麦克风，等那阵噪声过去，从头念了一遍。",
+          "zh": "> 播出姓名　最先传进每家每户卧室的是一阵刺啦电流声、门外撞门声，还有配电盘那头压不住的高压电弧爆响。发射机吞掉了拉娜姓氏的头一个字；她扶稳话筒，嗓子发劈，字却喊得清清楚楚。",
           "stage": "",
-          "en": "> Read the names. Static from the transmitter swallows the first sound of Lana's surname. She steadies the microphone, waits for the noise to pass, and starts again."
+          "en": "With names aired: what first reaches every bedroom is crackling static, battering at the door, and the sharp arc of the breaker panel. The transmitter clips the first syllable of Lana's surname; steadying the mic, her voice cracks, yet every word comes through."
         },
         {
           "w": "拉娜",
           "role": "lana",
           "mood": "calm",
-          "zh": "拉娜·莫罗佐娃。档案号 0420。有人在等我的话……我在这儿。",
+          "zh": "别关！我是铁路医院的拉娜·莫罗佐娃，第 3 居住区 3 号楼 602 室，档案号 0420——上个月十七号被铁壳号拉走的！我还活着！",
           "stage": "",
-          "en": "Lana Morozova. File 0420. Someone's waiting to hear me... I'm here."
+          "en": "Don't switch off! I'm Lana Morozova from the railway hospital—Block 3, Building 3, Room 602, File 0420—taken on the Buran on the seventeenth of last month! I'm still alive!"
+        },
+        {
+          "w": "车工格里沙",
+          "role": "",
+          "mood": "calm",
+          "zh": "第 9 居住区 2 号楼的！我是机务段二车间的格里沙，0481！媳妇你听着，我没疯！灰鳞病不是绝症，发烧第四天退下去，手上的鳞自己就掉！别再信什么乌拉尔山线疗养所了！今晚他们拉了一百七十六个退烧的活人，开去鹰嘴崖 3 号矿坑，拿铝热剂准备把洞炸塌活埋！",
+          "stage": "",
+          "en": "Block 9, Building 2! I'm Grisha from Depot Shop Two, File 0481! Listen to me, wife—I didn't go mad! Grey Scale isn't fatal; on day four the fever breaks and the scales peel off! Don't believe a word about any Ural Mountain sanatorium! Tonight they loaded a hundred and seventy-six recovered living people for Pit No. 3 at Eagle's Crag to bury us alive with thermite!"
         },
         {
           "w": "安娜",
           "role": "anna",
           "mood": "calm",
-          "zh": "我是安娜。档案号 0419。我见过他们退烧。有人被带走的时候还能走，还有人得扶着。表上找不到的事，我记得。",
+          "zh": "我是安娜，档案号 0419。我在车厢里亲眼见他们退烧！发烧的人不是疯子，铁壳号从来没开去过疗养所。",
           "stage": "",
-          "en": "I'm Anna. File 0419. I saw their fevers break. Some could walk when they came for them. Others had to be helped. I remember the things you won't find on the forms."
+          "en": "I'm Anna, File 0419. I watched their fevers break inside that boxcar! The sick aren't monsters—the Buran never went to any sanatorium."
+        },
+        {
+          "w": "叶莲娜",
+          "role": "yelena",
+          "mood": "calm",
+          "zh": "听着，我是松林庄园茹科夫专员的女儿，叶莲娜！你们每天早上抹窗台，那层油腻腻洗不掉的黑雪不是煤烟——那是松林庄园二号恒温库二十六度的焚化炉烧出来的！你们为了半勺发霉黑麦糊互相写条子，他们今晚刚把整推车进口退烧药、透析液和冷冻牛排铲进炉子！你们楼里半夜掐掉的暖气，全烧在松林庄园里！",
+          "stage": "",
+          "en": "Listen—I'm Yelena, Commissioner Zhukov's daughter! That greasy black snow you wipe off your windowsills every morning isn't coal soot—it comes out of the twenty-six-degree incinerator in Pine Manor's Depot Two! While you inform on each other for half a spoon of moldy rye, tonight they shoveled whole carts of imported fever medicine, dialysis fluid, and frozen steak into the furnace! The heat cut from your blocks at midnight burns in Pine Manor!"
+        },
+        {
+          "w": "旁白 / 阿列克谢",
+          "role": "aleksei",
+          "mood": "intense",
+          "zh": "古丽娅把从 3 号矿坑带回来的、外壳摔裂的便携磁带录音机直接贴在话筒铁网上按下播放。全城三千只喇叭同时震响地下钻机声与矿工的咳血尖叫：「瓦尼亚，带你弟跑！打穿了……不是煤粉，吸进去胸口就烧！」",
+          "stage": "",
+          "en": "Gulya presses the cracked surveyor's tape recorder from Pit No. 3 straight against the microphone grille and hits play. Across three thousand speakers, underground drills and a miner's choking scream echo through the town: “Vanya, take your brother and run! We broke through... it isn't coal dust—it burns your chest!”"
+        },
+        {
+          "w": "梁诺夫医生",
+          "role": "leonov",
+          "mood": "calm",
+          "zh": "我是原铁路医院副院长梁诺夫。十月献礼那天，3 号矿坑温压爆破炸穿冻土，震出的休眠致病孢子顺着煤车吹进全城。我交过三十七例退烧自愈病历，督察专员连翻都没翻就扔进了碎纸炉——因为前四千个被铁壳号拉走的人，账已经平了。",
+          "stage": "",
+          "en": "I am Dr. Leonov, former deputy chief of the railway hospital. For the October quota, thermobaric blasting in Pit No. 3 breached the permafrost and blew dormant spores across the city on the coal cars. I submitted thirty-seven complete recovery charts; the inspector threw them into the incinerator unread—because the first four thousand taken by the Buran had already been balanced off the books."
         },
         {
           "w": "旁白 / 阿列克谢",
@@ -2436,89 +2477,65 @@
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "没有冗长的讲稿，没有四字成语的排比。他嘴里呛着血沫，每呼吸一口，肺部都发出破风箱般的嘶鸣：",
+          "zh": "他嘴里呛着血沫，把那块沾血的 004 号黄铜铭牌重重拍在话筒铁网上，全城喇叭爆出一阵金属长啸：",
           "stage": "",
-          "en": "No long speech, no set phrases in parallel rows. Blood foamed in his mouth; every breath came out of his lungs with the shriek of a broken bellows:"
+          "en": "Choking on blood, he slaps the bloodstained brass Car-004 plate against the microphone grille, sending a shriek of metal across the entire city:"
         },
         {
           "w": "阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "……我是货运站调度员阿列克谢。我怀里揣着一块铜铭牌……第 004 号车皮调拨单……拉娜失踪前十天，为了给我妈换一箱透析液，我亲手签的字……",
+          "zh": "我是货运站三级调度员阿列克谢！你们别以为低头听话就能熬到开春！上个月七号，为了给我妈换一箱透析液，我亲手签了 004 号闷罐的入编单，想着少管闲事、把别人送上去就能保住自家——十天后，那节车皮回来，把我亲妹妹锁了进去！",
           "stage": "（喘着粗气，声音嘶哑而坚决）",
-          "en": "...I'm Aleksei, a freight dispatcher. I've got a brass plate inside my coat... the order putting Car 004 into rotation. I signed it ten days before they took Lana. It bought my mother a case of dialysis fluid..."
-        },
-        {
-          "w": "旁白 / 阿列克谢",
-          "role": "aleksei",
-          "mood": "intense",
-          "zh": "阿列克谢从怀里掏出那块带血的黄铜铭牌，狠狠贴在麦克风的铁丝网上。金属碰撞发出刺耳的啸叫：",
-          "stage": "",
-          "en": "Aleksei pulled the bloodstained brass plate from his coat and slammed it against the microphone's wire mesh. Metal shrieked against metal:"
-        },
-        {
-          "w": "阿列克谢",
-          "role": "aleksei",
-          "mood": "calm",
-          "zh": "就是这块单子，把我妹妹锁进了车厢……他们从来不要你们服从，他们要你们跟他们一样，手也沾上血，变成共犯！可我现在把底账念给你们听——",
-          "stage": "",
-          "en": "This slip is what locked my sister in that boxcar… They never wanted your obedience. They wanted you to be like them—blood on your hands too, accomplices! But now I'm reading you the real ledger—"
+          "en": "I'm Aleksei, Grade-3 Freight Dispatcher! Don't think keeping your head down will carry you to spring! On the seventh of last month, for a crate of dialysis fluid for my mother, I signed Car 004 into rotation—telling myself if I kept quiet and sent strangers on, my own would live. Ten days later that car came back and locked my sister inside!"
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "阿列克谢翻开那本被血染透的《工作日志》背面，用沾满血迹的手指指着上面每一个亲手记下的名字：",
+          "zh": "阿列克谢翻开浸透血的《双面工作日志》背面，指节发白：",
           "stage": "",
-          "en": "Aleksei turned to the blood-soaked back pages of his work logbook and pointed with a bloodied finger at every name he had written there with his own hand:"
+          "en": "Aleksei turns to the blood-soaked back page of his double-sided logbook, knuckles white:"
         },
         {
           "w": "阿列克谢",
           "role": "aleksei",
           "mood": "sad",
-          "zh": "南库 3 号柱，谢尔盖还活着；他的女儿玛丽亚昨夜冻死了。账本把他们都记成零，可他们都有名字！\n白桦林 402 室，莉莉娅！活人！\n东街食堂，瓦西里！死前喊的是渴！不是怪物，是活人！\n601 室，柳德米拉！她为了外孙女告密，换来的券连门都出不去！",
+          "zh": "你们还信午夜十二点那颗假绿灯吗？！冷库三号柱底下，锅炉房的谢尔盖明明喘着气，女儿玛丽亚冻死在他怀里，打卡机打出来是零，连块裹尸布都不给！\n东街食堂老费奥多尔的儿子瓦西里，机务段二十岁的司炉工，高烧没退透，我吓坏了拿砍骨刀劈死了他——他咽气前眼睛清了，只喊了一句渴！\n还有我隔壁 601 室的柳德米拉大娘，写举报条换了两张领粮券，以为听话就能让外孙女活下来——今晚一楼配电室起火，消防门从外头焊着半吨工字钢，管委喇叭让人就地等待，她连楼道都没爬出去！",
           "stage": "",
-          "en": "Column 3, South Depot — Sergey is still alive; his daughter Maria froze to death last night. The ledger wrote them both down as zero, yet they both have names!\nRoom 402, Birch Grove — Liliya! Alive!\nEast Street Canteen — Vasily! What he cried out as he died was “Thirsty!” Not a monster — a living man!\nRoom 601 — Lyudmila! She informed on a neighbour for her granddaughter, and the coupon she got in return wouldn't even get her out the door!"
+          "en": "Still trust that fake midnight green light?! Behind Column 3 at cold storage, Sergey from the boiler room was still breathing with his frozen daughter Maria in his arms—the scanner read zero and refused him a rag to wrap her in!\nOld Fyodor's son Vasily at East Street Canteen, twenty years old, a depot stoker—I panicked before his fever finished breaking and killed him with a cleaver. Before he died his eyes cleared, and all he asked for was water!\nAnd Grandmother Lyudmila next door in 601, who wrote an informer's note for two ration coupons hoping obedience would save her granddaughter—tonight the ground-floor electrical room caught fire, half a ton of steel beam welded the exit shut, the Committee speaker told everyone to stay indoors, and she never made it out of the stairwell!"
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
           "mood": "calm",
-          "zh": "阿列克谢把断面岩样举到电台信号灯下。样本上沾着灰黑粉末，没人能说清它是什么。",
+          "zh": "配电盘方向爆出一团蓝白电火，帕维尔嗓子里挤出一声变了调的闷吼，喇叭信号剧烈卡顿。阿列克谢回头看了一眼电弧里浑身冒焦烟的老钳工，嗓子彻底哑劈：",
           "stage": "",
-          "en": "Aleksei lifted the rock sample into the glow of the transmitter lamp. Grey-black powder clung to it; no one could say what it was."
+          "en": "Blue-white fire erupts from the breaker panel; a hoarse groan tears out of Pavel as the signal stutters violently. Looking back at the smoking old fitter pinned to the live blade, Aleksei's voice breaks raw:"
         },
         {
           "w": "阿列克谢",
           "role": "aleksei",
+          "mood": "calm",
+          "zh": "机务段的老钳工帕维尔，正在这儿拿自个儿身子压着万伏铜闸给你们送电！鹰嘴崖雪沟里还有一百多个退了烧、没来得及走完的亲人冻在雪里！清杀队的车已经封山了——今晚要是不把门砸开，明早天一亮铁壳号修好，下一趟门框上写的就是你们家门牌号！",
+          "stage": "",
+          "en": "Old Pavel from the locomotive depot is holding the ten-thousand-volt copper switch closed with his own body right now to keep this signal alive! Over a hundred recovered husbands, sons, and sisters are freezing in the snow trenches at Eagle's Crag while OSK seals the mountain! If you don't break your doors tonight, by dawn the Buran will be repaired—and the next run will have your apartment number on the frame!"
+        },
+        {
+          "w": "旁白 / 阿列克谢",
+          "role": "aleksei",
           "mood": "sad",
-          "zh": "还有——你们说矿工发病是外面带进来的，可工程台账上写着：事故那天，3 号矿坑用了温压炸药，炸穿了冻土。录音里的人紧接着咳起来，喊那不是煤粉。是谁下的命令，谁就该出来解释。内务部却把一百七十六个人写成销账数字，还要用铝热剂把矿坑封死。他们想把人和记录一块埋了。灰粉是什么，我不知道；我只知道他们明明有记录，却要把人和记录一起烧掉。",
+          "zh": "啪的一声，配电盘彻底炸黑。全城三千只铁皮喇叭齐刷刷断了声。四五秒的死寂之后，机务段宿舍里一个老钳工把铁茶缸摔在地上，拎起门后道钉撬棍拉开了反锁的防盗门。各居住区一扇接一扇防盗门接连打开，有人攥着从抽屉翻出来的红码回执，有人拎着撬棍、大锤和斧头，朝主铁闸与 302 山顶涌去。",
           "stage": "",
-          "en": "One more thing. You said the miners brought the sickness in from outside. The works ledger says they used thermobaric charges at Pit No. 3 on the day of the accident. They blasted through the permafrost. On the tape, a man starts coughing right after and shouts that it isn't coal dust. Whoever gave that order has some explaining to do. Interior struck a hundred and seventy-six people off the books, then planned to seal the pit with thermite. Bury the people and the records together. I don't know what the grey dust is. I know they kept records, and I know they meant to burn them with the people."
+          "en": "With a sharp crack, the breaker panel blows dark. Three thousand rusted speakers fall silent at once. After four seconds of dead quiet, an old fitter in the depot barracks smashes his tin mug on the floor, grabs a rail crowbar, and throws back his bolted door. Block by block, iron doors swing open; some grip red-code transfer slips pulled from drawers, others hoist crowbars, sledges, and axes, surging toward the main gate and Tower 302."
         },
         {
           "w": "旁白 / 阿列克谢",
           "role": "aleksei",
-          "mood": "calm",
-          "zh": "高音喇叭的声浪回荡在整座西伯利亚冰城的夜空下。",
+          "mood": "sad",
+          "zh": "主关卡高墙的探照灯旁，十九岁的年轻清杀兵帕沙端着 AKM，听着耳麦里督察嘶声狂吼「全都打死」。他盯着最前排满脸黑灰、高举红码回执的老头，左手摸了摸兜里那张空阿司匹林锡纸，松开扳机，把枪口慢慢垂向了雪地。",
           "stage": "",
-          "en": "The wave of sound from the loudspeakers rolled back and forth beneath the night sky of the whole Siberian ice city."
-        },
-        {
-          "w": "旁白 / 阿列克谢",
-          "role": "aleksei",
-          "mood": "calm",
-          "zh": "赫鲁晓夫楼的走廊里，一个个原本反锁的防盗门被从内侧拉开。人们走出家门，手里握着修铁轨的撬棍、大锤、砍柴的斧头和铁皮扳手。",
-          "stage": "",
-          "en": "In the corridors of the Khrushchyovka blocks, door after locked door was pulled open from the inside. People came out of their apartments carrying railway crowbars, sledgehammers, firewood axes, and tin wrenches."
-        },
-        {
-          "w": "旁白 / 阿列克谢",
-          "role": "aleksei",
-          "mood": "calm",
-          "zh": "年轻的清杀哨兵科利亚端着步枪站在高墙上，看着潮水般涌上铁轨的工人，手里的枪慢慢垂了下去。",
-          "stage": "",
-          "en": "On the high wall, a young OSK sentry, Kolya, held his rifle on the workers pouring onto the tracks like a tide—and slowly let the barrel drop."
+          "en": "Beside the main gate searchlight, nineteen-year-old OSK recruit Pasha grips his AKM as the inspector screams 'Shoot them all!' through his headset. Watching a soot-faced old man at the front raise a crumpled red-code receipt, Pasha touches the empty aspirin foil in his pocket, lifts his finger off the trigger, and lowers his barrel toward the snow."
         }
       ],
       "choices_markdown": "",

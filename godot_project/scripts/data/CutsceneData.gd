@@ -77,14 +77,14 @@ const ENDING_SCENES := {
 
 const PROLOGUE := [
 	{"img": CG + "cg_intro_city.jpg", "focus": Vector2(0.45, 0.55),
-		"zh": "Z 年，凛冬。西伯利亚铁路枢纽诺沃斯克-17，封城的第十个月。\n一种叫「灰鳞病」的高烧在城里蔓延。发病的人被叫作「狂暴者」，装进车皮拉走，再也没有回来。",
-		"en": "The Year of Z, deep winter. Novorsk-17, a Siberian rail hub, ten months under quarantine.\nA fever called Grey Scale spreads through the town. The sick are called Rabid, loaded into freight cars, and never come back."},
+		"zh": "Z 年，凛冬。西伯利亚铁路枢纽诺沃斯克，封城的第十个月。\n一种叫「灰鳞病」的高烧在城里蔓延。发病的人被叫作「狂暴者」，装进车皮拉走，再也没有回来。",
+		"en": "The Year of Z, deep winter. Novorsk, a Siberian rail hub, ten months under quarantine.\nA fever called Grey Scale spreads through the town. The sick are called Rabid, loaded into freight cars, and never come back."},
 	{"img": CG + "cg_intro_mother.jpg", "focus": Vector2(0.6, 0.55),
 		"zh": "你是阿列克谢·莫罗佐夫，货运调度员。602 室里，母亲卡佳靠腹膜透析活着。\n透析液由区配给委员会发放——每一袋，都要拿「听话」去换。",
 		"en": "You are Aleksei Morozov, a freight dispatcher. In Room 602 your mother Katya lives on peritoneal dialysis.\nThe fluid is issued by the District Rationing Committee. Every bag is paid for with obedience."},
 	{"img": "res://art/60_ui/opening_dispatch.png", "focus": Vector2(0.38, 0.72),
-		"zh": "妹妹拉娜被带走前十天，你签了 004 号车皮的入编单。随车联铆在门框上，这节闷罐送完一批就空车回场。\n签字次日清晨，母亲领到了那箱 409 批透析液。",
-		"en": "Ten days before your sister Lana was taken, you signed Car 004 into rotation. The signed copy was riveted to the door frame; the car came back empty after each run.\nThe morning after you signed, Mother received the case of Batch 409 dialysis fluid."},
+		"zh": "妹妹拉娜被带走前十天，你签了 004 号车皮的入编单。随车联铆在门框上，这节闷罐送完一批就空车回场。\n签字次日清晨，杜布罗夫把那箱瑞士 409 批浓缩配液送进了 602 室。",
+		"en": "Ten days before your sister Lana was taken, you signed Car 004 into rotation. The signed copy was riveted to the door frame; the car came back empty after each run.\nThe next morning, Dubrov delivered the crate of Swiss Batch-409 concentrate to Room 602."},
 	{"img": CG + "cg_intro_lana_receipt_v3.jpg", "focus": Vector2(0.55, 0.43),
 		"zh": "装甲专列「铁壳号」已经跑过六趟。拉娜在筛查时被带走，隔天才送来她的红码转运回执。\n档案编号 0420，去向栏被黑章整个盖住了。",
 		"en": "The armoured train Buran had already made six runs. Lana was taken at screening; her red-code transfer receipt came the following day.\nFile 0420. A black stamp covers the destination field."},
@@ -215,8 +215,8 @@ const AFTERMATH := {
 			"zh": "快门「咔嚓」一响，在轰鸣的炉口旁清脆得像一发顶上膛的子弹。",
 			"en": "The shutter clicks. Beside the roaring furnace it sounds like a round being chambered."},
 		{"img": [CG + "cg_manor_c0b.jpg", CG + "cg_manor_scene.jpg"], "focus": Vector2(0.65, 0.18),
-			"zh": "焚毁台账、409 批腹透液、落满全城窗台的焦油黑雪——\n现在，它们都在你胸口的那卷胶卷里。",
-			"en": "The burn ledger, Batch 409, the tar-black snow on every windowsill in town.\nAll of it is now on the roll of film against your chest."},
+			"zh": "焚毁台账、成箱的药、落满全城窗台的焦油黑雪——\n现在，它们都在你胸口的那卷胶卷里。",
+			"en": "The burn ledger, the crates of medicine, the tar-black snow on every windowsill in town.\nAll of it is now on the roll of film against your chest."},
 		{"img": CG + "cg_intro_mother.jpg", "focus": Vector2(0.55, 0.3), "zoom": Vector2(1.06, 1.2),
 			"zh": "你把两袋还烫手的腹透液塞进了背包。\n602 室的那盏灯，可以多亮几天了。",
 			"en": "You stuff two bags of fluid, still hot, into your pack.\nThe lamp in Room 602 can stay lit a few days longer."},
@@ -500,8 +500,8 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 					"zh": "费奥多尔把瓦西里的旧坎肩披在你肩上：「别把他当成怪物。把他活着时候的名字写下来。」",
 					"en": "Fyodor lays Vasily's old vest over your shoulders. \"Do not call him a monster. Write down the name he had while he was alive.\""},
 				{"img": CG + "cg_canteen_pavel_toolbag_v2.jpg", "portrait": PRT + "PRT_Pavel_Calm.png", "focus": Vector2(0.48, 0.62),
-					"zh": "灶台后响了两下钉锤。帮着钉瓦西里的木箱的老人拎起帆布包：「我叫帕维尔，在机务段修了一辈子车门。下回碰上焊死的门，叫上我。你得腾出手来接人。」",
-					"en": "Two hammer taps behind the stove. The old man helping with Vasily’s coffin picks up his canvas bag. “Pavel. I fixed railcar doors my whole life. Next time you find one welded shut, call me. You’ll need your hands free to catch people.”"},
+					"zh": "灶台后响了两下钉锤。帮着钉瓦西里的木箱的老人拎起帆布包：「我叫帕维尔，在机务段修了一辈子车门，平时也管第 3 居住区锅炉房那片的暖气管抢修。下回碰上焊死的门，叫上我。你得腾出手来接人。」",
+					"en": "Two hammer taps behind the stove. The old man helping with Vasily’s coffin picks up his canvas bag. “Pavel. I fixed railcar doors my whole life, and I patch the heating pipes by Block 3's boiler house too. Next time you find a door welded shut, call me. You’ll need your hands free to catch people.”"},
 			]
 		"redzone_mother":
 			return [
@@ -532,8 +532,8 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			]
 			if bool(context.get("pavel_present", false)):
 				pages.append({"img": CG + "cg_fire_pavel_cutting_torch_v1.png", "focus": Vector2(0.55, 0.5),
-					"zh": "帕维尔顶着浓烟割开焊死的横梁。火星落在他的袖口，他把最后一处焊点烧断。",
-					"en": "Pavel cuts through the welded crossbar in the smoke. Sparks fall on his sleeve as he burns through the last joint."})
+					"zh": "正在锅炉房旁抢修暖气管的帕维尔拉来便携气割车，顶着浓烟割开焊死的横梁。火星落在他的袖口，他把最后一处焊点烧断。",
+					"en": "Pavel wheels over his portable torch cart from the boiler-house pipe repair and cuts through the welded crossbar in the smoke. Sparks fall on his sleeve as he burns through the last joint."})
 			else:
 				pages.append({"img": CG + "cg_fire_stairwell_neighbors_breach_v1.png", "focus": Vector2(0.52, 0.52),
 					"zh": "几个住户把撬棍和铁管顶进门缝，一起压下去。门轴松开时，后面的人扶住了佳娜。",
@@ -543,11 +543,11 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 					"zh": "灰烬咬住佳娜棉袄的后摆，把她从门边带到避风处。住户伸手接过孩子，灰烬退回阿列克谢身侧。",
 					"en": "Ash catches the hem of Jana's coat and guides her away from the doorway. A resident takes the child, and Ash returns to Aleksei's side."})
 			pages.append({"img": CG + "cg_fire_rescue_scene.jpg", "frame_from": Vector2(0.56, 0.435), "focus": Vector2(0.49, 0.41), "zoom": Vector2(1.14, 1.01),
-				"zh": "没人欢呼。住户先把伤者扶到背风处，挨个叫邻居的名字。火沿楼道往上爬，熟悉的窗子一扇扇亮起，又被黑烟吞掉。有人认出自家的窗，往前走了半步，身边的人拉住了她。阿列克谢攥着那张熏黑的领粮券，孩子还在咳，玻璃在火里炸裂。",
-				"en": "No one cheers. Residents first move the injured out of the wind and call their neighbors by name. Fire climbs the stairwell; familiar windows flare one by one, then vanish in smoke. A woman recognizes her own window and takes half a step forward before someone holds her back. Aleksei grips the soot-blackened ration ticket. A child keeps coughing; glass bursts in the fire."})
+				"zh": "没人欢呼。住户先把伤者扶到背风门房，挨个叫邻居的名字。更多工人抄起铁锹铲雪压住了低层明火——一二楼窗框熏得乌黑，六楼主体总算保住了。阿列克谢攥着那张熏黑的领粮券，孩子还在咳，雪水浇在余烬上滋滋作响。",
+				"en": "No one cheers. Residents first move the injured to the sheltered lobby and call their neighbors by name. Workers shovel snow onto the lower-floor flames; the lower windows blacken, but the sixth floor holds. Aleksei grips the soot-blackened ration ticket as a child coughs and wet embers hiss."})
 			pages.append({"img": CG + "cg_fire_rescue_scene.jpg", "frame_from": Vector2(0.49, 0.41), "focus": Vector2(0.61, 0.34), "zoom": Vector2(1.01, 1.18), "w": "内务部电台", "mood": "intense",
-				"zh": "门房的旧电台突然压过人声：「布拉风号在鹰嘴崖脱轨。押运目标未清点。附近肃清小队立即集合，封锁检修线；发现幸存者，就地清除。」",
-				"en": "A battered radio in the lobby cuts through the voices: “The Buran has derailed at Eagle's Crag. The transport has not been accounted for. OSK squads, assemble. Seal the service line. Eliminate any survivors on sight.”"})
+				"zh": "门房的旧电台突然压过人声：「布拉风号在鹰嘴崖弯道脱轨，疑似老道岔被人恶意扳动！押运目标未清点。附近肃清小队立即集合，封锁检修线；发现幸存者，就地清除。」",
+				"en": "A battered radio in the lobby cuts through the voices: “The Buran has derailed on the Eagle's Crag bend—old switch suspected tampered with! Transport unaccounted for. OSK squads, assemble. Seal the service line. Eliminate any survivors on sight.”"})
 			var departure_zh := "最后一个孩子交到邻居怀里后，阿列克谢把莫辛纳甘背带收紧，检查枪机。伤员留在门房，住户拿起手电和手边的工具，跟着他沿铁路赶往鹰嘴崖。"
 			var departure_en := "After the last child is placed in a neighbor's arms, Aleksei tightens the Mosin's sling and checks the bolt. The injured stay in the lobby; residents take flashlights and whatever tools they can carry, then follow him along the railway toward Eagle's Crag."
 			if bool(context.get("pavel_present", false)):
@@ -718,14 +718,14 @@ static func story_event_slides(event_id: String, context: Dictionary = {}) -> Ar
 			if names_aired:
 				var named_pages: Array = [
 					{"img": operator_img, "frame_from": Vector2(0.51, 0.36), "focus": Vector2(0.55, 0.42),
-						"zh": operator_zh + "\n电流声吞了第一个音。拉娜等它过去，重新念了一遍：「拉娜·莫罗佐娃。档案号 0420。」",
-						"en": operator_en + "\nStatic swallows the first sound. Lana waits, then starts again. “Lana Morozova. File 0420.”"},
+						"zh": operator_zh + "\n电流声吞了第一个音。拉娜扶稳话筒喊出楼号与名字：「拉娜·莫罗佐娃，3 号楼 602 室，0420——我还活着！」随后是逃出的机务段工友、叶莲娜揭穿黑雪的证词、矿坑原声磁带，和阿列克谢敲响的 004 铭牌。",
+						"en": operator_en + "\nStatic swallows the first sound. Lana steadies the mic and calls out her block and name: “Lana Morozova, Block 3 Room 602, File 0420—I'm alive!” Escaped depot workers, Yelena's black-snow testimony, the mine tape, and Aleksei's brass Car-004 plate follow over the air."},
 					{"img": CG + "cg_broadcast_city_listeners_dawn_alt.jpg", "focus": Vector2(0.5, 0.56),
-						"zh": "街对面有人把收音机搬到窗边，在旧配给单背面写下「拉娜」。铅笔停了一下，又添上她的姓。",
-						"en": "Across the street, someone brings a radio to the window and writes “Lana” on the back of a ration slip. The pencil pauses, then adds her surname."},
+						"zh": "街对面有人把收音机搬到窗边，抹了一把窗台上的黑油灰，又从抽屉里翻出盖着黑章的红码回执。机务段宿舍里，第一扇反锁的防盗门被拉开了。",
+						"en": "Across the street, someone carries a radio to the window, wipes the greasy black soot from the sill, and pulls a black-stamped transfer receipt from a drawer. In the depot barracks, the first bolted door swings open."},
 					{"img": CG + "cg_station_workers_listen_broadcast_alt.jpg", "focus": Vector2(0.52, 0.5),
-						"zh": "西站候车室里，伊万放下信号灯。工人和旅客停在结霜的窗边，听完拉娜念出的名字。",
-						"en": "In the West Yard waiting room, Ivan lowers his signal lantern. Workers and travelers stand by the frosted windows and listen as Lana reads the names."},
+						"zh": "主关卡高墙上，年轻清杀兵帕沙摸了摸兜里的空阿司匹林锡纸，慢慢垂下了枪口。西站候车室里，伊万放下信号灯，和工人们一起听完广播。",
+						"en": "On the main gate wall, young OSK recruit Pasha touches the empty aspirin foil in his pocket and lowers his rifle. In the West Yard waiting room, Ivan sets down his lantern and listens to the broadcast with the workers."},
 				]
 				# After the locked gate there is no confirmation of Ivan's fate.
 				# Keep the broadcast and the civilian listeners; omit his station shot.

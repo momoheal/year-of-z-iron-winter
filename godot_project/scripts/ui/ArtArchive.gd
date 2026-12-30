@@ -157,7 +157,7 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 16)
 	column.add_child(header)
-	var title := _label(_tr("诺沃斯克-17 · 美术档案", "Novorsk-17 · Art Archive"), 27, Color("#e7ddc6"))
+	var title := _label(_tr("诺沃斯克 · 美术档案", "Novorsk · Art Archive"), 27, Color("#e7ddc6"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	_status = _label("", 14, Color("#a99f8d"))

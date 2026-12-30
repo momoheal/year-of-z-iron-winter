@@ -14,7 +14,7 @@ extends RefCounted
 ##     panel.add_theme_stylebox_override("panel", SovietUI.plate(SovietUI.IRON, SovietUI.STEEL))
 ##
 ## 舰队命名（界面上出现的俄文一律写死在数据层，这里只提供排版工具）：
-##     НОВОРСК-17 / ЖЕЛЕЗНАЯ ЗИМА / СССР / ОСК / ДЕЛО
+##     НОВОРСК / ЖЕЛЕЗНАЯ ЗИМА / СССР / ОСК / ДЕЛО
 
 const ButtonChrome := preload("res://scripts/ui/SovietButtonChrome.gd")
 

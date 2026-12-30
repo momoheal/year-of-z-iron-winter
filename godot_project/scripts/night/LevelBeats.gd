@@ -63,7 +63,7 @@ static func mechanisms_zh(b: Dictionary) -> String:
 static func for_level(id: String) -> Dictionary:
 	var base := {
 		"code": "ДЕЛО № 0420 · НОЧНОЙ РЕЙД",
-		"zone": "НОВОРСК-17 · ЖЕЛЕЗНАЯ ЗИМА",
+		"zone": "НОВОРСК · ЖЕЛЕЗНАЯ ЗИМА",
 		"stamp": "СССР · НАРКОМАТ ПУТЕЙ",
 		"danger": 3,
 		"accent": "8c1c14",
@@ -90,7 +90,7 @@ const LEVELS := {
 	"yard": {
 		"scene": "res://scenes/night_explore.tscn",
 		"code": "ДЕЛО № 0420-А · СЕВЕРНЫЙ ДВОР",
-		"zone": "НОВОРСК-17 · СЕВЕРНЫЙ ГРУЗОВОЙ ДВОР",
+		"zone": "НОВОРСК · СЕВЕРНЫЙ ГРУЗОВОЙ ДВОР",
 		"danger": 3,
 		"accent": "8c1c14",
 		"brief": [
@@ -117,7 +117,7 @@ const LEVELS := {
 	"marshalling": {
 		"scene": "res://scenes/night_marshalling.tscn",
 		"code": "ДЕЛО № 1100 · ЗАПАДНЫЙ ПАРК",
-		"zone": "НОВОРСК-17 · ЗАПАДНЫЙ СОРТИРОВОЧНЫЙ ПАРК",
+		"zone": "НОВОРСК · ЗАПАДНЫЙ СОРТИРОВОЧНЫЙ ПАРК",
 		"danger": 4,
 		"accent": "8c7139",
 		"brief": [
@@ -151,7 +151,7 @@ const LEVELS := {
 	"manor": {
 		"scene": "res://scenes/night_manor.tscn",
 		"code": "ДЕЛО № 409 · ОБЪЕКТ «ПИХТА»",
-		"zone": "НОВОРСК-17 · ОБЪЕКТ «ПИХТА» · ЗОНА 2",
+		"zone": "НОВОРСК · ОБЪЕКТ «ПИХТА» · ЗОНА 2",
 		"danger": 5,
 		"accent": "5c2417",
 		"brief": [
@@ -185,7 +185,7 @@ const LEVELS := {
 	"mine": {
 		"scene": "res://scenes/night_mine.tscn",
 		"code": "ДЕЛО · ШАХТА №3",
-		"zone": "НОВОРСК-17 · ШАХТА №3 · ЗАБОЙ",
+		"zone": "НОВОРСК · ШАХТА №3 · ЗАБОЙ",
 		"danger": 5,
 		"accent": "5c7d6e",
 		"brief": [
@@ -209,7 +209,7 @@ const LEVELS := {
 	"coldstore": {
 		"scene": "res://scenes/night_coldstore.tscn",
 		"code": "ДЕЛО № 0892 · ХОЛОДИЛЬНИК №4",
-		"zone": "НОВОРСК-17 · СЕВЕРНЫЙ РАЙОН · ХОЛОДИЛЬНИК № 4",
+		"zone": "НОВОРСК · СЕВЕРНЫЙ РАЙОН · ХОЛОДИЛЬНИК № 4",
 		"danger": 2,
 		"accent": "8ab0d0",
 		"brief": [
@@ -239,7 +239,7 @@ const LEVELS := {
 	"sanitarium": {
 		"scene": "res://scenes/night_sanitarium.tscn",
 		"code": "ДЕЛО № 0419 · САНАТОРИЙ",
-		"zone": "НОВОРСК-17 · СТАРАЯ ДОРОГА · ПОДЗЕМНЫЙ ЭТАЖ САНАТОРИЯ",
+		"zone": "НОВОРСК · СТАРАЯ ДОРОГА · ПОДЗЕМНЫЙ ЭТАЖ САНАТОРИЯ",
 		"danger": 4,
 		"accent": "6a8f9c",
 		"brief": [
@@ -268,7 +268,7 @@ const LEVELS := {
 	"canteen": {
 		"scene": "res://scenes/night_canteen.tscn",
 		"code": "ДЕЛО № 0019 · ВОСТОЧНАЯ СТОЛОВАЯ",
-		"zone": "НОВОРСК-17 · УЛИЦА ВОСТОЧНАЯ · РАБОЧАЯ СТОЛОВАЯ",
+		"zone": "НОВОРСК · УЛИЦА ВОСТОЧНАЯ · РАБОЧАЯ СТОЛОВАЯ",
 		"danger": 3,
 		"accent": "b87333",
 		"brief": [
@@ -297,7 +297,7 @@ const LEVELS := {
 	"market": {
 		"scene": "res://scenes/night_market.tscn",
 		"code": "ДЕЛО № 0666 · БАРАХОЛКА",
-		"zone": "НОВОРСК-17 · ЗАБРОШЕННЫЙ РАБОЧИЙ ПОСЁЛОК · БАРАХОЛКА",
+		"zone": "НОВОРСК · ЗАБРОШЕННЫЙ РАБОЧИЙ ПОСЁЛОК · БАРАХОЛКА",
 		"danger": 2,
 		"accent": "c98a3e",
 		"brief": [
@@ -323,7 +323,7 @@ const LEVELS := {
 	},
 	# 六张支线各有独立场景布局和地标。
 	"boiler": {
-		"scene": "res://scenes/night_boiler.tscn", "code": "ДЕЛО № 0317 · КОТЕЛЬНАЯ", "zone": "НОВОРСК-17 · КОТЕЛЬНАЯ",
+		"scene": "res://scenes/night_boiler.tscn", "code": "ДЕЛО № 0317 · КОТЕЛЬНАЯ", "zone": "НОВОРСК · КОТЕЛЬНАЯ",
 		"danger": 2, "accent": "c98a3e", "events": [],
 		"landmarks": [
 			{"name": "取暖总管", "pos": [14.519, 12.892], "radius": 3.0, "note": "通往工人区的蒸汽总管，保温层已经脱落。"},
@@ -333,7 +333,7 @@ const LEVELS := {
 		"brief": ["从西南通风口进入，沿西侧检修道去北面的燃料柜。", "清杀队在总管东侧巡查，西侧火桶可以回温。"],
 	},
 	"underpass": {
-		"scene": "res://scenes/night_underpass.tscn", "code": "ДЕЛО № 0144 · ТОННЕЛЬ", "zone": "НОВОРСК-17 · ТОННЕЛЬ",
+		"scene": "res://scenes/night_underpass.tscn", "code": "ДЕЛО № 0144 · ТОННЕЛЬ", "zone": "НОВОРСК · ТОННЕЛЬ",
 		"danger": 2, "accent": "6a8f9c", "events": [],
 		"landmarks": [
 			{"name": "旧调度底单", "pos": [32.641, 7.179], "radius": 3.0, "note": "东端值班柜里留有能辨认的车道编号。"},
@@ -343,7 +343,7 @@ const LEVELS := {
 		"brief": ["涵洞中间有积冰和巡逻。可以沿北壁往东，或从南边绕过沙袋。", "拿到值班柜里的底单后，回涵洞西口。"],
 	},
 	"birch": {
-		"scene": "res://scenes/night_birch.tscn", "code": "ДЕЛО № 0208 · РОЩА", "zone": "НОВОРСК-17 · БЕРЁЗОВАЯ РОЩА",
+		"scene": "res://scenes/night_birch.tscn", "code": "ДЕЛО № 0208 · РОЩА", "zone": "НОВОРСК · БЕРЁЗОВАЯ РОЩА",
 		"danger": 2, "accent": "8fa9bd", "events": [],
 		"landmarks": [
 			{"name": "巡逻雪道", "pos": [19.615, 11.487], "radius": 3.0, "note": "清杀队的脚印沿林缘来回折返。"},
@@ -353,7 +353,7 @@ const LEVELS := {
 		"brief": ["白桦林边的巡逻道被雪埋了一半。绷带和木料比废钢更值得带走。", "林中视野开阔，蹲下并不能代替树木和障碍物的遮挡。"],
 	},
 	"workshop": {
-		"scene": "res://scenes/night_workshop.tscn", "code": "ДЕЛО № 0771 · МАСТЕРСКАЯ", "zone": "НОВОРСК-17 · ДЕПО · МАСТЕРСКАЯ",
+		"scene": "res://scenes/night_workshop.tscn", "code": "ДЕЛО № 0771 · МАСТЕРСКАЯ", "zone": "НОВОРСК · ДЕПО · МАСТЕРСКАЯ",
 		"danger": 3, "accent": "b87333", "events": [],
 		"landmarks": [
 			{"name": "零件箱", "pos": [32.494, 9.846], "radius": 3.0, "note": "东北工位的零件箱里有一套莫辛枪机。"},
@@ -363,7 +363,7 @@ const LEVELS := {
 		"brief": ["从西门进出，目标是东北工位的零件箱。", "两组守卫各守一段过道，工作台和停放的叉车可以遮挡视线。"],
 	},
 	"greenhouse": {
-		"scene": "res://scenes/night_greenhouse.tscn", "code": "ДЕЛО № 0512 · ТЕПЛИЦА", "zone": "НОВОРСК-17 · ТЕПЛИЦА",
+		"scene": "res://scenes/night_greenhouse.tscn", "code": "ДЕЛО № 0512 · ТЕПЛИЦА", "zone": "НОВОРСК · ТЕПЛИЦА",
 		"danger": 2, "accent": "82956b", "events": [],
 		"landmarks": [
 			{"name": "碎玻璃苗床", "pos": [11.154, 13.462], "radius": 3.0, "note": "沿纵向苗床蹲行能避开东侧过道的手电。"},
@@ -373,7 +373,7 @@ const LEVELS := {
 		"brief": ["温室只剩几箱发黑的黑麦。破玻璃和积雪之间还有一条能走人的通道。", "这里的灯少，脚步声却比雪地里更清楚。"],
 	},
 	"archive": {
-		"scene": "res://scenes/night_archive.tscn", "code": "ДЕЛО № 0420 · АРХИВ", "zone": "НОВОРСК-17 · АРХИВ",
+		"scene": "res://scenes/night_archive.tscn", "code": "ДЕЛО № 0420 · АРХИВ", "zone": "НОВОРСК · АРХИВ",
 		"danger": 3, "accent": "9b7653", "events": [],
 		"landmarks": [
 			{"name": "0420 号底柜", "pos": [3.332, 9.333], "radius": 3.0, "note": "西北角底柜的标签只剩 0420。"},
@@ -384,7 +384,7 @@ const LEVELS := {
 	},
 	"station_buran_yard": {
 		"scene": "res://scenes/night_station_buran_yard.tscn", "code": "ДЕЛО № 1101 · СТАНЦИЯ БУРАНА",
-		"zone": "НОВОРСК-17 · ЮЖНЫЕ ПУТИ СТАНЦИИ БУРАНА", "danger": 4, "accent": "8c7139", "events": [],
+		"zone": "НОВОРСК · ЮЖНЫЕ ПУТИ СТАНЦИИ БУРАНА", "danger": 4, "accent": "8c7139", "events": [],
 		"landmarks": [
 			{"name": "北侧站房", "pos": [10.231, 9.263], "radius": 4.0, "note": "最后一份调度记录没有从这里销账。"},
 			{"name": "布拉风号尾部车厢", "pos": [26.721, 20.814], "radius": 4.0, "note": "制动架上结着新冰，检修柜的铅封被人撬过。"},
@@ -394,7 +394,7 @@ const LEVELS := {
 	},
 	"eagle_beak_cliff": {
 		"scene": "res://scenes/night_eagle_beak_cliff.tscn", "code": "ДЕЛО № 0420-У · ОРЛИНЫЙ УТЁС",
-		"zone": "НОВОРСК-17 · УРАЛЬСКАЯ ЛИНИЯ · ТУПИК ОРЛИНОГО УТЁСА", "danger": 5, "accent": "60798c", "events": [],
+		"zone": "НОВОРСК · УРАЛЬСКАЯ ЛИНИЯ · ТУПИК ОРЛИНОГО УТЁСА", "danger": 5, "accent": "60798c", "events": [],
 		"landmarks": [
 			{"name": "第三节闷罐车厢", "pos": [11.173, 16.891], "radius": 5.0, "note": "门框被撞弯，里面有人敲了三下，又停住了。"},
 			{"name": "崖顶回转灯", "pos": [32.846, 9.263], "radius": 4.0, "note": "光束沿着盘山线扫动，照亮雪雾时会暴露整段检修路。"},
@@ -405,7 +405,7 @@ const LEVELS := {
 	},
 	"broadcast_tower_302": {
 		"scene": "res://scenes/night_broadcast_tower_302.tscn", "code": "ДЕЛО № 0302 · РАДИОСТАНЦИЯ",
-		"zone": "НОВОРСК-17 · ВЫСОТА 302 · ПЕРЕДАЮЩИЙ ЦЕНТР", "danger": 5, "accent": "a66a43",
+		"zone": "НОВОРСК · ВЫСОТА 302 · ПЕРЕДАЮЩИЙ ЦЕНТР", "danger": 5, "accent": "a66a43",
 		"events": [{"kind": "flare", "warn": 2.4, "live": 1.6, "period": 28.0, "pos": [21.0, 16.0], "radius": 20.0}],
 		"landmarks": [
 			{"name": "302 米中继天线", "pos": [21.269, 16.673], "radius": 4.5, "note": "塔顶的红灯每隔几秒闪一次，信号仍能越过封锁区。"},

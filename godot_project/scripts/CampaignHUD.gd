@@ -196,6 +196,7 @@ const STORY_SPEAKERS := {
 	"佳娜": "jana",
 	"督察专员": "osk",
 	"清杀队": "osk",
+	"车工格里沙": "",
 }
 const STORY_PORTRAIT_NAMES := {
 	"aleksei": "Aleksei", "chernov": "Chernov", "fyodor": "Fyodor", "ivan": "Ivan",
@@ -477,7 +478,7 @@ func _build_top_bar() -> void:
 	_chrome = SovietChrome.new()
 	_chrome.name = "Chrome"
 	_chrome.font = SovietUI.mono_font()
-	_chrome.zone = "НОВОРСК-17 · 602 КВ. · ГОД Z"
+	_chrome.zone = "НОВОРСК · 602 КВ. · ГОД Z"
 	root.add_child(_chrome)
 
 	top_bar = PanelContainer.new()
@@ -667,7 +668,7 @@ func _refresh(force: bool) -> void:
 		if bool(sim.flags.get("market_refuge_found", false)):
 			_lbl_sub.text = ("黑市栖身处已找到 · 602 室仍可返回" if sim.lang == "zh" else "MARKET REFUGE FOUND · ROOM 602 REMAINS OPEN")
 		else:
-			_lbl_sub.text = ("诺沃斯克-17 · 602 室档案" if sim.lang == "zh" else "NOVORSK-17 · ROOM 602 DOSSIER")
+			_lbl_sub.text = ("诺沃斯克 · 602 室档案" if sim.lang == "zh" else "NOVORSK · ROOM 602 DOSSIER")
 	if warn != _sub_warn_shown:
 		_sub_warn_shown = warn
 		_lbl_sub.add_theme_color_override("font_color", SovietUI.BLOOD_LIT if warn else SovietUI.BONE_DIM)
@@ -884,9 +885,9 @@ func _build_title() -> void:
 	var p := _panel()
 	var pv := _vbox(12)
 	pv.add_child(_label(_tr(
-		"为了母亲的 409 批腹透液，你曾在第 004 号车皮调拨单上签名；如今，筛查队带走了妹妹拉娜。回执上的档案号是 0420。\n" \
+		"为了给母亲换一箱透析液，你曾在第 004 号车皮调拨单上签名；如今，筛查队带走了妹妹拉娜。回执上的档案号是 0420。\n" \
 		+ "白天替台账搬运物资，黑夜在探照灯之间把失踪的人找回来。每夜只能去一个地方，天亮前必须回到撤离点。",
-		"You signed Car 004's transfer order to buy Mother's Batch-409 dialysis fluid; now the screening patrol has taken your sister Lana. The receipt says File 0420.\n" \
+		"You signed Car 004's transfer order to buy Mother's dialysis fluid; now the screening patrol has taken your sister Lana. The receipt says File 0420.\n" \
 		+ "By day you haul supplies for the ledger; by night you slip between the searchlights to bring the missing back. One location per night. Return before dawn."),
 		FONT_SIZES["body"], Color("#b4ad9c")))
 	pv.add_child(_sep())
@@ -1364,7 +1365,7 @@ func _build_map() -> void:
 	map_dossier.add_child(mdv)
 	var md_head := _hbox(10)
 	md_head.add_child(_chip(_tr("当前指令", "ACTIVE DIRECTIVE"), SovietUI.BLOOD, SovietUI.TITLE))
-	md_head.add_child(_label(_tr("诺沃斯克-17 · 第 %d 夜 · 已开放 %d/%d 处地点", "Novorsk-17 · Night %d · %d/%d sites open")
+	md_head.add_child(_label(_tr("诺沃斯克 · 第 %d 夜 · 已开放 %d/%d 处地点", "Novorsk · Night %d · %d/%d sites open")
 		% [sim.day, sim.unlocked_count(), Data.LOCS.size()], FONT_SIZES["small"], SovietUI.OCHRE))
 	mdv.add_child(md_head)
 	mdv.add_child(_label(sim.objective_text(), FONT_SIZES["body"], SovietUI.BONE))
@@ -1865,7 +1866,7 @@ func _build_report() -> void:
 	var evs: Array = R.get("events", [])
 	if evs.is_empty():
 		rv.add_child(_label(_tr("什么都没发生。这在诺沃斯克是好事。",
-			"Nothing happened. In Novorsk-17 that is a good night."), FONT_SIZES["small"], SovietUI.BONE_DIM))
+			"Nothing happened. In Novorsk that is a good night."), FONT_SIZES["small"], SovietUI.BONE_DIM))
 	var event_labels := {
 		"good": _tr("顺利", "GOOD"), "bad": _tr("警告", "ALERT"),
 		"note": _tr("记录", "NOTE"), "kill": _tr("击杀", "KILL"),
@@ -1898,7 +1899,7 @@ func _build_report() -> void:
 		rv.add_child(_sep())
 		var mtxt := _tr("母亲：剩余腹透液可撑 %.1f 天。", "Mother: fluid left for %.1f days.") % sim.dial
 		if sim.dial <= 1.0:
-			mtxt += _tr(" 明晚之前必须带回 409 批腹透液。", " Bring back Batch-409 before tomorrow night.")
+			mtxt += _tr(" 明晚之前必须带回透析液。", " Bring back dialysis fluid before tomorrow night.")
 		rv.add_child(_label(mtxt, FONT_SIZES["small"],
 			Color("#e0897e") if sim.dial <= 1.0 else SovietUI.BONE_DIM))
 	right.add_child(rv)
@@ -2426,7 +2427,7 @@ func _build_story_modal() -> void:
 	masthead.add_child(file_stamp)
 	masthead.add_child(_label(String(beat.get("title_zh" if sim.lang == "zh" else "title_en", "")),
 		24, SovietUI.OCHRE))
-	masthead.add_child(_label("НОВОРСК-17 / ЛИЧНОЕ ДЕЛО", 11, SovietUI.ASH))
+	masthead.add_child(_label("НОВОРСК / ЛИЧНОЕ ДЕЛО", 11, SovietUI.ASH))
 	v.add_child(masthead)
 	v.add_child(_sep())
 

@@ -769,7 +769,7 @@ func update_dawn() -> void:
 	dawn_t = dawn_progress()
 	if dawn_t > 0.0 and not dawn_cued:
 		dawn_cued = true
-		sfx.play("dawn_horn", -3.0)          # 远处调车机车的汽笛：诺沃斯克-17 的黎明是工业的
+		sfx.play("dawn_horn", -3.0)          # 远处调车机车的汽笛：诺沃斯克 的黎明是工业的
 		add_shake(0.12)
 		spawn_float(player.global_position + Vector2(0, -150),
 			"天边发白了 —— %s" % extract_zh, SovietUI.SIGNAL)
@@ -3810,7 +3810,7 @@ func _build_hud() -> void:
 	_chrome = SovietChrome.new()
 	_chrome.name = "Chrome"
 	_chrome.font = font
-	_chrome.zone = String(beats.get("zone", "НОВОРСК-17 · ЖЕЛЕЗНАЯ ЗИМА"))
+	_chrome.zone = String(beats.get("zone", "НОВОРСК · ЖЕЛЕЗНАЯ ЗИМА"))
 	_chrome.code = String(beats.get("code", ""))
 	_chrome.accent = beats.get("accent", SovietUI.BLOOD)
 	hud_root.add_child(_chrome)

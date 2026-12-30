@@ -493,8 +493,8 @@ func objective() -> Dictionary:
 		if flags.get("manor_plan_release", false):
 			return {"zh": "打开松林庄园的门禁锁盒，放走地下室的工人，再撤离。",
 				"en": "Open the access box at Pine Manor, free the cellar workers and extract."}
-		return {"zh": "去松林庄园拍下焚化台账，带回 409 批腹透液和罪证。",
-			"en": "Photograph the furnace ledger at Pine Manor and bring back Batch-409 fluid and evidence."}
+		return {"zh": "去松林庄园拍下焚化台账，带回透析液和罪证。",
+			"en": "Photograph the furnace ledger at Pine Manor and bring back dialysis fluid and evidence."}
 	if not bool(flags.get("broadcast_complete", false)):
 		if flags.get("broadcast_omit_names", false):
 			return {"zh": "去 302 高地把罪证播出去，按约定隐去幸存者的姓名。",
@@ -1457,8 +1457,8 @@ func ending_preview() -> Dictionary:
 			"zh": "【结局 B · 荒诞解放】拉娜活着走出了车厢。广播结束后，你还有话没能告诉她。",
 			"en": "[ENDING B · Flawed Liberation] Lana walked out alive. After the broadcast, there are things you still haven't told her."},
 		"ENDING_C_NUMBNESS": {
-			"zh": "【结局 C · 麻木】你没有留下真相。第二天，诺沃斯克-17 的雪把一切都盖平了。",
-			"en": "[ENDING C · Numbness] You kept no truth. By morning the snow of Novorsk-17 had levelled everything."},
+			"zh": "【结局 C · 麻木】你没有留下真相。第二天，诺沃斯克的雪把一切都盖平了。",
+			"en": "[ENDING C · Numbness] You kept no truth. By morning the snow of Novorsk had levelled everything."},
 		"_": {"zh": "", "en": ""},
 	}
 	var t: Dictionary = texts.get(key, texts["_"])

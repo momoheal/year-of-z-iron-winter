@@ -7,7 +7,7 @@ const CutsceneData := preload("res://scripts/data/CutsceneData.gd")
 
 
 func _ready() -> void:
-	heading_zh = "序章 · 诺沃斯克-17"
+	heading_zh = "序章 · 诺沃斯克"
 	heading_en = "PROLOGUE · NOVORSK-17"
 	if slides.is_empty():
 		slides = CutsceneData.PROLOGUE.duplicate(true)
